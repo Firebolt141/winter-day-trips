@@ -321,7 +321,7 @@ function render(x){var it=x.it,w=x.w,ph=D.photos[(w&&w.img)||it.img];var tag=w?w
  var card=$('result');card.innerHTML='';
  var fig=el('div','rimg');var img=el('img');img.src=ph.src;img.alt=ph.cap;img.referrerPolicy='no-referrer';fig.appendChild(img);
  fig.appendChild(el('span','pill',(TAG[tag]||'📍')+' '+tag));
- var cost=st.len==='day'?it.cost:it.over.cost;fig.appendChild(el('span','cost',cost));card.appendChild(fig);
+ var cost=st.len==='day'?it.cost:it.over.cost;fig.appendChild(el('span','cost',cost.split(',')[0]));card.appendChild(fig);
  var b=el('div','rbody');var h=el('h2',null,it.name);var ja=el('span','ja',it.ja+' · '+it.area);h.appendChild(ja);b.appendChild(h);
  var why=el('div','why');why.appendChild(el('b',null,w?'Why then':'Good any time'));why.appendChild(el('p',null,w?w.why:it.any));
  if(w)why.appendChild(el('p','when','📅 '+fmtWin(w)+' (typical). Confirm this year’s dates.'));b.appendChild(why);
