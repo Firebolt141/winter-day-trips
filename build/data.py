@@ -200,7 +200,7 @@ dict(
     ],
     food=[
         ("Isshoan, main shop", "一茶庵 本店", "Old town", "Hand-made soba from about ¥1,100.", "11:30 until sold out (14:00 to 17:30), closed Wed", "一茶庵 本店 足利"),
-        ("Kounndo, main shop", "香雲堂本店", "Old town", "Koin monaka sweet wafers.", "9:00 to 17:45, open daily", "香雲堂本店"),
+        ("Kouundo, main shop", "香雲堂本店", "Old town", "Koin monaka sweet wafers.", "9:00 to 17:45, open daily", "香雲堂本店"),
         ("Potato yakisoba", "ポテト入り焼きそば", "Around town", "Ashikaga's cheap local snack: fried noodles with potato chunks.", "Varies", "足利 ポテト入り焼きそば"),
         ("Benkyotei (backup day only)", "勉強亭 本店", "Town", "Sauce katsudon and Karariko shumai. Closed Tuesdays, so only on Sat Dec 26.", "Closed Tue", "勉強亭 本店 足利"),
         ("Men Kappo Nakagawa (backup day only)", "めん割烹なか川", "Town", "Herring soba ¥1,320. Closed Tuesdays, so only on Sat Dec 26.", "Closed Tue", "めん割烹なか川"),

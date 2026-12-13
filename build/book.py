@@ -27,7 +27,7 @@ BOOK = {
         ("Keio Liner 迎春号 seat", "advisable",
          "Seats for the 1:00, 2:00 and 2:50 trains go on sale Thu Dec 24 at 7:00, and the 4:05 train on Fri Dec 25 at 7:00. ¥400 online through Keio's ticketless service, or ¥500 at the station machine if any are left."),
         ("No-booking fallback", "none",
-         "Keio runs all-night local trains to Takaosanguchi on New Year's Eve. The cable car runs from 0:00 on Jan 1 with no booking, only queues."),
+         "Keio runs all-night local trains to Takaosanguchi on New Year's Eve. The cable car runs through the night from 21:00 on Dec 31 with no booking, only queues."),
     ],
     "kawagoe": [
         ("Nothing to book", "none",
