@@ -3,6 +3,8 @@
 import html, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from data import IMG, TRIPS
+from ideas import IDEAS, PHOTOS
+import json
 
 OUT = sys.argv[1]
 e = html.escape
@@ -86,8 +88,10 @@ def daynav(cur):
         on = ' aria-current="page" class="on"' if cur == t["slug"] else ""
         chips.append(f'<a href="/{t["slug"]}.html" style="--c:{col}"{on}><b>{mo} {d}</b><span>{short}</span></a>')
     home = ' aria-current="page" class="on"' if cur == "home" else ""
+    roll = ' aria-current="page" class="on"' if cur == "roll" else ""
     return (f'<nav class="daynav" aria-label="Trips"><a href="/"{home} class="homechip" style="--c:#111827">'
-            f'<b>All</b><span>Overview</span></a>{"".join(chips)}</nav>')
+            f'<b>All</b><span>Overview</span></a>'
+            f'<a href="/roll.html"{roll} class="rollchip" style="--c:#e11d48"><b>🎲 Roll</b><span>Ideas</span></a>{"".join(chips)}</nav>')
 
 
 def page(title, body, desc, cur, color="#111827", preload=None):
@@ -241,6 +245,8 @@ def index():
 <section><h2>Your break at a glance</h2><div class="cal">{''.join(cal)}</div>
 <p class="note">Free days double as backup dates if the weather turns.</p></section>
 <section class="cards">{''.join(cards)}</section>
+<a class="rollcta" href="/roll.html"><span class="minidie" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+<span><b>Feeling spontaneous?</b><br>Roll the dice for a day trip or overnight idea that fits what's on any date or week of the year.</span></a>
 <section><h2>For every trip</h2><div class="essentials">
 <div><span>💳</span><p>A Suica or PASMO card covers every train and most buses. Day passes (Hakone, Enoshima-Kamakura, Nikko bus) are bought separately.</p></div>
 <div><span>🎍</span><p>From about Dec 30 to Jan 3 many lines run holiday timetables, and some shops close or shorten hours.</p></div>
@@ -256,9 +262,182 @@ def index():
 
 
 def credits():
-    rows = "".join(f"<li><a href='{i['page']}'>{e(i['cap'])}</a><span>by {e(i['author'])}, <a href='{i['licurl']}'>{e(i['lic'])}</a>. Shown resized, otherwise unchanged.</span></li>" for i in IMG.values())
+    allp = list(IMG.values()) + [PHOTOS[k] for k in sorted(used_idea_photos()) if k in PHOTOS]
+    rows = "".join(f"<li><a href='{i['page']}'>{e(i['cap'])}</a><span>by {e(i['author'])}, <a href='{i['licurl']}'>{e(i['lic'])}</a>. Shown resized, otherwise unchanged.</span></li>" for i in allp)
     body = f'<main class="wrap plain"><h1>Photo credits</h1><p class="note">All photos come from Wikimedia Commons and load from Wikimedia\'s servers.</p><ul class="creditlist">{rows}</ul></main>'
     return page("Photo credits", body, "Photo credits", "credits")
+
+
+ALLPHOTOS = dict(IMG)
+ALLPHOTOS.update(PHOTOS)
+
+
+def used_idea_photos():
+    keys = set()
+    for i in IDEAS:
+        keys.add(i["img"])
+        for w in i["wins"]:
+            if w.get("img"):
+                keys.add(w["img"])
+    return keys
+
+
+def roll_data():
+    photos = {k: ALLPHOTOS[k] for k in used_idea_photos()}
+    missing = [k for k in used_idea_photos() if k not in ALLPHOTOS]
+    assert not missing, missing
+    return json.dumps({"ideas": IDEAS, "photos": photos}, ensure_ascii=False).replace("</", "<\\/")
+
+
+ROLL_JS = r"""
+(function(){
+var D=JSON.parse(document.getElementById('rolldata').textContent);
+var TAG={Festival:'🎆',Flowers:'🌸',Leaves:'🍁',Snow:'❄️',Winter:'🧊',Illumination:'✨',Hatsumode:'⛩️',Fireworks:'🎇',Market:'🏮',Summer:'☀️',Season:'🗓️',Anytime:'📍'};
+var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var $=function(id){return document.getElementById(id)};
+var st={span:'day',len:'day',last:null,pool:[]};
+function tokyoToday(){try{return new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Tokyo'})}catch(e){var d=new Date();return d.toISOString().slice(0,10)}}
+function doy(md){var p=md.split('-');var d=new Date(Date.UTC(2026,+p[0]-1,+p[1]));return Math.round((d-Date.UTC(2026,0,1))/864e5)}
+function inWin(w,n){var a=doy(w.frm),b=doy(w.to);return a<=b?(n>=a&&n<=b):(n>=a||n<=b)}
+function fmtMD(md){var p=md.split('-');return MON[+p[0]-1]+' '+(+p[1])}
+function fmtWin(w){return w.frm===w.to?'Usually on '+fmtMD(w.frm):'Usually '+fmtMD(w.frm)+' to '+fmtMD(w.to)}
+function days(){var v=$('when').value||tokyoToday();var p=v.split('-');var base=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));var n=st.span==='week'?7:1;var out=[];
+ for(var i=0;i<n;i++){var d=new Date(base.getTime()+i*864e5);var md=('0'+(d.getUTCMonth()+1)).slice(-2)+'-'+('0'+d.getUTCDate()).slice(-2);out.push({n:doy(md),y:d.getUTCFullYear(),label:MON[d.getUTCMonth()]+' '+d.getUTCDate()})}return out}
+function build(){var ds=days();var ev=[],any=[];
+ D.ideas.forEach(function(it){var ok=st.len==='day'?it.day:!!it.over;if(!ok)return;
+  it.wins.forEach(function(w){if(ds.some(function(d){return inWin(w,d.n)}))ev.push({it:it,w:w})});
+  if(it.any)any.push({it:it,w:null})});
+ var evIds={};ev.forEach(function(x){evIds[x.it.id]=1});
+ var pool=ev.slice();if(pool.length<3)any.forEach(function(x){if(!evIds[x.it.id])pool.push(x)});
+ st.pool=pool;st.ev=ev.length;st.ds=ds;
+ var r=ds.length>1?ds[0].label+' to '+ds[ds.length-1].label:ds[0].label;
+ $('ctx').textContent=(ev.length?ev.length+' seasonal '+(ev.length===1?'idea':'ideas')+' for ':'Nothing seasonal on the list for ')+r+(ev.length<3?(ev.length?', plus a few anytime favourites.':', so the dice picks from anytime favourites.'):'.');
+}
+function pick(){var p=st.pool;if(!p.length)return null;var c=p.filter(function(x){return !st.last||x.it.id+(x.w?x.w.why:'')!==st.last});if(!c.length)c=p;
+ var x=c[Math.floor(Math.random()*c.length)];st.last=x.it.id+(x.w?x.w.why:'');return x}
+function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
+function link(href,txt,cls){var a=el('a',cls||'btn',txt);a.href=href;a.target='_blank';a.rel='noopener';return a}
+function render(x){var it=x.it,w=x.w,ph=D.photos[(w&&w.img)||it.img];var tag=w?w.tag:'Anytime';var y=st.ds[0].y;
+ var card=$('result');card.innerHTML='';
+ var fig=el('div','rimg');var img=el('img');img.src=ph.src;img.alt=ph.cap;img.referrerPolicy='no-referrer';fig.appendChild(img);
+ fig.appendChild(el('span','pill',(TAG[tag]||'📍')+' '+tag));
+ var cost=st.len==='day'?it.cost:it.over.cost;fig.appendChild(el('span','cost',cost));card.appendChild(fig);
+ var b=el('div','rbody');var h=el('h2',null,it.name);var ja=el('span','ja',it.ja+' · '+it.area);h.appendChild(ja);b.appendChild(h);
+ var why=el('div','why');why.appendChild(el('b',null,w?'Why then':'Good any time'));why.appendChild(el('p',null,w?w.why:it.any));
+ if(w)why.appendChild(el('p','when','📅 '+fmtWin(w)+' (typical). Confirm this year’s dates.'));b.appendChild(why);
+ if(w&&it.any)b.appendChild(el('p','also',it.any));
+ var f=el('div','facts');[['⏱ Travel','One way, '+it.time],['💴 Rough solo cost',cost+(st.len==='day'?' for the day':'')],['🚆 How to get there',it.how]].forEach(function(r){var d=el('div');d.appendChild(el('small',null,r[0]));d.appendChild(el('p',null,r[1]));f.appendChild(d)});b.appendChild(f);
+ if(st.len==='over'){var o=el('div','over');o.appendChild(el('h3',null,'🛏️ Overnight plan'));
+  [['Stay',it.over.stay],['Day 1',it.over.d1],['Day 2',it.over.d2]].forEach(function(r){var d=el('div','orow');d.appendChild(el('b',null,r[0]));d.appendChild(el('p',null,r[1]));o.appendChild(d)});b.appendChild(o)}
+ var acts=el('div','acts');acts.appendChild(link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(it.map),'📍 Map'));
+ acts.appendChild(link('https://www.google.com/search?q='+encodeURIComponent(it.q+' '+y),'🔎 Check '+y+' dates'));
+ if(it.link)acts.appendChild(link(it.link[1],'ℹ️ '+it.link[0]));b.appendChild(acts);
+ var cr=el('p','credit');cr.appendChild(document.createTextNode('Photo: '+ph.cap+', '+ph.author+', '));cr.appendChild(link(ph.licurl,ph.lic,'plain'));cr.appendChild(document.createTextNode(' · '));cr.appendChild(link(ph.page,'source','plain'));b.appendChild(cr);
+ card.appendChild(b);card.hidden=false;card.classList.remove('show');void card.offsetWidth;card.classList.add('show');
+ others(x);
+}
+function others(cur){var box=$('others');box.innerHTML='';var seen={};seen[cur.it.id]=1;var list=[];
+ st.pool.forEach(function(x){if(!x.w||seen[x.it.id])return;seen[x.it.id]=1;list.push(x)});
+ if(!list.length){box.hidden=true;return}box.hidden=false;box.appendChild(el('h3',null,'Also on around then'));
+ var ul=el('div','chips');list.slice(0,8).forEach(function(x){var c=el('button','chip',(TAG[x.w.tag]||'')+' '+x.it.name);c.type='button';c.onclick=function(){st.last=x.it.id+x.w.why;render(x);$('result').scrollIntoView({behavior:'smooth',block:'start'})};ul.appendChild(c)});box.appendChild(ul)}
+var PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+function face(n){var d=$('die');var s='';for(var i=0;i<9;i++)s+='<i'+(PIPS[n].indexOf(i)>-1?' class="on"':'')+'></i>';d.innerHTML=s}
+var rolling=false;
+function roll(){if(rolling)return;build();if(!st.pool.length){$('ctx').textContent='No ideas match. Try the other trip length.';return}
+ rolling=true;var btn=$('rollbtn');btn.classList.add('rolling');btn.setAttribute('aria-busy','true');if(navigator.vibrate)try{navigator.vibrate(25)}catch(e){}
+ var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;var t=0,steps=reduce?1:9;
+ var iv=setInterval(function(){face(1+Math.floor(Math.random()*6));if(++t>=steps){clearInterval(iv);var x=pick();var n=1+Math.floor(Math.random()*6);face(n);
+  setTimeout(function(){btn.classList.remove('rolling');btn.removeAttribute('aria-busy');rolling=false;render(x);$('rolllabel').textContent='Roll again';
+   if(window.innerWidth<720)$('result').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})},reduce?0:180)}},90)}
+function seg(name,val){document.querySelectorAll('[data-'+name+']').forEach(function(b){var on=b.getAttribute('data-'+name)===val;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});}
+document.querySelectorAll('[data-span]').forEach(function(b){b.onclick=function(){st.span=b.getAttribute('data-span');seg('span',st.span);$('whenlabel').textContent=st.span==='week'?'Week starting':'Date';build()}});
+document.querySelectorAll('[data-len]').forEach(function(b){b.onclick=function(){st.len=b.getAttribute('data-len');seg('len',st.len);build()}});
+$('when').value=tokyoToday();$('when').onchange=build;$('rollbtn').onclick=roll;face(5);build();
+})();
+"""
+
+
+def roll_page():
+    n = len(IDEAS)
+    body = f"""<main class="roll">
+<section class="rollhead"><div class="wrap">
+<span class="pill">🎲 Idea generator</span>
+<h1>Roll a trip</h1>
+<p class="tag">Pick a date or a week, choose a day trip or a night away, and roll. The dice picks from {n} places near Tokyo, favouring festivals, flowers, leaves, snow and lights that usually happen then.</p>
+</div></section>
+<div class="wrap">
+<section class="panel" aria-label="Roll settings">
+<div class="ctl"><small>When</small><div class="segs"><button type="button" class="on" data-span="day" aria-pressed="true">One day</button><button type="button" data-span="week" aria-pressed="false">A week</button></div></div>
+<label class="ctl"><small id="whenlabel">Date</small><input type="date" id="when"></label>
+<div class="ctl"><small>Trip length</small><div class="segs"><button type="button" class="on" data-len="day" aria-pressed="true">Day trip</button><button type="button" data-len="over" aria-pressed="false">Overnight</button></div></div>
+<p class="ctx" id="ctx" aria-live="polite"></p>
+<button type="button" class="rollbtn" id="rollbtn" aria-label="Roll the dice"><span class="die" id="die" aria-hidden="true"></span><span id="rolllabel">Roll the dice</span></button>
+</section>
+<article class="result" id="result" hidden aria-live="polite"></article>
+<section class="others" id="others" hidden></section>
+<p class="note rollnote">Dates are the usual yearly windows from official and travel guides, not this year's confirmed dates. Tap "Check dates" before you go. Costs are rough solo estimates for trains or buses, entry and simple meals.</p>
+</div>
+</main>
+<script type="application/json" id="rolldata">{roll_data()}</script>
+<script>{ROLL_JS}</script>"""
+    return page("Roll a trip · random day trip and overnight ideas from Tokyo", body,
+                "Roll the dice for a random day trip or overnight idea from Tokyo that fits what usually happens on a date or week.",
+                "roll", "#e11d48")
+
+
+ROLL_CSS = r"""
+/* Roll page */
+.rollhead{background:radial-gradient(120% 140% at 0% 0%,#fb7185 0%,#e11d48 45%,#881337 100%);color:#fff;padding:1.6rem 0 3.6rem}
+.rollhead h1{font-size:clamp(2.4rem,10vw,3.6rem);margin:.5rem 0 .2rem;font-weight:800;letter-spacing:-.04em}
+.rollhead .pill{background:rgba(255,255,255,.2)}
+.panel{position:relative;margin-top:-2.4rem;background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:1rem;display:grid;gap:.85rem}
+.ctl{display:grid;gap:.35rem}.ctl small{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.segs{display:grid;grid-template-columns:1fr 1fr;background:#f1f5f9;border-radius:14px;padding:4px;gap:4px}
+.segs button{font:inherit;font-weight:700;font-size:.92rem;border:0;background:transparent;color:var(--mute);padding:.6rem;border-radius:11px;cursor:pointer}
+.segs button.on{background:#fff;color:var(--c);box-shadow:0 1px 3px rgba(15,23,42,.15)}
+.ctl input[type=date]{font:inherit;font-size:1rem;padding:.65rem .8rem;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);width:100%;min-height:2.9rem}
+.ctx{margin:0;font-size:.88rem;color:var(--mute)}
+.rollbtn{font:inherit;display:flex;align-items:center;justify-content:center;gap:.9rem;width:100%;border:0;border-radius:18px;padding:.9rem 1rem;background:var(--c);color:#fff;font-size:1.15rem;font-weight:800;cursor:pointer;box-shadow:0 10px 24px color-mix(in srgb,var(--c) 40%,transparent);-webkit-tap-highlight-color:transparent;transition:transform .12s}
+.rollbtn:active{transform:scale(.97)}
+.die{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:3px;width:3.1rem;height:3.1rem;padding:.45rem;background:#fff;border-radius:12px;box-shadow:inset 0 -4px 0 rgba(15,23,42,.12),0 4px 10px rgba(0,0,0,.25)}
+.die i{display:block;border-radius:50%}.die i.on{background:#e11d48}
+.rollbtn.rolling .die{animation:tumble .9s cubic-bezier(.3,.7,.4,1)}
+@keyframes tumble{0%{transform:rotate(0) translateY(0)}20%{transform:rotate(-120deg) translateY(-14px) scale(1.08)}45%{transform:rotate(-260deg) translateY(2px)}70%{transform:rotate(-340deg) translateY(-6px)}100%{transform:rotate(-360deg) translateY(0)}}
+@media (prefers-reduced-motion:reduce){.rollbtn.rolling .die{animation:none}.result.show{animation:none}}
+.result{margin-top:1.2rem;background:var(--card);border-radius:22px;overflow:hidden;box-shadow:var(--sh);scroll-margin-top:4.5rem}
+.result.show{animation:reveal .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes reveal{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+.rimg{position:relative;aspect-ratio:16/10;background:#e2e8f0}
+.rimg img{width:100%;height:100%;object-fit:cover;display:block}
+.rimg .pill{position:absolute;left:.75rem;top:.75rem}
+.rimg .cost{position:absolute;right:.75rem;bottom:.75rem;background:rgba(15,23,42,.78);color:#fff;font-weight:700;font-size:.82rem;padding:.3rem .65rem;border-radius:999px;backdrop-filter:blur(6px)}
+.rbody{padding:1rem 1.1rem 1.1rem}
+.rbody h2{margin:0 0 .8rem;font-size:1.5rem}
+.why{background:color-mix(in srgb,var(--c) 8%,#fff);border-left:4px solid var(--c);border-radius:12px;padding:.7rem .85rem}
+.why b{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--c)}.why p{margin:.2rem 0 0}
+.why .when{font-size:.86rem;color:var(--mute);margin-top:.45rem}
+.also{color:var(--mute);font-size:.92rem;margin:.75rem 0 0}
+.facts{display:grid;gap:.6rem;margin-top:.9rem}
+.facts div{background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:.6rem .8rem}
+.facts small{font-size:.72rem;font-weight:700;color:var(--mute)}.facts p{margin:.15rem 0 0;font-size:.94rem}
+.over{margin-top:.9rem;border:1px dashed color-mix(in srgb,var(--c) 45%,#fff);border-radius:16px;padding:.8rem .9rem}
+.over h3{margin:0 0 .5rem}.orow{display:grid;grid-template-columns:3.4rem 1fr;gap:.5rem;padding:.35rem 0;border-top:1px solid var(--line)}
+.orow b{font-size:.82rem;color:var(--c)}.orow p{margin:0;font-size:.92rem}
+.acts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.acts .btn{text-decoration:none;font-weight:700;font-size:.85rem;padding:.5rem .85rem;border-radius:999px;background:color-mix(in srgb,var(--c) 10%,#fff);color:var(--c)}
+.result .credit{font-size:.7rem;color:var(--mute);margin:.9rem 0 0}.result .credit a{color:var(--mute)}
+.others{margin-top:1.2rem}.others h3{margin:0 0 .6rem}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{font:inherit;font-size:.85rem;font-weight:600;border:1px solid var(--line);background:#fff;border-radius:999px;padding:.45rem .8rem;cursor:pointer;color:var(--ink)}
+.rollnote{margin:1.4rem 0 0}
+.rollcta{display:flex;align-items:center;gap:1rem;margin:1.4rem 0 0;padding:1rem 1.1rem;border-radius:22px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#f43f5e,#9f1239);box-shadow:var(--sh)}
+.rollcta b{font-size:1.1rem}
+.minidie{flex:none;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);width:3rem;height:3rem;padding:.45rem;background:#fff;border-radius:12px;transform:rotate(-10deg)}
+.minidie i{width:.5rem;height:.5rem;border-radius:50%;background:#e11d48}
+.minidie i:nth-child(1){grid-area:1/1}.minidie i:nth-child(2){grid-area:1/3}.minidie i:nth-child(3){grid-area:2/2}.minidie i:nth-child(4){grid-area:3/1}.minidie i:nth-child(5){grid-area:3/3}
+@media (min-width:720px){.panel{grid-template-columns:1fr 1fr 1fr;align-items:end}.ctx,.rollbtn{grid-column:1/-1}
+.result{display:grid;grid-template-columns:1fr 1fr}.rimg{aspect-ratio:auto;min-height:100%}.facts{grid-template-columns:1fr 1fr}.facts div:last-child{grid-column:1/-1}}
+"""
 
 
 CSS = r"""
@@ -294,7 +473,7 @@ background:rgba(255,255,255,.86);backdrop-filter:saturate(1.6) blur(14px);-webki
 .hja{margin:.1rem 0 .5rem;font-size:1.15rem;opacity:.9}
 .tag{margin:.3rem 0 0;font-size:1.05rem;max-width:34rem;opacity:.95}
 .pill{display:inline-block;background:var(--c);color:#fff;font-weight:700;font-size:.78rem;letter-spacing:.02em;padding:.32rem .7rem;border-radius:999px}
-.herocredit{position:absolute;z-index:1;right:.6rem;bottom:.5rem;left:.6rem;margin:0;text-align:right;font-size:.62rem;opacity:.75}
+.herocredit{position:absolute;z-index:1;right:.6rem;top:.45rem;left:.6rem;margin:0;text-align:right;font-size:.62rem;opacity:.8;text-shadow:0 1px 3px rgba(0,0,0,.7)}
 .herocredit a{color:#fff}
 .herostats{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
 .herostats span{background:rgba(255,255,255,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);padding:.45rem .8rem;border-radius:12px;font-size:.85rem}
@@ -439,7 +618,8 @@ for k, t in enumerate(TS):
         f.write(trip_page(t, TS[k - 1] if k else None, TS[k + 1] if k + 1 < len(TS) else None))
 open(os.path.join(OUT, "index.html"), "w").write(index())
 open(os.path.join(OUT, "credits.html"), "w").write(credits())
-open(os.path.join(OUT, "style.css"), "w").write(CSS.strip() + "\n")
+open(os.path.join(OUT, "roll.html"), "w").write(roll_page())
+open(os.path.join(OUT, "style.css"), "w").write(CSS.strip() + "\n" + ROLL_CSS.strip() + "\n")
 open(os.path.join(OUT, "README.md"), "w").write(
     "# Winter day trips from Tokyo\n\nStatic site: six hour-by-hour winter day trips (Dec 25, 2026 to Jan 3, 2027). "
     "Plain HTML and CSS, no build step on Vercel.\n\nTo regenerate: `python3 build/gen.py .`\n\n"
