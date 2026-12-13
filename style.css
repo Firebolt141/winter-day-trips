@@ -191,7 +191,7 @@ background:rgba(255,255,255,.86);backdrop-filter:saturate(1.6) blur(14px);-webki
 .rimg{position:relative;aspect-ratio:16/10;background:#e2e8f0}
 .rimg img{width:100%;height:100%;object-fit:cover;display:block}
 .rimg .pill{position:absolute;left:.75rem;top:.75rem}
-.rimg .cost{position:absolute;right:.75rem;bottom:.75rem;background:rgba(15,23,42,.78);color:#fff;font-weight:700;font-size:.82rem;padding:.3rem .65rem;border-radius:999px;backdrop-filter:blur(6px)}
+.rimg .cost{position:absolute;right:.75rem;bottom:.75rem;top:auto;max-width:62%;text-align:right;background:rgba(15,23,42,.78);color:#fff;font-weight:700;font-size:.82rem;padding:.3rem .65rem;border-radius:999px;backdrop-filter:blur(6px)}
 .rbody{padding:1rem 1.1rem 1.1rem}
 .rbody h2{margin:0 0 .8rem;font-size:1.5rem}
 .why{background:color-mix(in srgb,var(--c) 8%,#fff);border-left:4px solid var(--c);border-radius:12px;padding:.7rem .85rem}
