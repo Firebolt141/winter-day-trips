@@ -4,6 +4,8 @@ import html, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from data import IMG, TRIPS
 from ideas import IDEAS, PHOTOS
+from stops import PH, STOP, FOOD, PLACE
+from book import BOOK
 import json
 
 OUT = sys.argv[1]
@@ -12,19 +14,19 @@ CHECKED = ("Prices, hours and times were checked on Dec 13, 2026. Times marked t
            "check Jorudan or Navitime on the day. Over New Year (about Dec 30 to Jan 3) many lines run holiday timetables.")
 
 TS = sorted(TRIPS, key=lambda t: t["order"])
+ACCENT = "#b5573a"
 
-# Per-trip colour and short label
+# Per-trip muted colour and short label
 THEME = {
-    "hakone": ("#047857", "Hakone"),
-    "nikko": ("#b91c1c", "Nikko"),
-    "ashikaga": ("#7c3aed", "Ashikaga"),
-    "kamakura-enoshima": ("#1d4ed8", "Kamakura"),
-    "takao": ("#c2410c", "Takao"),
-    "kawagoe": ("#9a3412", "Kawagoe"),
+    "hakone": ("#4f7a5e", "Hakone"),
+    "nikko": ("#a9503a", "Nikko"),
+    "ashikaga": ("#7a5876", "Ashikaga"),
+    "kamakura-enoshima": ("#47687f", "Kamakura"),
+    "takao": ("#a4742a", "Takao"),
+    "kawagoe": ("#8c5a3e", "Kawagoe"),
 }
 
-MODE = {"train": ("🚆", "Train"), "bus": ("🚌", "Bus"), "boat": ("⛴️", "Boat"), "cable": ("🚡", "Cable car / ropeway"),
-        "walk": ("🚶", "Walk"), "ticket": ("🎫", "Ticket")}
+MODE = {"train": "Train", "bus": "Bus", "boat": "Boat", "cable": "Cable car", "walk": "Walk", "ticket": "Ticket"}
 
 # Transport legs: (slug, time) -> (mode, duration, fare)
 LEGS = {
@@ -60,6 +62,16 @@ LEGS = {
 }
 
 ICON_MAP = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>')
+FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;display=swap">')
+
+ALLPHOTOS = dict(IMG)
+ALLPHOTOS.update(PHOTOS)
+ALLPHOTOS.update(PH)
+
+
+def ph(k):
+    return ALLPHOTOS[k]
 
 
 def maplink(q):
@@ -80,6 +92,13 @@ def credit(i):
             f'<a href="{i["page"]}">source</a>')
 
 
+def img(k, cls="", eager=False):
+    i = ph(k)
+    load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
+    c = f' class="{cls}"' if cls else ""
+    return f'<img{c} src="{i["src"]}" alt="{e(i["cap"])}" {load} referrerpolicy="no-referrer">'
+
+
 def daynav(cur):
     chips = []
     for t in TS:
@@ -89,12 +108,12 @@ def daynav(cur):
         chips.append(f'<a href="/{t["slug"]}.html" style="--c:{col}"{on}><b>{mo} {d}</b><span>{short}</span></a>')
     home = ' aria-current="page" class="on"' if cur == "home" else ""
     roll = ' aria-current="page" class="on"' if cur == "roll" else ""
-    return (f'<nav class="daynav" aria-label="Trips"><a href="/"{home} class="homechip" style="--c:#111827">'
+    return (f'<nav class="daynav" aria-label="Trips"><a href="/"{home} style="--c:#2b2a27">'
             f'<b>All</b><span>Overview</span></a>'
-            f'<a href="/roll.html"{roll} class="rollchip" style="--c:#e11d48"><b>🎲 Roll</b><span>Ideas</span></a>{"".join(chips)}</nav>')
+            f'<a href="/roll.html"{roll} style="--c:{ACCENT}"><b>Roll</b><span>Ideas</span></a>{"".join(chips)}</nav>')
 
 
-def page(title, body, desc, cur, color="#111827", preload=None):
+def page(title, body, desc, cur, color=ACCENT, preload=None):
     pre = f'<link rel="preload" as="image" href="{preload}">' if preload else ""
     return f"""<!doctype html>
 <html lang="en">
@@ -103,13 +122,13 @@ def page(title, body, desc, cur, color="#111827", preload=None):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-<meta name="theme-color" content="{color}">
-<link rel="preconnect" href="https://thumb.wikimedia.org">
+<meta name="theme-color" content="#faf9f5">
+{FONTS}
 {pre}
 <link rel="stylesheet" href="/style.css">
 </head>
 <body style="--c:{color}">
-<header class="bar"><a href="/" class="brand">冬<span>Winter Day Trips</span></a>{daynav(cur)}</header>
+<header class="bar"><a href="/" class="brand">Winter Day Trips</a>{daynav(cur)}</header>
 {body}
 <footer class="foot">
 <p>{e(CHECKED)}</p>
@@ -123,26 +142,26 @@ def page(title, body, desc, cur, color="#111827", preload=None):
 def leg(t, step):
     tm, title, ja, detail, mq, kind = step
     mode, dur, fare = LEGS.get((t["slug"], tm), ("train", "", ""))
-    ic, lab = MODE[mode]
-    chips = ""
-    if dur:
-        chips += f'<span class="chip">⏱ {e(dur)}</span>'
-    if fare:
-        chips += f'<span class="chip">¥ {e(fare.replace("¥", "", 1)) if fare.startswith("¥") else e(fare)}</span>'
+    meta = [MODE[mode]] + [x for x in (dur, fare) if x]
     jah = f'<span class="ja">{e(ja)}</span>' if ja else ""
     return f"""<li class="leg"><time>{e(tm)}</time><div class="legbox">
-<div class="mode" title="{lab}">{ic}</div>
-<div class="legmain"><h3>{e(title)}</h3>{jah}<div class="chips">{chips}</div>
-<p>{e(detail)}</p>{mapbtn(mq)}</div></div></li>"""
+<p class="legmeta">{" · ".join(e(m) for m in meta)}</p><h3>{e(title)}</h3>{jah}
+<p>{e(detail)}</p>{mapbtn(mq)}</div></li>"""
 
 
-def stop(step):
+def stop(t, step):
     tm, title, ja, detail, mq, kind = step
     lab = {"see": "See", "eat": "Eat", "tip": "Tip"}[kind]
-    ic = {"see": "📍", "eat": "🍜", "tip": "💡"}[kind]
     jah = f'<span class="ja">{e(ja)}</span>' if ja else ""
-    return f"""<li class="stop {kind}"><time>{e(tm)}</time><div class="stopcard">
-<span class="kind">{ic} {lab}</span><h3>{e(title)}</h3>{jah}<p>{e(detail)}</p>{mapbtn(mq, "Open in Maps")}</div></li>"""
+    k = STOP.get(t["slug"], {}).get(tm)
+    pic, cr = "", ""
+    if k:
+        i = ph(k)
+        pic = f'<div class="stimg">{img(k)}</div>'
+        note = " Not a photo of this restaurant." if kind == "eat" and k not in PLACE and k in PH else ""
+        cr = f'<p class="phcredit">{e(i["cap"])}.{note} {credit(i)}</p>'
+    return f"""<li class="stop {kind}"><time>{e(tm)}</time><div class="stopcard">{pic}<div class="stbody">
+<span class="kind">{lab}</span><h3>{e(title)}</h3>{jah}<p>{e(detail)}</p>{mapbtn(mq, "Open in Maps")}{cr}</div></div></li>"""
 
 
 def highlights(t, n=3):
@@ -153,54 +172,77 @@ def highlights(t, n=3):
     return out[:n]
 
 
+LEVEL = {"advisable": "Book ahead", "optional": "Optional", "none": "No booking"}
+
+
+def bookbox(t):
+    rows = BOOK.get(t["slug"], [])
+    if not rows:
+        return ""
+    lis = "".join(f'<li class="{lv}"><span class="lvl">{LEVEL[lv]}</span><div><b>{e(what)}</b><p>{e(note)}</p></div></li>'
+                  for what, lv, note in rows)
+    needs = any(lv == "advisable" for _, lv, _ in rows)
+    head = "Book ahead" if needs else "Nothing you have to book"
+    return f'<section class="book" id="book"><h2>{head}</h2><p class="note">Checked Dec 13, 2026. Nothing has been booked for you.</p><ul>{lis}</ul></section>'
+
+
+def foodcard(t, idx, f):
+    n, ja, w, dsc, h, mq = f
+    k = FOOD[t["slug"]][idx]
+    i = ph(k)
+    if k in PLACE:
+        note = " Shows the area, not this restaurant."
+    else:
+        note = " A photo of the dish, not of this restaurant."
+    return f"""<article class="food"><div class="fimg">{img(k)}</div><div class="fbody"><h3>{e(n)}</h3><span class="ja">{e(ja)}</span>
+<p class="where">{e(w)}</p><p>{e(dsc)}</p><p class="hours">{e(h)}</p>{mapbtn(mq)}
+<p class="phcredit">{e(i["cap"])}.{note} {credit(i)}</p></div></article>"""
+
+
 def trip_page(t, prev, nxt):
     col, short = THEME[t["slug"]]
     hero = IMG[t["hero"]]
-    wd, mo, d = daynum(t)
-    steps = "".join(leg(t, s) if s[5] == "go" else stop(s) for s in t["timeline"])
+    steps = "".join(leg(t, s) if s[5] == "go" else stop(t, s) for s in t["timeline"])
     pb = ""
     if t.get("plan_b"):
         b = t["plan_b"]
-        rows = "".join(f'<li class="stop see"><time>{e(a)}</time><div class="stopcard"><h3>{e(c)}</h3><p>{e(dd)}</p></div></li>' for a, c, dd in b["steps"])
+        rows = "".join(f'<li class="stop see"><time>{e(a)}</time><div class="stopcard"><div class="stbody"><h3>{e(c)}</h3><p>{e(dd)}</p></div></div></li>' for a, c, dd in b["steps"])
         pb = f'<details class="planb"><summary>{e(b["title"])}</summary><ol class="tl">{rows}</ol></details>'
     events = "".join(f"<li>{e(x)}</li>" for x in t["events"])
     watch = "".join(f"<li>{e(x)}</li>" for x in t["watch"])
-    food = "".join(f"""<article class="food"><h3>{e(n)}</h3><span class="ja">{e(ja)}</span>
-<p class="where">{e(w)}</p><p>{e(dsc)}</p><p class="hours">🕒 {e(h)}</p>{mapbtn(mq)}</article>""" for n, ja, w, dsc, h, mq in t["food"])
+    food = "".join(foodcard(t, i, f) for i, f in enumerate(t["food"]))
     sights = "".join(f'<li><div><b>{e(a)}</b><span>{e(b)}</span></div><em>{e(c)}</em></li>' for a, b, c in t["sights"])
     budget = "".join(f'<li><span>{e(a)}</span><b>{e(b)}</b></li>' for a, b in t["budget_lines"])
-    gallery = "".join(f'<figure><img src="{IMG[k]["src"]}" alt="{e(IMG[k]["cap"])}" loading="lazy" referrerpolicy="no-referrer"><figcaption><b>{e(IMG[k]["cap"])}</b>{credit(IMG[k])}</figcaption></figure>' for k in t["gallery"])
+    gallery = "".join(f'<figure>{img(k)}<figcaption><b>{e(IMG[k]["cap"])}</b>{credit(IMG[k])}</figcaption></figure>' for k in t["gallery"])
     nextcard = ""
     if nxt:
-        ni = IMG[nxt["hero"]]
         nc, _ = THEME[nxt["slug"]]
-        nextcard = f"""<a class="nextcard" href="/{nxt['slug']}.html" style="--c:{nc}"><img src="{ni['src']}" alt="" loading="lazy" referrerpolicy="no-referrer">
+        nextcard = f"""<a class="nextcard" href="/{nxt['slug']}.html" style="--c:{nc}">{img(nxt['hero'])}
 <div><span>Next trip · {e(nxt['date'])}</span><b>{e(nxt['name'])} <span class="ja">{e(nxt['ja'])}</span></b></div></a>"""
-    prevlink = f'<a class="prevlink" href="/{prev["slug"]}.html">← {e(prev["name"])}</a>' if prev else '<a class="prevlink" href="/">← All trips</a>'
+    prevlink = f'<a href="/{prev["slug"]}.html">← {e(prev["name"])}</a>' if prev else '<a href="/">← All trips</a>'
     body = f"""<main class="trip">
-<section class="hero"><img src="{hero['src']}" alt="{e(hero['cap'])}" fetchpriority="high" referrerpolicy="no-referrer">
-<div class="heroin"><span class="pill">{e(t['date'])}</span>
-<h1>{e(t['name'])}</h1><p class="hja">{e(t['ja'])}</p><p class="tag">{e(t['tagline'])}</p></div>
-<p class="herocredit">{e(hero['cap'])}. {credit(hero)}</p></section>
-<section class="stats">
-<div><span>Leave</span><b>{e(t['leave'])}</b></div>
-<div><span>Back</span><b>{e(t['home'])}</b></div>
-<div><span>Budget</span><b>{e(t['budget'])}</b></div>
-<div><span>Backup day</span><b>{e(t['backup'])}</b></div>
-</section>
-<nav class="jump"><a href="#plan">Plan</a><a href="#events">Events</a><a href="#food">Food</a><a href="#costs">Costs</a><a href="#tips">Tips</a></nav>
 <div class="wrap">
+<header class="intro"><p class="eyebrow">{e(t['date'])} · Day trip</p>
+<h1>{e(t['name'])} <span class="ja">{e(t['ja'])}</span></h1><p class="lede">{e(t['tagline'])}</p></header>
+<figure class="heroimg">{img(t['hero'], eager=True)}<figcaption>{e(hero['cap'])}. {credit(hero)}</figcaption></figure>
+<dl class="stats">
+<div><dt>Leave</dt><dd>{e(t['leave'])}</dd></div>
+<div><dt>Back</dt><dd>{e(t['home'])}</dd></div>
+<div><dt>Budget</dt><dd>{e(t['budget'])}</dd></div>
+<div><dt>Backup day</dt><dd>{e(t['backup'])}</dd></div>
+</dl>
+{bookbox(t)}
+<nav class="jump"><a href="#plan">Plan</a><a href="#events">Events</a><a href="#food">Food</a><a href="#costs">Costs</a><a href="#tips">Tips</a></nav>
 <aside class="callout why"><b>Why this date</b><p>{e(t['why'])}</p></aside>
 <section id="events"><h2>Festivals &amp; events</h2><ul class="eventlist">{events}</ul></section>
 <section id="plan"><h2>Hour by hour</h2><p class="note">Times are typical unless they say exact. Check the next departure on the day.</p>
-<div class="legend"><span>🚆 Travel leg</span><span>📍 Sight</span><span>🍜 Food</span></div>
 <ol class="tl">{steps}</ol>{pb}</section>
-<section class="gallery" aria-label="Photos">{gallery}</section>
-<section id="food"><h2>Where to eat</h2><div class="foods">{food}</div></section>
+<section class="gallery" aria-label="More photos">{gallery}</section>
+<section id="food"><h2>Where to eat</h2><p class="note">Where no free photo of a restaurant exists, the card shows its dish or area instead.</p><div class="foods">{food}</div></section>
 <section id="costs"><h2>Hours &amp; fees</h2><ul class="fees">{sights}</ul>
 <h2>Budget</h2><div class="budget"><div class="btotal"><span>Total for the day</span><b>{e(t['budget'])}</b></div><ul>{budget}</ul></div></section>
-<section id="tips"><aside class="callout warn"><b>⚠️ Watch out for</b><ul>{watch}</ul></aside>
-<aside class="callout cold"><b>🧥 Weather &amp; packing</b><p>{e(t['weather'])}</p></aside></section>
+<section id="tips"><aside class="callout warn"><b>Watch out for</b><ul>{watch}</ul></aside>
+<aside class="callout cold"><b>Weather &amp; packing</b><p>{e(t['weather'])}</p></aside></section>
 {nextcard}
 <p class="pager">{prevlink}<a href="/">All trips</a></p>
 </div>
@@ -210,7 +252,6 @@ def trip_page(t, prev, nxt):
 
 def index():
     hero = IMG["takao_fuji"]
-    # Break calendar Dec 25 .. Jan 3
     bydate = {daynum(t)[1] + " " + daynum(t)[2]: t for t in TS}
     days = [("Fri", "Dec", "25"), ("Sat", "Dec", "26"), ("Sun", "Dec", "27"), ("Mon", "Dec", "28"), ("Tue", "Dec", "29"),
             ("Wed", "Dec", "30"), ("Thu", "Dec", "31"), ("Fri", "Jan", "1"), ("Sat", "Jan", "2"), ("Sun", "Jan", "3")]
@@ -230,46 +271,58 @@ def index():
         col, short = THEME[t["slug"]]
         hl = "".join(f"<li>{e(h)}</li>" for h in highlights(t))
         cards.append(f"""<a class="tcard" href="/{t['slug']}.html" style="--c:{col}">
-<div class="tcimg"><img src="{i['src']}" alt="{e(i['cap'])}" loading="lazy" referrerpolicy="no-referrer"><span class="pill">{e(t['date'])}</span><span class="cost">{e(t['budget'].replace('about ', '~'))}</span></div>
-<div class="tcbody"><h2>{e(t['name'])} <span class="ja">{e(t['ja'])}</span></h2><p>{e(t['tagline'])}</p>
+<div class="tcimg">{img(t['hero'])}</div>
+<div class="tcbody"><p class="eyebrow">{e(t['date'])} · {e(t['budget'])}</p><h2>{e(t['name'])} <span class="ja">{e(t['ja'])}</span></h2><p>{e(t['tagline'])}</p>
 <ul class="hl">{hl}</ul>
-<p class="meta">🚆 Leave {e(t['leave'])} · Backup {e(t['backup'])}</p>
+<p class="meta">Leave {e(t['leave'])} · Backup {e(t['backup'])}</p>
 <p class="credit">Photo: {e(i['author'])}, {e(i['lic'])}</p></div></a>""")
+    tobook = []
+    for t in TS:
+        for what, lv, note in BOOK.get(t["slug"], []):
+            if lv == "advisable":
+                col, _ = THEME[t["slug"]]
+                tobook.append(f'<li style="--c:{col}"><a href="/{t["slug"]}.html#book"><b>{e(t["name"])} · {e(t["date"])}</b><span>{e(what)}. {e(note.split(". ")[0])}.</span></a></li>')
     body = f"""<main class="home">
-<section class="hero homehero"><img src="{hero['src']}" alt="{e(hero['cap'])}" fetchpriority="high" referrerpolicy="no-referrer">
-<div class="heroin"><span class="pill">Dec 25, 2026 to Jan 3, 2027</span><h1>Six winter day trips from Tokyo</h1>
-<p class="tag">Solo, on a budget, back home every night. Hour-by-hour plans with trains, fares, food and festivals.</p>
-<div class="herostats"><span><b>6</b> trips</span><span><b>~¥45,000</b> total</span><span><b>1</b> rest day</span></div></div>
-<p class="herocredit">{e(hero['cap'])}. {credit(hero)}</p></section>
 <div class="wrap">
+<header class="intro"><p class="eyebrow">Dec 25, 2026 to Jan 3, 2027</p>
+<h1>Six winter day trips from Tokyo</h1>
+<p class="lede">Solo, on a budget, back home every night. Hour-by-hour plans with trains, fares, food and festivals.</p>
+<p class="herostats"><span><b>6</b> trips</span><span><b>~¥45,000</b> in total</span><span><b>1</b> rest day</span></p></header>
+<figure class="heroimg">{img('takao_fuji', eager=True)}<figcaption>{e(hero['cap'])}. {credit(hero)}</figcaption></figure>
 <section><h2>Your break at a glance</h2><div class="cal">{''.join(cal)}</div>
 <p class="note">Free days double as backup dates if the weather turns.</p></section>
+<section class="book home-book"><h2>Worth booking ahead</h2><p class="note">Everything else is buy-on-the-day. Each trip page has the full list.</p><ul class="tobook">{''.join(tobook)}</ul></section>
 <section class="cards">{''.join(cards)}</section>
 <a class="rollcta" href="/roll.html"><span class="minidie" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
 <span><b>Feeling spontaneous?</b><br>Roll the dice for a day trip or overnight idea that fits what's on any date or week of the year.</span></a>
-<section><h2>For every trip</h2><div class="essentials">
-<div><span>💳</span><p>A Suica or PASMO card covers every train and most buses. Day passes (Hakone, Enoshima-Kamakura, Nikko bus) are bought separately.</p></div>
-<div><span>🎍</span><p>From about Dec 30 to Jan 3 many lines run holiday timetables, and some shops close or shorten hours.</p></div>
-<div><span>🌤️</span><p>Late December looks mild, with near-normal or above-normal rain. Sunset is about 16:30 to 16:40.</p></div>
-<div><span>🎒</span><p>Warm layers, gloves, hat, hand warmers, a small towel, a power bank and shoes with grip (Nikko and Takao can be icy).</p></div>
-<div><span>📍</span><p>Every stop has a Map button that opens Google Maps with the Japanese name.</p></div>
-</div></section>
+<section><h2>For every trip</h2><dl class="essentials">
+<div><dt>Paying</dt><dd>A Suica or PASMO card covers every train and most buses. Day passes (Hakone, Enoshima-Kamakura, Nikko bus) are bought separately.</dd></div>
+<div><dt>New Year</dt><dd>From about Dec 30 to Jan 3 many lines run holiday timetables, and some shops close or shorten hours.</dd></div>
+<div><dt>Weather</dt><dd>Late December looks mild, with near-normal or above-normal rain. Sunset is about 16:30 to 16:40.</dd></div>
+<div><dt>Packing</dt><dd>Warm layers, gloves, hat, hand warmers, a small towel, a power bank and shoes with grip (Nikko and Takao can be icy).</dd></div>
+<div><dt>Maps</dt><dd>Every stop has a Map button that opens Google Maps with the Japanese name.</dd></div>
+</dl></section>
 </div>
 </main>"""
     return page("Six winter day trips from Tokyo", body,
                 "Hour-by-hour winter day trips from Tokyo: Hakone, Nikko, Ashikaga, Kamakura and Enoshima, Mt Takao, Kawagoe.",
-                "home", "#0f172a", hero["src"])
+                "home", ACCENT, hero["src"])
+
+
+def used_stop_photos():
+    keys = []
+    for s in [t["slug"] for t in TS]:
+        for k in list(STOP.get(s, {}).values()) + FOOD.get(s, []):
+            if k in PH and k not in keys:
+                keys.append(k)
+    return keys
 
 
 def credits():
-    allp = list(IMG.values()) + [PHOTOS[k] for k in sorted(used_idea_photos()) if k in PHOTOS]
+    allp = list(IMG.values()) + [PH[k] for k in used_stop_photos()] + [PHOTOS[k] for k in sorted(used_idea_photos()) if k in PHOTOS]
     rows = "".join(f"<li><a href='{i['page']}'>{e(i['cap'])}</a><span>by {e(i['author'])}, <a href='{i['licurl']}'>{e(i['lic'])}</a>. Shown resized, otherwise unchanged.</span></li>" for i in allp)
-    body = f'<main class="wrap plain"><h1>Photo credits</h1><p class="note">All photos come from Wikimedia Commons and load from Wikimedia\'s servers.</p><ul class="creditlist">{rows}</ul></main>'
+    body = f'<main class="wrap plain"><h1>Photo credits</h1><p class="note">All photos come from Wikimedia Commons and load from Wikimedia\'s servers. Dish photos on the food cards show the local specialty, not the restaurant itself.</p><ul class="creditlist">{rows}</ul></main>'
     return page("Photo credits", body, "Photo credits", "credits")
-
-
-ALLPHOTOS = dict(IMG)
-ALLPHOTOS.update(PHOTOS)
 
 
 def used_idea_photos():
@@ -382,58 +435,57 @@ def roll_page():
 <script>{ROLL_JS}</script>"""
     return page("Roll a trip · random day trip and overnight ideas from Tokyo", body,
                 "Roll the dice for a random day trip or overnight idea from Tokyo that fits what usually happens on a date or week.",
-                "roll", "#e11d48")
+                "roll", ACCENT)
 
 
 ROLL_CSS = r"""
 /* Roll page */
-.rollhead{background:radial-gradient(120% 140% at 0% 0%,#fb7185 0%,#e11d48 45%,#881337 100%);color:#fff;padding:1.6rem 0 3.6rem}
-.rollhead h1{font-size:clamp(2.4rem,10vw,3.6rem);margin:.5rem 0 .2rem;font-weight:800;letter-spacing:-.04em}
-.rollhead .pill{background:rgba(255,255,255,.2)}
-.panel{position:relative;margin-top:-2.4rem;background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:1rem;display:grid;gap:.85rem}
-.ctl{display:grid;gap:.35rem}.ctl small{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
-.segs{display:grid;grid-template-columns:1fr 1fr;background:#f1f5f9;border-radius:14px;padding:4px;gap:4px}
-.segs button{font:inherit;font-weight:700;font-size:.92rem;border:0;background:transparent;color:var(--mute);padding:.6rem;border-radius:11px;cursor:pointer}
-.segs button.on{background:#fff;color:var(--c);box-shadow:0 1px 3px rgba(15,23,42,.15)}
-.ctl input[type=date]{font:inherit;font-size:1rem;padding:.65rem .8rem;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);width:100%;min-height:2.9rem}
+.rollhead{padding:2.2rem 0 1.2rem}
+.rollhead h1{margin:.4rem 0 .4rem}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:1.1rem;display:grid;gap:1rem}
+.ctl{display:grid;gap:.4rem}.ctl small{font-size:.75rem;font-weight:500;color:var(--mute)}
+.segs{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.segs button{font:inherit;font-weight:500;font-size:.92rem;border:0;background:transparent;color:var(--mute);padding:.55rem;border-radius:9px;cursor:pointer}
+.segs button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(40,30,10,.1)}
+.ctl input[type=date]{font:inherit;font-size:1rem;padding:.6rem .8rem;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);width:100%;min-height:2.8rem}
 .ctx{margin:0;font-size:.88rem;color:var(--mute)}
-.rollbtn{font:inherit;display:flex;align-items:center;justify-content:center;gap:.9rem;width:100%;border:0;border-radius:18px;padding:.9rem 1rem;background:var(--c);color:#fff;font-size:1.15rem;font-weight:800;cursor:pointer;box-shadow:0 10px 24px color-mix(in srgb,var(--c) 40%,transparent);-webkit-tap-highlight-color:transparent;transition:transform .12s}
-.rollbtn:active{transform:scale(.97)}
-.die{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:3px;width:3.1rem;height:3.1rem;padding:.45rem;background:#fff;border-radius:12px;box-shadow:inset 0 -4px 0 rgba(15,23,42,.12),0 4px 10px rgba(0,0,0,.25)}
-.die i{display:block;border-radius:50%}.die i.on{background:#e11d48}
+.rollbtn{font:inherit;display:flex;align-items:center;justify-content:center;gap:.8rem;width:100%;border:0;border-radius:14px;padding:.8rem 1rem;background:var(--ink);color:#faf9f5;font-size:1.05rem;font-weight:500;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s,background .2s}
+.rollbtn:hover{background:#3d3b36}.rollbtn:active{transform:scale(.98)}
+.die{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:2px;width:2.5rem;height:2.5rem;padding:.38rem;background:#faf9f5;border-radius:10px}
+.die i{display:block;border-radius:50%}.die i.on{background:var(--c)}
 .rollbtn.rolling .die{animation:tumble .9s cubic-bezier(.3,.7,.4,1)}
-@keyframes tumble{0%{transform:rotate(0) translateY(0)}20%{transform:rotate(-120deg) translateY(-14px) scale(1.08)}45%{transform:rotate(-260deg) translateY(2px)}70%{transform:rotate(-340deg) translateY(-6px)}100%{transform:rotate(-360deg) translateY(0)}}
+@keyframes tumble{0%{transform:rotate(0) translateY(0)}20%{transform:rotate(-120deg) translateY(-12px) scale(1.06)}45%{transform:rotate(-260deg) translateY(2px)}70%{transform:rotate(-340deg) translateY(-5px)}100%{transform:rotate(-360deg) translateY(0)}}
 @media (prefers-reduced-motion:reduce){.rollbtn.rolling .die{animation:none}.result.show{animation:none}}
-.result{margin-top:1.2rem;background:var(--card);border-radius:22px;overflow:hidden;box-shadow:var(--sh);scroll-margin-top:4.5rem}
+.result{margin-top:1.2rem;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;scroll-margin-top:5.5rem}
 .result.show{animation:reveal .45s cubic-bezier(.2,.8,.2,1)}
-@keyframes reveal{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
-.rimg{position:relative;aspect-ratio:16/10;background:#e2e8f0}
+@keyframes reveal{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.rimg{position:relative;aspect-ratio:16/10;background:var(--soft)}
 .rimg img{width:100%;height:100%;object-fit:cover;display:block}
-.rimg .pill{position:absolute;left:.75rem;top:.75rem}
-.rimg .cost{position:absolute;right:.75rem;bottom:.75rem;top:auto;max-width:62%;text-align:right;background:rgba(15,23,42,.78);color:#fff;font-weight:700;font-size:.82rem;padding:.3rem .65rem;border-radius:999px;backdrop-filter:blur(6px)}
-.rbody{padding:1rem 1.1rem 1.1rem}
-.rbody h2{margin:0 0 .8rem;font-size:1.5rem}
-.why{background:color-mix(in srgb,var(--c) 8%,#fff);border-left:4px solid var(--c);border-radius:12px;padding:.7rem .85rem}
-.why b{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--c)}.why p{margin:.2rem 0 0}
+.rimg .pill{position:absolute;left:.75rem;top:.75rem;background:rgba(250,249,245,.92);color:var(--ink)}
+.rimg .cost{position:absolute;right:.75rem;bottom:.75rem;max-width:62%;text-align:right;background:rgba(250,249,245,.92);color:var(--ink);font-weight:500;font-size:.8rem;padding:.28rem .65rem;border-radius:999px}
+.rbody{padding:1.1rem 1.15rem 1.2rem}
+.rbody h2{margin:0 0 .9rem;font-size:1.6rem}
+.rbody .why{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:.75rem .9rem}
+.rbody .why b{font-size:.75rem;font-weight:600;color:var(--c)}.rbody .why p{margin:.25rem 0 0}
 .why .when{font-size:.86rem;color:var(--mute);margin-top:.45rem}
 .also{color:var(--mute);font-size:.92rem;margin:.75rem 0 0}
-.facts{display:grid;gap:.6rem;margin-top:.9rem}
-.facts div{background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:.6rem .8rem}
-.facts small{font-size:.72rem;font-weight:700;color:var(--mute)}.facts p{margin:.15rem 0 0;font-size:.94rem}
-.over{margin-top:.9rem;border:1px dashed color-mix(in srgb,var(--c) 45%,#fff);border-radius:16px;padding:.8rem .9rem}
-.over h3{margin:0 0 .5rem}.orow{display:grid;grid-template-columns:3.4rem 1fr;gap:.5rem;padding:.35rem 0;border-top:1px solid var(--line)}
-.orow b{font-size:.82rem;color:var(--c)}.orow p{margin:0;font-size:.92rem}
+.facts{display:grid;gap:.5rem;margin-top:.9rem}
+.facts div{border-top:1px solid var(--line);padding:.55rem 0 0}
+.facts small{font-size:.75rem;color:var(--mute)}.facts p{margin:.1rem 0 0;font-size:.94rem}
+.over{margin-top:1rem;border:1px solid var(--line);border-radius:14px;padding:.85rem .95rem;background:var(--soft)}
+.over h3{margin:0 0 .4rem}.orow{display:grid;grid-template-columns:3.4rem 1fr;gap:.5rem;padding:.4rem 0;border-top:1px solid var(--line)}
+.orow b{font-size:.82rem;font-weight:600;color:var(--c)}.orow p{margin:0;font-size:.92rem}
 .acts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
-.acts .btn{text-decoration:none;font-weight:700;font-size:.85rem;padding:.5rem .85rem;border-radius:999px;background:color-mix(in srgb,var(--c) 10%,#fff);color:var(--c)}
-.result .credit{font-size:.7rem;color:var(--mute);margin:.9rem 0 0}.result .credit a{color:var(--mute)}
-.others{margin-top:1.2rem}.others h3{margin:0 0 .6rem}
-.chips{display:flex;flex-wrap:wrap;gap:.45rem}
-.chip{font:inherit;font-size:.85rem;font-weight:600;border:1px solid var(--line);background:#fff;border-radius:999px;padding:.45rem .8rem;cursor:pointer;color:var(--ink)}
+.acts .btn{text-decoration:none;font-weight:500;font-size:.85rem;padding:.45rem .85rem;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.result .credit{font-size:.7rem;color:var(--mute);margin:1rem 0 0}.result .credit a{color:var(--mute)}
+.others{margin-top:1.4rem}.others h3{margin:0 0 .6rem}
+.others .chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.others .chip{font:inherit;font-size:.86rem;font-weight:500;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:.42rem .8rem;cursor:pointer;color:var(--ink)}
 .rollnote{margin:1.4rem 0 0}
-.rollcta{display:flex;align-items:center;gap:1rem;margin:1.4rem 0 0;padding:1rem 1.1rem;border-radius:22px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#f43f5e,#9f1239);box-shadow:var(--sh)}
-.rollcta b{font-size:1.1rem}
-.minidie{flex:none;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);width:3rem;height:3rem;padding:.45rem;background:#fff;border-radius:12px;transform:rotate(-10deg)}
-.minidie i{width:.5rem;height:.5rem;border-radius:50%;background:#e11d48}
+.rollcta{display:flex;align-items:center;gap:1rem;margin:2.4rem 0 0;padding:1.1rem 1.2rem;border-radius:20px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line)}
+.rollcta b{font-family:var(--serif);font-weight:500;font-size:1.2rem}
+.minidie{flex:none;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);width:2.8rem;height:2.8rem;padding:.42rem;background:var(--soft);border:1px solid var(--line);border-radius:11px;transform:rotate(-8deg)}
+.minidie i{width:.45rem;height:.45rem;border-radius:50%;background:var(--accent)}
 .minidie i:nth-child(1){grid-area:1/1}.minidie i:nth-child(2){grid-area:1/3}.minidie i:nth-child(3){grid-area:2/2}.minidie i:nth-child(4){grid-area:3/1}.minidie i:nth-child(5){grid-area:3/3}
 @media (min-width:720px){.panel{grid-template-columns:1fr 1fr 1fr;align-items:end}.ctx,.rollbtn{grid-column:1/-1}
 .result{display:grid;grid-template-columns:1fr 1fr}.rimg{aspect-ratio:auto;min-height:100%}.facts{grid-template-columns:1fr 1fr}.facts div:last-child{grid-column:1/-1}}
@@ -441,174 +493,195 @@ ROLL_CSS = r"""
 
 
 CSS = r"""
-:root{--bg:#f5f5f4;--card:#fff;--ink:#0f172a;--mute:#64748b;--line:#e7e5e4;--r:18px;
---sh:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.08)}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:4.5rem}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+:root{--bg:#faf9f5;--card:#fffefb;--soft:#f3f0e8;--ink:#2b2a27;--mute:#6e6a60;--line:#e5e0d3;--accent:#b5573a;--r:18px;
+--serif:"Source Serif 4","Iowan Old Style","Palatino Linotype",Georgia,serif;
+--sans:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",Roboto,sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:6rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:inherit}img{max-width:100%}
-h1,h2,h3{letter-spacing:-.02em;line-height:1.15}
-h2{font-size:1.35rem;margin:2.2rem 0 .9rem}
-h3{font-size:1.02rem;margin:0}
-.ja{display:block;color:var(--mute);font-size:.82rem;font-weight:500;letter-spacing:0}
-.note{color:var(--mute);font-size:.88rem;margin:-.4rem 0 1rem}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;line-height:1.2}
+h1{font-size:clamp(2.2rem,8.5vw,3.4rem);margin:.3rem 0 .6rem;letter-spacing:-.02em}
+h2{font-size:1.55rem;margin:3rem 0 .9rem}
+h3{font-size:1.12rem;margin:0}
+.ja{display:block;color:var(--mute);font-family:var(--sans);font-size:.82rem;font-weight:400;letter-spacing:0}
+h1 .ja{display:inline;font-size:.45em;margin-left:.35rem}
+.note{color:var(--mute);font-size:.88rem;margin:-.4rem 0 1.1rem}
+.eyebrow{margin:0;font-size:.8rem;font-weight:500;color:var(--c)}
+.lede{margin:0;font-size:1.1rem;color:#4a4740;max-width:36rem}
 
-/* Sticky bar with day chips */
-.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:.5rem;padding:.5rem .6rem;padding-top:max(.5rem,env(safe-area-inset-top));
-background:rgba(255,255,255,.86);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid rgba(0,0,0,.06)}
-.brand{flex:none;display:grid;place-items:center;width:2.3rem;height:2.3rem;border-radius:12px;background:var(--ink);color:#fff;text-decoration:none;font-weight:800;font-size:1.05rem}
-.brand span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.daynav{display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:.1rem 0}
+/* Top bar */
+.bar{position:sticky;top:0;z-index:20;padding:.55rem 0 .5rem;padding-top:max(.55rem,env(safe-area-inset-top));
+background:rgba(250,249,245,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{display:block;max-width:960px;margin:0 auto;padding:0 1.1rem .35rem;font-family:var(--serif);font-size:1.05rem;text-decoration:none}
+.daynav{display:flex;gap:.35rem;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:960px;margin:0 auto;padding:0 1.1rem}
 .daynav::-webkit-scrollbar{display:none}
-.daynav a{flex:none;display:flex;flex-direction:column;line-height:1.1;padding:.35rem .7rem;border-radius:12px;text-decoration:none;background:#f1f5f9;border:1px solid transparent}
-.daynav a b{font-size:.78rem;color:var(--c)}.daynav a span{font-size:.72rem;color:var(--mute)}
-.daynav a.on{background:var(--c);}.daynav a.on b,.daynav a.on span{color:#fff}
+.daynav a{flex:none;display:flex;gap:.3rem;align-items:baseline;line-height:1;padding:.42rem .7rem;border-radius:999px;text-decoration:none;border:1px solid var(--line);background:var(--card)}
+.daynav a b{font-size:.78rem;font-weight:600;color:var(--c)}.daynav a span{font-size:.78rem;color:var(--mute)}
+.daynav a.on{background:var(--ink);border-color:var(--ink)}.daynav a.on b,.daynav a.on span{color:#faf9f5}
 
-/* Hero */
-.hero{position:relative;min-height:min(78vh,620px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#111}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 25%,rgba(0,0,0,.35) 55%,rgba(0,0,0,.82))}
-.heroin{position:relative;z-index:1;width:100%;max-width:960px;margin:0 auto;padding:1.25rem 1.25rem 4.2rem}
-.hero h1{font-size:clamp(2.6rem,11vw,4.4rem);margin:.6rem 0 0;font-weight:800;letter-spacing:-.04em}
-.homehero h1{font-size:clamp(2.1rem,9vw,3.6rem)}
-.hja{margin:.1rem 0 .5rem;font-size:1.15rem;opacity:.9}
-.tag{margin:.3rem 0 0;font-size:1.05rem;max-width:34rem;opacity:.95}
-.pill{display:inline-block;background:var(--c);color:#fff;font-weight:700;font-size:.78rem;letter-spacing:.02em;padding:.32rem .7rem;border-radius:999px}
-.herocredit{position:absolute;z-index:1;right:.6rem;top:.45rem;left:.6rem;margin:0;text-align:right;font-size:.62rem;opacity:.8;text-shadow:0 1px 3px rgba(0,0,0,.7)}
-.herocredit a{color:#fff}
-.herostats{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
-.herostats span{background:rgba(255,255,255,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);padding:.45rem .8rem;border-radius:12px;font-size:.85rem}
-.herostats b{font-size:1rem}
+.wrap{max-width:760px;margin:0 auto;padding:0 1.1rem 1rem}
+.plain{padding-top:2rem}
+.intro{padding:2.4rem 0 1.4rem}
+.herostats{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin:1rem 0 0;font-size:.9rem;color:var(--mute)}
+.herostats b{color:var(--ink);font-weight:600}
+.heroimg{margin:0;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--soft)}
+.heroimg img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.heroimg figcaption{font-size:.7rem;color:var(--mute);padding:.5rem .85rem;background:var(--card)}
+.heroimg figcaption a{color:var(--mute)}
+.pill{display:inline-block;font-weight:500;font-size:.78rem;padding:.28rem .7rem;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--ink)}
 
-/* Stats overlapping hero */
-.stats{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:.6rem;max-width:960px;margin:-2.6rem auto 0;padding:0 1rem}
-.stats div{background:var(--card);border-radius:16px;padding:.75rem .9rem;box-shadow:var(--sh)}
-.stats span{display:block;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--c)}
-.stats b{font-size:.95rem;line-height:1.3;display:block;margin-top:.15rem}
-.jump{display:flex;gap:.4rem;overflow-x:auto;max-width:960px;margin:1rem auto 0;padding:0 1rem;scrollbar-width:none}
+/* Stats */
+.stats{display:grid;grid-template-columns:1fr 1fr;margin:1.4rem 0 0;border:1px solid var(--line);border-radius:var(--r);background:var(--card);overflow:hidden}
+.stats div{padding:.8rem 1rem;border-bottom:1px solid var(--line)}
+.stats div:nth-child(odd){border-right:1px solid var(--line)}
+.stats div:nth-last-child(-n+2){border-bottom:0}
+.stats dt{font-size:.75rem;color:var(--mute)}
+.stats dd{margin:.15rem 0 0;font-size:.95rem;font-weight:500;line-height:1.35}
+
+/* Book ahead */
+.book h2{margin-top:2.2rem}
+.book ul{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:var(--r);background:var(--card);overflow:hidden}
+.book li{display:grid;grid-template-columns:auto 1fr;gap:.8rem;padding:.9rem 1rem;border-bottom:1px solid var(--line)}
+.book li:last-child{border:0}
+.book li b{display:block;font-weight:600;font-size:.95rem}
+.book li p{margin:.2rem 0 0;font-size:.9rem;color:#4a4740}
+.lvl{align-self:start;font-size:.72rem;font-weight:600;padding:.22rem .55rem;border-radius:999px;white-space:nowrap;margin-top:.1rem}
+.advisable .lvl{background:#f6e4dc;color:#8f3b22}
+.optional .lvl{background:#efe9da;color:#6b5a2e}
+.none .lvl{background:#e6ece4;color:#3f5a44}
+.tobook li a{display:block;text-decoration:none;padding:.1rem 0}
+.tobook li{display:block;border-left:3px solid var(--c)}
+.tobook b{font-weight:600}.tobook span{display:block;font-size:.9rem;color:#4a4740;margin-top:.15rem}
+
+.jump{display:flex;gap:.35rem;overflow-x:auto;margin:1.8rem 0 0;scrollbar-width:none}
 .jump::-webkit-scrollbar{display:none}
-.jump a{flex:none;text-decoration:none;font-weight:600;font-size:.88rem;padding:.45rem .9rem;border-radius:999px;background:var(--card);border:1px solid var(--line)}
-.wrap{max-width:960px;margin:0 auto;padding:0 1rem 1rem}
-.plain{padding-top:1.5rem}
+.jump a{flex:none;text-decoration:none;font-weight:500;font-size:.86rem;padding:.4rem .85rem;border-radius:999px;border:1px solid var(--line);background:var(--card)}
 
 /* Callouts */
-.callout{border-radius:var(--r);padding:1rem 1.1rem;margin:1.2rem 0}
-.callout b{display:block;margin-bottom:.3rem}
-.callout p{margin:0}.callout ul{margin:.2rem 0 0;padding-left:1.1rem}.callout li{margin:.35rem 0}
-.why{background:color-mix(in srgb,var(--c) 10%,#fff);border:1px solid color-mix(in srgb,var(--c) 25%,#fff)}
-.why b{color:var(--c)}
-.warn{background:#fffbeb;border:1px solid #fde68a}.warn b{color:#92400e}
-.cold{background:#eff6ff;border:1px solid #bfdbfe}.cold b{color:#1e40af}
-.eventlist{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
-.eventlist li{position:relative;background:var(--card);border-radius:14px;padding:.85rem 1rem .85rem 3rem;box-shadow:var(--sh);font-size:.95rem}
-.eventlist li::before{content:"🎆";position:absolute;left:.9rem;top:.8rem;font-size:1.2rem}
+.callout{border-radius:var(--r);padding:1rem 1.1rem;margin:1.4rem 0;border:1px solid var(--line);background:var(--card)}
+.callout b{display:block;margin-bottom:.3rem;font-family:var(--serif);font-weight:600;font-size:1.02rem}
+.callout p{margin:0;color:#4a4740}.callout ul{margin:.2rem 0 0;padding-left:1.1rem;color:#4a4740}.callout li{margin:.35rem 0}
+.why{border-left:3px solid var(--c)}
+.warn{background:#fbf5ea}
+.cold{background:#f2f4ef}
+.eventlist{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:var(--r);background:var(--card);overflow:hidden}
+.eventlist li{padding:.85rem 1rem;border-bottom:1px solid var(--line);font-size:.95rem}
+.eventlist li:last-child{border:0}
 
 /* Timeline */
-.legend{display:flex;gap:.8rem;flex-wrap:wrap;font-size:.8rem;color:var(--mute);margin:-.4rem 0 1rem}
 .tl{list-style:none;margin:0;padding:0;position:relative}
-.tl::before{content:"";position:absolute;left:3.05rem;top:.6rem;bottom:.6rem;width:2px;background:repeating-linear-gradient(var(--line) 0 6px,transparent 6px 10px)}
-.tl li{display:grid;grid-template-columns:2.6rem 1fr;gap:.9rem;position:relative;margin-bottom:.75rem}
-.tl time{font-weight:800;font-size:.85rem;font-variant-numeric:tabular-nums;padding-top:.85rem;text-align:right}
-.tl li::after{content:"";position:absolute;left:2.82rem;top:1.05rem;width:.6rem;height:.6rem;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px var(--bg)}
-.stop time{color:var(--c)}
-.stopcard{background:var(--card);border-radius:var(--r);padding:.9rem 1rem 1rem;box-shadow:var(--sh);margin-left:.6rem}
-.stopcard p{margin:.45rem 0 0;font-size:.93rem;color:#334155}
-.kind{display:inline-block;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--c);margin-bottom:.25rem}
-.stop.eat .stopcard{background:#fff7ed}
-.leg::after{background:#fff!important;border:2px solid #94a3b8;width:.55rem!important;height:.55rem!important}
-.leg time{color:#475569}
-.legbox{display:flex;gap:.7rem;margin-left:.6rem;padding:.7rem .85rem;border-radius:var(--r);background:#f1f5f9;border:1px dashed #cbd5e1}
-.mode{flex:none;width:2.3rem;height:2.3rem;border-radius:12px;display:grid;place-items:center;font-size:1.2rem;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-.legmain{min-width:0}
-.legmain h3{font-size:.95rem}
-.legmain p{margin:.4rem 0 0;font-size:.86rem;color:#475569}
-.chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.4rem}
-.chip{font-size:.76rem;font-weight:700;background:#fff;border:1px solid #e2e8f0;border-radius:999px;padding:.15rem .55rem;white-space:nowrap}
-.mapbtn{display:inline-flex;align-items:center;gap:.25rem;margin-top:.6rem;font-size:.8rem;font-weight:700;text-decoration:none;color:var(--c);background:color-mix(in srgb,var(--c) 9%,#fff);padding:.35rem .7rem;border-radius:999px}
-.mapbtn svg{width:.9rem;height:.9rem;fill:currentColor}
-.planb{margin-top:1.2rem;background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:.9rem 1rem}
-.planb summary{font-weight:800;cursor:pointer}
-.planb .tl{margin-top:1rem}.planb .stopcard{box-shadow:none;background:#f8fafc}
+.tl::before{content:"";position:absolute;left:3.15rem;top:.6rem;bottom:.6rem;width:1px;background:var(--line)}
+.tl li{display:grid;grid-template-columns:2.6rem 1fr;gap:1.1rem;position:relative;margin-bottom:.9rem}
+.tl time{font-weight:500;font-size:.82rem;font-variant-numeric:tabular-nums;padding-top:.75rem;text-align:right;color:var(--mute)}
+.tl li::after{content:"";position:absolute;left:2.95rem;top:1.05rem;width:.45rem;height:.45rem;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px var(--bg)}
+.stop time{color:var(--ink)}
+.stopcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.stimg{background:var(--soft)}
+.stimg img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.stbody{padding:.9rem 1rem 1rem}
+.stbody>p{margin:.45rem 0 0;font-size:.94rem;color:#4a4740}
+.kind{display:block;font-size:.74rem;font-weight:600;color:var(--c);margin-bottom:.2rem}
+.phcredit{font-size:.68rem!important;color:var(--mute)!important;margin:.7rem 0 0!important;line-height:1.45}
+.phcredit a{color:var(--mute)}
+.leg::after{background:var(--bg)!important;border:1px solid var(--mute)}
+.legbox{padding:.55rem 0 .2rem}
+.legmeta{margin:0 0 .15rem;font-size:.75rem;font-weight:500;color:var(--mute)}
+.legbox h3{font-family:var(--sans);font-size:.95rem;font-weight:600}
+.legbox>p{margin:.3rem 0 0;font-size:.88rem;color:#5a564d}
+.mapbtn{display:inline-flex;align-items:center;gap:.25rem;margin-top:.6rem;font-size:.8rem;font-weight:500;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--bg);padding:.3rem .7rem;border-radius:999px}
+.mapbtn svg{width:.85rem;height:.85rem;fill:var(--c)}
+.planb{margin-top:1.2rem;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:.9rem 1rem}
+.planb summary{font-weight:600;cursor:pointer}
+.planb .tl{margin-top:1rem}
 
 /* Gallery */
-.gallery{display:flex;gap:.8rem;overflow-x:auto;scroll-snap-type:x mandatory;margin:2rem -1rem 0;padding:0 1rem .4rem;scrollbar-width:none}
+.gallery{display:flex;gap:.8rem;overflow-x:auto;scroll-snap-type:x mandatory;margin:2.6rem -1.1rem 0;padding:0 1.1rem .4rem;scrollbar-width:none}
 .gallery::-webkit-scrollbar{display:none}
-.gallery figure{flex:0 0 86%;max-width:520px;scroll-snap-align:start;margin:0;background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh)}
-.gallery img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#e2e8f0}
-.gallery figcaption{font-size:.72rem;color:var(--mute);padding:.55rem .8rem}
-.gallery figcaption b{display:block;color:var(--ink);font-size:.85rem}
+.gallery figure{flex:0 0 84%;max-width:460px;scroll-snap-align:start;margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.gallery img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--soft)}
+.gallery figcaption{font-size:.7rem;color:var(--mute);padding:.55rem .85rem}
+.gallery figcaption b{display:block;color:var(--ink);font-weight:500;font-size:.85rem}
+.gallery figcaption a{color:var(--mute)}
 
 /* Food */
-.foods{display:flex;gap:.8rem;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -1rem;padding:0 1rem .6rem;scrollbar-width:none}
+.foods{display:flex;gap:.8rem;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -1.1rem;padding:0 1.1rem .6rem;scrollbar-width:none}
 .foods::-webkit-scrollbar{display:none}
-.food{flex:0 0 78%;max-width:320px;scroll-snap-align:start;background:var(--card);border-radius:var(--r);padding:1rem;box-shadow:var(--sh);border-top:4px solid var(--c);display:flex;flex-direction:column}
-.food p{margin:.4rem 0 0;font-size:.9rem}
-.food .where{color:var(--mute);font-size:.8rem;margin-top:.5rem}
-.food .hours{font-size:.8rem;font-weight:600;margin-top:auto;padding-top:.6rem}
-.food .mapbtn{align-self:flex-start}
+.food{flex:0 0 80%;max-width:320px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.fimg{background:var(--soft)}
+.fimg img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.fbody{padding:.9rem 1rem 1rem;display:flex;flex-direction:column;flex:1}
+.fbody>p{margin:.4rem 0 0;font-size:.9rem;color:#4a4740}
+.fbody .where{color:var(--mute);font-size:.8rem;margin-top:.5rem}
+.fbody .hours{font-size:.82rem;font-weight:500;color:var(--ink);margin-top:auto;padding-top:.6rem}
+.fbody .mapbtn{align-self:flex-start}
 
 /* Fees and budget */
-.fees{list-style:none;margin:0;padding:0;background:var(--card);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+.fees{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .fees li{display:flex;justify-content:space-between;gap:.8rem;padding:.8rem 1rem;border-bottom:1px solid var(--line)}
 .fees li:last-child{border:0}
-.fees b{display:block;font-size:.93rem}.fees span{display:block;font-size:.82rem;color:var(--mute)}
-.fees em{font-style:normal;font-weight:700;font-size:.82rem;text-align:right;max-width:45%}
-.budget{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
-.btotal{display:flex;justify-content:space-between;align-items:center;padding:1rem;background:var(--c);color:#fff}
-.btotal span{font-size:.85rem;opacity:.9}.btotal b{font-size:1.25rem}
+.fees b{display:block;font-size:.93rem;font-weight:600}.fees span{display:block;font-size:.82rem;color:var(--mute)}
+.fees em{font-style:normal;font-weight:500;font-size:.85rem;text-align:right;max-width:45%}
+.budget{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.btotal{display:flex;justify-content:space-between;align-items:baseline;padding:1rem;border-bottom:1px solid var(--line);background:var(--soft)}
+.btotal span{font-size:.85rem;color:var(--mute)}.btotal b{font-family:var(--serif);font-weight:500;font-size:1.35rem}
 .budget ul{list-style:none;margin:0;padding:.2rem 0}
 .budget li{display:flex;justify-content:space-between;gap:1rem;padding:.65rem 1rem;font-size:.88rem;border-bottom:1px solid var(--line)}
-.budget li:last-child{border:0}.budget li b{white-space:nowrap}
+.budget li:last-child{border:0}.budget li b{white-space:nowrap;font-weight:500}
 
 /* Next trip */
-.nextcard{position:relative;display:block;margin-top:2rem;border-radius:var(--r);overflow:hidden;height:9rem;color:#fff;text-decoration:none;box-shadow:var(--sh)}
-.nextcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.nextcard::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.75),rgba(0,0,0,.1))}
-.nextcard div{position:absolute;z-index:1;left:1.1rem;bottom:1rem}
-.nextcard span{font-size:.78rem;opacity:.9}.nextcard b{display:block;font-size:1.6rem;letter-spacing:-.02em}
-.nextcard .ja{display:inline;color:#fff;opacity:.85;font-size:.9rem;margin-left:.3rem}
-.pager{display:flex;justify-content:space-between;margin:1.2rem 0 0;font-weight:700;font-size:.9rem}
+.nextcard{display:grid;grid-template-columns:7rem 1fr;align-items:center;gap:1rem;margin-top:2.6rem;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card);text-decoration:none}
+.nextcard img{display:block;width:100%;height:100%;aspect-ratio:1;object-fit:cover}
+.nextcard span{font-size:.8rem;color:var(--mute)}.nextcard b{display:block;font-family:var(--serif);font-weight:500;font-size:1.5rem}
+.nextcard .ja{display:inline;margin-left:.3rem;font-size:.85rem}
+.pager{display:flex;justify-content:space-between;margin:1.4rem 0 0;font-weight:500;font-size:.9rem}
 .pager a{text-decoration:none;color:var(--mute)}
 
 /* Home */
-.cal{display:grid;grid-template-columns:repeat(5,1fr);gap:.45rem}
-.day{border-radius:14px;padding:.5rem .3rem;text-align:center;text-decoration:none;line-height:1.15;background:var(--card);border:1px solid var(--line)}
-.day small{display:block;font-size:.66rem;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
-.day b{display:block;font-size:1.3rem;margin:.1rem 0}
-.day span{display:block;font-size:.66rem;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.day.trip{background:var(--c);border-color:var(--c);color:#fff}.day.trip small{color:rgba(255,255,255,.8)}
-.day.free span{color:var(--mute);font-weight:500}.day.rest{background:#f1f5f9}.day.rest span{color:var(--mute)}
-.cards{display:grid;gap:1.1rem;margin-top:2rem}
-.tcard{display:block;background:var(--card);border-radius:22px;overflow:hidden;box-shadow:var(--sh);text-decoration:none}
-.tcimg{position:relative}
-.tcimg img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#e2e8f0}
-.tcimg .pill{position:absolute;left:.8rem;top:.8rem}
-.cost{position:absolute;right:.8rem;top:.8rem;background:rgba(255,255,255,.92);color:var(--ink);font-weight:800;font-size:.8rem;padding:.32rem .65rem;border-radius:999px}
-.tcbody{padding:1rem 1.1rem 1.1rem}
-.tcbody h2{margin:0;font-size:1.5rem}
-.tcbody h2 .ja{display:inline;margin-left:.35rem;font-size:.95rem}
-.tcbody>p{margin:.4rem 0 0;color:#334155;font-size:.93rem}
-.hl{list-style:none;display:flex;flex-wrap:wrap;gap:.35rem;margin:.75rem 0 0;padding:0}
-.hl li{font-size:.75rem;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff);padding:.25rem .6rem;border-radius:999px}
-.tcbody .meta{font-size:.82rem;color:var(--mute);margin-top:.8rem}
-.tcbody .credit{font-size:.66rem;color:#94a3b8;margin:.3rem 0 0}
-.essentials{display:grid;gap:.6rem}
-.essentials div{display:flex;gap:.8rem;align-items:flex-start;background:var(--card);border-radius:16px;padding:.85rem 1rem;box-shadow:var(--sh)}
-.essentials span{font-size:1.4rem;line-height:1}.essentials p{margin:0;font-size:.92rem}
-.creditlist{list-style:none;padding:0;display:grid;gap:.6rem}
-.creditlist li{background:var(--card);border-radius:14px;padding:.8rem 1rem;box-shadow:var(--sh)}
-.creditlist li>a{font-weight:700;text-decoration:none}.creditlist span{display:block;font-size:.85rem;color:var(--mute)}
+.cal{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem}
+.day{border-radius:14px;padding:.55rem .3rem;text-align:center;text-decoration:none;line-height:1.15;background:var(--card);border:1px solid var(--line)}
+.day small{display:block;font-size:.68rem;color:var(--mute)}
+.day b{display:block;font-family:var(--serif);font-weight:500;font-size:1.35rem;margin:.1rem 0}
+.day span{display:block;font-size:.68rem;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.day.trip{border-color:var(--c);box-shadow:inset 0 -3px 0 var(--c)}.day.trip span{color:var(--c)}
+.day.free span,.day.rest span{color:var(--mute);font-weight:400}.day.rest{background:var(--soft)}
+.home-book .tobook{border:0;background:none;border-radius:0;display:grid;gap:.6rem}
+.home-book .tobook li{border:1px solid var(--line);border-left:3px solid var(--c);border-radius:14px;background:var(--card);padding:.8rem 1rem}
+.cards{display:grid;gap:1.2rem;margin-top:3rem}
+.tcard{display:block;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;text-decoration:none;transition:border-color .2s}
+.tcard:hover{border-color:#cfc8b6}
+.tcimg img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--soft)}
+.tcbody{padding:1rem 1.15rem 1.15rem}
+.tcbody h2{margin:.25rem 0 0;font-size:1.7rem}
+.tcbody h2 .ja{display:inline;margin-left:.35rem;font-size:.85rem}
+.tcbody>p{margin:.4rem 0 0;color:#4a4740;font-size:.94rem}
+.tcbody>p.eyebrow{margin:0;font-size:.8rem}
+.hl{list-style:none;display:flex;flex-wrap:wrap;gap:.35rem;margin:.8rem 0 0;padding:0}
+.hl li{font-size:.76rem;font-weight:500;color:var(--ink);background:var(--soft);border:1px solid var(--line);padding:.2rem .6rem;border-radius:999px}
+.tcbody .meta{font-size:.82rem;color:var(--mute);margin-top:.85rem}
+.tcbody .credit{font-size:.66rem;color:var(--mute);margin:.3rem 0 0;opacity:.8}
+.essentials{margin:0;border:1px solid var(--line);border-radius:var(--r);background:var(--card);overflow:hidden}
+.essentials div{padding:.85rem 1rem;border-bottom:1px solid var(--line)}
+.essentials div:last-child{border:0}
+.essentials dt{font-family:var(--serif);font-weight:600}
+.essentials dd{margin:.15rem 0 0;font-size:.92rem;color:#4a4740}
+.creditlist{list-style:none;padding:0;margin:0;border:1px solid var(--line);border-radius:var(--r);background:var(--card);overflow:hidden}
+.creditlist li{padding:.75rem 1rem;border-bottom:1px solid var(--line)}
+.creditlist li:last-child{border:0}
+.creditlist li>a{font-weight:500;text-decoration:none}.creditlist span{display:block;font-size:.85rem;color:var(--mute)}
 
-.foot{max-width:960px;margin:2rem auto 0;padding:1.2rem 1rem 3rem;color:var(--mute);font-size:.78rem;border-top:1px solid var(--line)}
+.foot{max-width:760px;margin:3rem auto 0;padding:1.4rem 1.1rem 3rem;color:var(--mute);font-size:.78rem;border-top:1px solid var(--line)}
 
 @media (min-width:720px){
 .stats{grid-template-columns:repeat(4,1fr)}
+.stats div{border-bottom:0;border-right:1px solid var(--line)}.stats div:last-child{border-right:0}
 .cards{grid-template-columns:1fr 1fr}
 .cal{grid-template-columns:repeat(10,1fr)}
-.essentials{grid-template-columns:1fr 1fr}
-.foods{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));overflow:visible;margin:0;padding:0}
+.foods{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));overflow:visible;margin:0;padding:0}
 .food{max-width:none}
 .gallery figure{flex-basis:48%}
-.tl li{grid-template-columns:3.2rem 1fr}.tl::before{left:3.65rem}.tl li::after{left:3.42rem}
+.stopcard{display:grid;grid-template-columns:38% 1fr}.stimg img{height:100%;aspect-ratio:auto;min-height:11rem}
+.stopcard:not(:has(.stimg)){display:block}
+.tl li{grid-template-columns:3.2rem 1fr}.tl::before{left:3.75rem}.tl li::after{left:3.55rem}
 }
 """
 
