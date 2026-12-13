@@ -28,7 +28,7 @@ def _entry(fname, cap):
         src = f"https://upload.wikimedia.org/wikipedia/commons/thumb/{h[0]}/{h[:2]}/{q}/500px-{q}"
     else:
         src = f"https://upload.wikimedia.org/wikipedia/commons/{h[0]}/{h[:2]}/{q}"
-    page = "https://commons.wikimedia.org/wiki/File:" + urllib.parse.quote(fname, safe="(),;'\"")
+    page = "https://commons.wikimedia.org/wiki/File:" + urllib.parse.quote(fname, safe="(),;'")
     licurl = LICURL.get(l, page)
     return dict(src=src, cap=cap, author=a, lic=l, licurl=licurl, page=page)
 

@@ -219,7 +219,7 @@ def trip_page(t, prev, nxt):
         nc, _ = THEME[nxt["slug"]]
         nextcard = f"""<a class="nextcard" href="/{nxt['slug']}.html" style="--c:{nc}">{img(nxt['hero'])}
 <div><span>Next trip · {e(nxt['date'])}</span><b>{e(nxt['name'])} <span class="ja">{e(nxt['ja'])}</span></b></div></a>"""
-    prevlink = f'<a href="/{prev["slug"]}.html">← {e(prev["name"])}</a>' if prev else '<a href="/">← All trips</a>'
+    prevlink = f'<a href="/{prev["slug"]}.html">← {e(prev["name"])}</a>' if prev else ''
     body = f"""<main class="trip">
 <div class="wrap">
 <header class="intro"><p class="eyebrow">{e(t['date'])} · Day trip</p>
