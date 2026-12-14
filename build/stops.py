@@ -5,6 +5,7 @@ import hashlib, urllib.parse, os
 LICURL = {
     "CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/",
     "CC BY 2.5": "https://creativecommons.org/licenses/by/2.5/",
+    "CC BY 3.0": "https://creativecommons.org/licenses/by/3.0/",
     "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
     "CC BY-SA 2.0": "https://creativecommons.org/licenses/by-sa/2.0/",
     "CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/",
@@ -58,11 +59,13 @@ _PH = {
     "enoshima": ("EnoshimaAeralPhoto1988JP14.jpg", "Enoshima from the air. Chigogafuchi is the rocky far end"),
     "enoshima_shrine": ("Enoshimajinja_-05.jpg", "Enoshima Shrine"),
     "shirasudon": ("Whitebait_Rice_Bowl_at_Enoshima.jpg", "Shirasu-don (whitebait rice bowl) on Enoshima"),
-    "mt_takao": ("Mount_Takao_20051023.jpg", "Mt Takao"),
-    "hatsuhinode": ("2017_nen_Gantan_Hatsuhinode_20170101.jpg", "A New Year's first sunrise in Japan (not taken on Mt Takao)"),
-    "mugitoro": ("Mugitoro_gohan_2.jpg", "Tororo (grated yam), Takao's specialty, here on barley rice"),
+    "noko_ropeway": ("Nokogiriyama_Ropeway_2013-08-07_(9464463616).jpg", "Nokogiriyama Ropeway"),
+    "noko_quarry": ("Remains_of_Nokogiri_Yama_quarry.jpg", "Old stone quarry walls on Mt Nokogiri"),
+    "noko_jigoku2": ("Jigoku_nozoki.jpg", "Jigoku-nozoki, the ledge over the quarry"),
+    "hyakushaku": ("Hyaku-shaku_Kannon.jpg", "Hyakushaku Kannon, carved into the quarry wall"),
+    "noko_daibutsu2": ("Ishidaibutsu_statue_at_the_Nihonji_temple_complex.jpg", "The stone Daibutsu at Nihonji"),
+    "kaisendon": ("Take-out_omakase_donburi_on_2022-02-26.jpg", "A seafood rice bowl (kaisendon)"),
     "onigiri": ("小料理バルさくら_特製おにぎり.jpg", "Onigiri rice balls"),
-    "yakuoin2": ("Takaosan_Yakuouin_hondo.JPG", "Yakuoin main hall, Mt Takao"),
     "daruma": ("Daruma_doll,_cut_out,_03.jpg", "A daruma doll like those sold at the Kitain market"),
     "ichibangai": ("Kawagoe_Ichibangai1.jpg", "Ichibangai storehouse street, Kawagoe"),
     "kashiya": ("Kashiya_yokocho.jpg", "Kashiya Yokocho candy alley, Kawagoe"),
@@ -81,7 +84,7 @@ STOP = {
     "nikko": {"09:40": "nikko_kegon", "10:20": "lake_chuzenji", "11:40": "yuba2", "12:30": "nikko_shinkyo", "12:45": "rinnoji", "13:15": "toshogu_s", "14:45": "futarasan", "16:30": "yuba"},
     "ashikaga": {"12:00": "soba", "13:00": "ashikaga_bannaji", "13:45": "ashikaga_gakko", "14:15": "orihime", "15:00": "monaka", "16:00": "ashikaga_flower"},
     "kamakura-enoshima": {"09:45": "kamakura_daibutsu", "10:30": "hasedera", "11:30": "komachi", "12:00": "kamakura_hachimangu", "13:45": "shirasudon", "14:45": "enoshima_shrine", "16:15": "enoshima", "17:00": "enoshima_candle"},
-    "takao": {"04:00": "mt_takao", "06:30": "hatsuhinode", "07:15": "takao_yakuoin", "10:00": "mugitoro"},
+    "nokogiri": {"09:30": "noko_ropeway", "09:45": "noko_quarry", "10:00": "noko_jigoku2", "10:45": "hyakushaku", "11:30": "noko_daibutsu2", "12:45": "kaisendon", "14:00": "kanaya"},
     "kawagoe": {"09:00": "daruma", "11:15": "ichibangai", "11:45": "kawagoe_toki", "12:15": "yakisoba", "13:15": "kashiya", "14:15": "hikawa", "15:15": "coffee"},
 }
 
@@ -92,8 +95,8 @@ FOOD = {
     "nikko": ["yuba", "yuba2", "yuba", "crepe", "yuba2"],
     "ashikaga": ["soba", "monaka", "potato_yakisoba", "tonkatsu", "soba"],
     "kamakura-enoshima": ["shirasudon", "komachi", "enoshima_shrine"],
-    "takao": ["mugitoro", "yakuoin2", "onigiri"],
+    "nokogiri": ["kaisendon", "kanaya", "onigiri"],
     "kawagoe": ["yakisoba", "soba", "kabayaki", "sweetpotato", "coffee", "daigakuimo"],
 }
 # Photos that show a place rather than a dish.
-PLACE = {"lake_ashi", "komachi", "enoshima_shrine", "yakuoin2"}
+PLACE = {"lake_ashi", "komachi", "enoshima_shrine", "kanaya"}

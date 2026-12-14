@@ -11,7 +11,7 @@ BOOK = {
     ],
     "nikko": [
         ("Tobu limited express, both ways", "booked",
-         "Booked. Out: Revaty Kegon 1, 6:30 from Asakusa, ¥1,850. Back: Kegon 52, 18:41 from Tobu-Nikko, arriving Asakusa 20:35, ¥1,850. Board by showing Tobu's confirmation mail or purchase history. You also need a regular fare ticket for the base fare."),
+         "Booked. Out: Revaty Kegon 1, 6:30 from Asakusa, ¥1,850. Back: Kegon 52, 18:41 from Tobu-Nikko, car 4, seat 1C, arriving Asakusa 20:35, ¥1,850. Board by showing Tobu's confirmation mail or purchase history. You also need a regular fare ticket for the base fare."),
         ("Chuzenji bus pass", "none", "Buy it on the day at the Tobu-Nikko station desk."),
     ],
     "ashikaga": [
@@ -23,11 +23,9 @@ BOOK = {
         ("Nothing to book", "none",
          "The Enoshima-Kamakura Freepass is bought on the day. Tobiccho and the street food are walk-in, so expect queues."),
     ],
-    "takao": [
-        ("Keio Liner 迎春号 seat", "advisable",
-         "Seats for the 1:00, 2:00 and 2:50 trains go on sale Thu Dec 24 at 7:00, and the 4:05 train on Fri Dec 25 at 7:00. ¥400 online through Keio's ticketless service, or ¥500 at the station machine if any are left."),
-        ("No-booking fallback", "none",
-         "Keio runs all-night local trains to Takaosanguchi on New Year's Eve. The cable car runs through the night from 21:00 on Dec 31 with no booking, only queues."),
+    "nokogiri": [
+        ("Nothing to book", "none",
+         "The ropeway and Nihonji are paid on the day. Trains need no booking: tap in with Suica or PASMO. Lunch spots are walk-in."),
     ],
     "kawagoe": [
         ("Nothing to book", "none",

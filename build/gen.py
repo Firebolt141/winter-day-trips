@@ -9,7 +9,7 @@ from book import BOOK
 
 MOVIE = dict(
     title="Avengers: Doomsday", date="Sun Dec 20",
-    when="9:00 to 11:50", where="TOHO Cinemas Ikebukuro, Screen 6, Infinity Vision, subtitled (English audio)",
+    when="9:00 to 11:50", seat="Seat K29", where="TOHO Cinemas Ikebukuro, Screen 6, Infinity Vision, subtitled (English audio)",
     how="Enter with the 2D code in TOHO's confirmation mail.",
     map="https://www.google.com/maps/search/?api=1&query=TOHOシネマズ池袋",
 )
@@ -29,7 +29,7 @@ THEME = {
     "nikko": ("#a9503a", "Nikko"),
     "ashikaga": ("#7a5876", "Ashikaga"),
     "kamakura-enoshima": ("#47687f", "Kamakura"),
-    "takao": ("#a4742a", "Takao"),
+    "nokogiri": ("#a4742a", "Nokogiri"),
     "kawagoe": ("#8c5a3e", "Kawagoe"),
 }
 
@@ -59,10 +59,10 @@ LEGS = {
     ("kamakura-enoshima", "09:10"): ("train", "30 min", "In Freepass"),
     ("kamakura-enoshima", "13:00"): ("train", "25 min + 15 min walk", "In Freepass"),
     ("kamakura-enoshima", "18:30"): ("train", "1h15", "In Freepass"),
-    ("takao", "02:00"): ("train", "47 min", "≈ ¥500 + ¥400 seat"),
-    ("takao", "03:00"): ("cable", "Queue 60–90 min", "¥490 one way"),
-    ("takao", "08:30"): ("cable", "", "¥490 one way"),
-    ("takao", "10:45"): ("train", "50–60 min", "≈ ¥500"),
+    ("nokogiri", "07:00"): ("train", "about 45 min", "Part of ≈ ¥2,090"),
+    ("nokogiri", "07:50"): ("train", "1h20 with a change", "Part of ≈ ¥2,090"),
+    ("nokogiri", "09:15"): ("walk", "8 min", "Free"),
+    ("nokogiri", "15:08"): ("train", "about 2h20", "≈ ¥2,090"),
     ("kawagoe", "08:00"): ("train", "30 min", "≈ ¥490"),
     ("kawagoe", "08:40"): ("bus", "Walk 20 min", ""),
     ("kawagoe", "16:00"): ("train", "", "≈ ¥490"),
@@ -260,11 +260,12 @@ def trip_page(t, prev, nxt):
 
 
 def index():
-    hero = IMG["takao_fuji"]
+    hero = IMG["hakone_torii"]
     bydate = {daynum(t)[1] + " " + daynum(t)[2]: t for t in TS}
     days = [("Fri", "Dec", "25"), ("Sat", "Dec", "26"), ("Sun", "Dec", "27"), ("Mon", "Dec", "28"), ("Tue", "Dec", "29"),
             ("Wed", "Dec", "30"), ("Thu", "Dec", "31"), ("Fri", "Jan", "1"), ("Sat", "Jan", "2"), ("Sun", "Jan", "3")]
-    cal = []
+    cal = [f'<a class="day trip movie" href="#booked" style="--c:#9a3b2f"><small>Sun</small><b>20</b><span>Movie</span></a>',
+           '<div class="day gap" aria-hidden="true"><span>…</span></div>']
     for wd, mo, d in days:
         t = bydate.get(f"{mo} {d}")
         if t:
@@ -296,20 +297,20 @@ def index():
         for what, lv, note in BOOK.get(t["slug"], []):
             if lv == "booked":
                 col, _ = THEME[t["slug"]]
-                booked.append(f'<li style="--c:{col}"><a href="/{t["slug"]}.html#book"><b>{e(t["name"])} · {e(t["date"])}</b><span>Revaty Kegon 1 at 6:30 from Asakusa, Kegon 52 at 18:41 back (Asakusa 20:35). Show Tobu’s confirmation mail to board, plus a regular fare ticket.</span></a></li>')
+                booked.append(f'<li style="--c:{col}"><a href="/{t["slug"]}.html#book"><b>{e(t["name"])} · {e(t["date"])}</b><span>Revaty Kegon 1 at 6:30 from Asakusa, Kegon 52 at 18:41 back, car 4, seat 1C (Asakusa 20:35). Show Tobu’s confirmation mail to board, plus a regular fare ticket.</span></a></li>')
     mv = MOVIE
-    booked.insert(0, f'<li style="--c:#9a3b2f"><a href="{e(mv["map"])}" target="_blank" rel="noopener"><b>{e(mv["title"])} · {e(mv["date"])}</b><span>{e(mv["when"])}, {e(mv["where"])}. {e(mv["how"])}</span></a></li>')
+    booked.insert(0, f'<li style="--c:#9a3b2f"><a href="{e(mv["map"])}" target="_blank" rel="noopener"><b>{e(mv["title"])} · {e(mv["date"])}</b><span>{e(mv["when"])}, {e(mv["where"])}. {e(mv["seat"])}. {e(mv["how"])}</span></a></li>')
     body = f"""<main class="home">
 <div class="wrap">
-<header class="intro"><p class="eyebrow">Dec 25, 2026 to Jan 3, 2027</p>
+<header class="intro"><p class="eyebrow">Dec 20, 2026 to Jan 3, 2027</p>
 <h1>Six winter day trips from Tokyo</h1>
 <p class="lede">Solo, on a budget, back home every night. Hour-by-hour plans with trains, fares, food and festivals.</p>
-<p class="herostats"><span><b>6</b> trips</span><span><b>~¥45,000</b> in total</span><span><b>1</b> rest day</span></p></header>
-<figure class="heroimg">{img('takao_fuji', eager=True)}<figcaption>{e(hero['cap'])}. {credit(hero)}</figcaption></figure>
+<p class="herostats"><span><b>6</b> trips</span><span><b>~¥50,000</b> in total</span><span><b>1</b> rest day</span></p></header>
+<figure class="heroimg">{img('hakone_torii', eager=True)}<figcaption>{e(hero['cap'])}. {credit(hero)}</figcaption></figure>
 <section><h2>Your break at a glance</h2><div class="cal">{''.join(cal)}</div>
 <p class="note">Free days double as backup dates if the weather turns.</p></section>
-<section class="book home-book"><h2>Already booked</h2><p class="note">Added Dec 14. Booking codes stay in your mail, not on this page.</p><ul class="tobook">{''.join(booked)}</ul></section>
-<section class="book home-book"><h2>Worth booking ahead</h2><p class="note">Everything else is buy-on-the-day. Each trip page has the full list.</p><ul class="tobook">{''.join(tobook)}</ul></section>
+<section class="book home-book" id="booked"><h2>Already booked</h2><p class="note">Added Dec 14. Booking codes stay in your mail, not on this page.</p><ul class="tobook">{''.join(booked)}</ul></section>
+{('<section class="book home-book"><h2>Worth booking ahead</h2><p class="note">Everything else is buy-on-the-day. Each trip page has the full list.</p><ul class="tobook">' + ''.join(tobook) + '</ul></section>') if tobook else '<p class="note">Nothing else needs booking ahead. Every other ticket is bought on the day, and each trip page says so.</p>'}
 <section class="cards">{''.join(cards)}</section>
 <a class="rollcta" href="/roll.html"><span class="minidie" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
 <span><b>Feeling spontaneous?</b><br>Roll the dice for a day trip or overnight idea that fits what's on any date or week of the year.</span></a>
@@ -317,13 +318,13 @@ def index():
 <div><dt>Paying</dt><dd>A Suica or PASMO card covers every train and most buses. Day passes (Hakone, Enoshima-Kamakura, Nikko bus) are bought separately.</dd></div>
 <div><dt>New Year</dt><dd>From about Dec 30 to Jan 3 many lines run holiday timetables, and some shops close or shorten hours.</dd></div>
 <div><dt>Weather</dt><dd>Late December looks mild, with near-normal or above-normal rain. Sunset is about 16:30 to 16:40.</dd></div>
-<div><dt>Packing</dt><dd>Warm layers, gloves, hat, hand warmers, a small towel, a power bank and shoes with grip (Nikko and Takao can be icy).</dd></div>
+<div><dt>Packing</dt><dd>Warm layers, gloves, hat, hand warmers, a small towel, a power bank and shoes with grip (Nikko can be icy, and Nokogiriyama is all stone steps).</dd></div>
 <div><dt>Maps</dt><dd>Every stop has a Map button that opens Google Maps with the Japanese name.</dd></div>
 </dl></section>
 </div>
 </main>"""
     return page("Six winter day trips from Tokyo", body,
-                "Hour-by-hour winter day trips from Tokyo: Hakone, Nikko, Ashikaga, Kamakura and Enoshima, Mt Takao, Kawagoe.",
+                "Hour-by-hour winter day trips from Tokyo: Hakone, Nikko, Ashikaga, Kamakura and Enoshima, Nokogiriyama, Kawagoe.",
                 "home", ACCENT, hero["src"])
 
 
@@ -656,7 +657,9 @@ background:rgba(250,249,245,.92);backdrop-filter:blur(12px);-webkit-backdrop-fil
 .pager a{text-decoration:none;color:var(--mute)}
 
 /* Home */
-.cal{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem}
+.cal{display:grid;grid-template-columns:repeat(6,1fr);gap:.4rem}
+.day.gap{border:0;background:none;display:flex;align-items:center;justify-content:center;color:var(--mute)}
+.day.gap span{font-size:1.2rem}
 .day{border-radius:14px;padding:.55rem .3rem;text-align:center;text-decoration:none;line-height:1.15;background:var(--card);border:1px solid var(--line)}
 .day small{display:block;font-size:.68rem;color:var(--mute)}
 .day b{display:block;font-family:var(--serif);font-weight:500;font-size:1.35rem;margin:.1rem 0}
