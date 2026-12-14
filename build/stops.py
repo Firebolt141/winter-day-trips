@@ -64,7 +64,7 @@ _PH = {
     "noko_jigoku2": ("Jigoku_nozoki.jpg", "Jigoku-nozoki, the ledge over the quarry"),
     "hyakushaku": ("Hyaku-shaku_Kannon.jpg", "Hyakushaku Kannon, carved into the quarry wall"),
     "noko_daibutsu2": ("Ishidaibutsu_statue_at_the_Nihonji_temple_complex.jpg", "The stone Daibutsu at Nihonji"),
-    "kaisendon": ("Take-out_omakase_donburi_on_2022-02-26.jpg", "A seafood rice bowl (kaisendon)"),
+    "kaisendon": ("ブリ丼（氷見魚市場食堂）20240210-P1038574.jpg", "A raw-fish rice bowl (yellowtail donburi)"),
     "onigiri": ("小料理バルさくら_特製おにぎり.jpg", "Onigiri rice balls"),
     "daruma": ("Daruma_doll,_cut_out,_03.jpg", "A daruma doll like those sold at the Kitain market"),
     "ichibangai": ("Kawagoe_Ichibangai1.jpg", "Ichibangai storehouse street, Kawagoe"),
