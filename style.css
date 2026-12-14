@@ -52,6 +52,7 @@ background:rgba(250,249,245,.92);backdrop-filter:blur(12px);-webkit-backdrop-fil
 .book li p{margin:.2rem 0 0;font-size:.9rem;color:#4a4740}
 .lvl{align-self:start;font-size:.72rem;font-weight:600;padding:.22rem .55rem;border-radius:999px;white-space:nowrap;margin-top:.1rem}
 .advisable .lvl{background:#f6e4dc;color:#8f3b22}
+.booked .lvl{background:#dfe8f3;color:#24476e}
 .optional .lvl{background:#efe9da;color:#6b5a2e}
 .none .lvl{background:#e6ece4;color:#3f5a44}
 .tobook li a{display:block;text-decoration:none;padding:.1rem 0}

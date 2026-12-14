@@ -6,6 +6,13 @@ from data import IMG, TRIPS
 from ideas import IDEAS, PHOTOS
 from stops import PH, STOP, FOOD, PLACE
 from book import BOOK
+
+MOVIE = dict(
+    title="Avengers: Doomsday", date="Sun Dec 20",
+    when="9:00 to 11:50", where="TOHO Cinemas Ikebukuro, Screen 6, Infinity Vision, subtitled (English audio)",
+    how="Enter with the 2D code in TOHO's confirmation mail.",
+    map="https://www.google.com/maps/search/?api=1&query=TOHOシネマズ池袋",
+)
 import json
 
 OUT = sys.argv[1]
@@ -172,7 +179,7 @@ def highlights(t, n=3):
     return out[:n]
 
 
-LEVEL = {"advisable": "Book ahead", "optional": "Optional", "none": "No booking"}
+LEVEL = {"booked": "Booked", "advisable": "Book ahead", "optional": "Optional", "none": "No booking"}
 
 
 def bookbox(t):
@@ -182,8 +189,10 @@ def bookbox(t):
     lis = "".join(f'<li class="{lv}"><span class="lvl">{LEVEL[lv]}</span><div><b>{e(what)}</b><p>{e(note)}</p></div></li>'
                   for what, lv, note in rows)
     needs = any(lv == "advisable" for _, lv, _ in rows)
-    head = "Book ahead" if needs else "Nothing you have to book"
-    return f'<section class="book" id="book"><h2>{head}</h2><p class="note">Checked Dec 13, 2026. Nothing has been booked for you.</p><ul>{lis}</ul></section>'
+    booked = any(lv == "booked" for _, lv, _ in rows)
+    head = "Book ahead" if needs else ("Bookings" if booked else "Nothing you have to book")
+    note = "Checked Dec 13, 2026. Bookings added Dec 14." if booked else "Checked Dec 13, 2026. Nothing has been booked for you."
+    return f'<section class="book" id="book"><h2>{head}</h2><p class="note">{note}</p><ul>{lis}</ul></section>'
 
 
 def foodcard(t, idx, f):
@@ -282,6 +291,14 @@ def index():
             if lv == "advisable":
                 col, _ = THEME[t["slug"]]
                 tobook.append(f'<li style="--c:{col}"><a href="/{t["slug"]}.html#book"><b>{e(t["name"])} · {e(t["date"])}</b><span>{e(what)}. {e(note.split(". ")[0])}.</span></a></li>')
+    booked = []
+    for t in TS:
+        for what, lv, note in BOOK.get(t["slug"], []):
+            if lv == "booked":
+                col, _ = THEME[t["slug"]]
+                booked.append(f'<li style="--c:{col}"><a href="/{t["slug"]}.html#book"><b>{e(t["name"])} · {e(t["date"])}</b><span>Revaty Kegon 1 at 6:30 from Asakusa, Kegon 52 at 18:41 back (Asakusa 20:35). Show Tobu’s confirmation mail to board, plus a regular fare ticket.</span></a></li>')
+    mv = MOVIE
+    booked.insert(0, f'<li style="--c:#9a3b2f"><a href="{e(mv["map"])}" target="_blank" rel="noopener"><b>{e(mv["title"])} · {e(mv["date"])}</b><span>{e(mv["when"])}, {e(mv["where"])}. {e(mv["how"])}</span></a></li>')
     body = f"""<main class="home">
 <div class="wrap">
 <header class="intro"><p class="eyebrow">Dec 25, 2026 to Jan 3, 2027</p>
@@ -291,6 +308,7 @@ def index():
 <figure class="heroimg">{img('takao_fuji', eager=True)}<figcaption>{e(hero['cap'])}. {credit(hero)}</figcaption></figure>
 <section><h2>Your break at a glance</h2><div class="cal">{''.join(cal)}</div>
 <p class="note">Free days double as backup dates if the weather turns.</p></section>
+<section class="book home-book"><h2>Already booked</h2><p class="note">Added Dec 14. Booking codes stay in your mail, not on this page.</p><ul class="tobook">{''.join(booked)}</ul></section>
 <section class="book home-book"><h2>Worth booking ahead</h2><p class="note">Everything else is buy-on-the-day. Each trip page has the full list.</p><ul class="tobook">{''.join(tobook)}</ul></section>
 <section class="cards">{''.join(cards)}</section>
 <a class="rollcta" href="/roll.html"><span class="minidie" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
@@ -547,6 +565,7 @@ background:rgba(250,249,245,.92);backdrop-filter:blur(12px);-webkit-backdrop-fil
 .book li p{margin:.2rem 0 0;font-size:.9rem;color:#4a4740}
 .lvl{align-self:start;font-size:.72rem;font-weight:600;padding:.22rem .55rem;border-radius:999px;white-space:nowrap;margin-top:.1rem}
 .advisable .lvl{background:#f6e4dc;color:#8f3b22}
+.booked .lvl{background:#dfe8f3;color:#24476e}
 .optional .lvl{background:#efe9da;color:#6b5a2e}
 .none .lvl{background:#e6ece4;color:#3f5a44}
 .tobook li a{display:block;text-decoration:none;padding:.1rem 0}

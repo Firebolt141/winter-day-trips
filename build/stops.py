@@ -78,7 +78,7 @@ PH = {k: _entry(f, c) for k, (f, c) in _PH.items()}
 # Photo for each sight or food stop in the timeline, by trip and time.
 STOP = {
     "hakone": {"10:15": "hakone_owakudani", "12:20": "lake_ashi", "13:15": "cedar", "13:45": "hakone_torii", "16:00": "hakone_yumoto"},
-    "nikko": {"10:05": "nikko_kegon", "10:45": "lake_chuzenji", "12:00": "yuba2", "12:50": "nikko_shinkyo", "13:05": "rinnoji", "13:35": "toshogu_s", "15:05": "futarasan"},
+    "nikko": {"09:40": "nikko_kegon", "10:20": "lake_chuzenji", "11:40": "yuba2", "12:30": "nikko_shinkyo", "12:45": "rinnoji", "13:15": "toshogu_s", "14:45": "futarasan", "16:30": "yuba"},
     "ashikaga": {"12:00": "soba", "13:00": "ashikaga_bannaji", "13:45": "ashikaga_gakko", "14:15": "orihime", "15:00": "monaka", "16:00": "ashikaga_flower"},
     "kamakura-enoshima": {"09:45": "kamakura_daibutsu", "10:30": "hasedera", "11:30": "komachi", "12:00": "kamakura_hachimangu", "13:45": "shirasudon", "14:45": "enoshima_shrine", "16:15": "enoshima", "17:00": "enoshima_candle"},
     "takao": {"04:00": "mt_takao", "06:30": "hatsuhinode", "07:15": "takao_yakuoin", "10:00": "mugitoro"},

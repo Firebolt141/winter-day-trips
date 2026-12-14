@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
-# What to book before each trip. Checked Dec 13 2026. Nothing here has been booked.
-# level: "advisable", "optional" or "none"
+# What to book before each trip. Checked Dec 13 2026. Booked items marked "booked" (Dec 14).
+# level: "booked", "advisable", "optional" or "none"
 BOOK = {
     "hakone": [
         ("Romancecar seat (optional)", "optional",
@@ -10,8 +10,8 @@ BOOK = {
          "Online booking costs ¥500 a person, non-refundable, and you may still wait. Only matters if you do the loop in reverse."),
     ],
     "nikko": [
-        ("Tobu limited express seats", "advisable",
-         "Seats go on sale one month ahead at 9:00, so Dec 28 (and the Dec 27 backup) are on sale now on Tobu's site. Holiday trains fill up. Skip it and take local trains for ¥1,400 if you'd rather not book."),
+        ("Tobu limited express, both ways", "booked",
+         "Booked. Out: Revaty Kegon 1, 6:30 from Asakusa, ¥1,850. Back: Kegon 52, 18:41 from Tobu-Nikko, arriving Asakusa 20:35, ¥1,850. Board by showing Tobu's confirmation mail or purchase history. You also need a regular fare ticket for the base fare."),
         ("Chuzenji bus pass", "none", "Buy it on the day at the Tobu-Nikko station desk."),
     ],
     "ashikaga": [
