@@ -61,7 +61,9 @@ LEGS = {
     ("kamakura-enoshima", "13:00"): ("train", "25 min + 15 min walk", "In Freepass"),
     ("kamakura-enoshima", "18:30"): ("train", "1h15", "In Freepass"),
     ("manazuru", "10:32"): ("train", "1h28", "¥1,790"),
-    ("manazuru", "12:00"): ("walk", "about 30 min", "Free"),
+    ("manazuru", "12:00"): ("walk", "about 33 min, 2.5 km", "Free"),
+    ("manazuru", "13:15"): ("walk", "about 20 min, 1.3 km", "Free"),
+    ("manazuru", "14:40"): ("walk", "about 1h05, 4.3 km", "Free"),
     ("manazuru", "15:58"): ("train", "about 35 min with a change", "≈ ¥560 (estimate)"),
     ("manazuru", "17:50"): ("walk", "about 15 min", "Free"),
     ("manazuru", "21:14"): ("train", "1h53 with a change", "¥1,955"),
@@ -174,7 +176,7 @@ def stop(t, step):
         note = " Not a photo of this restaurant." if kind == "eat" and k not in PLACE and k in PH else ""
         cr = f'<p class="phcredit">{e(i["cap"])}.{note} {credit(i)}</p>'
     return f"""<li class="stop {kind}"><time>{e(tm)}</time><div class="stopcard">{pic}<div class="stbody">
-<span class="kind">{lab}</span><h3>{e(title)}</h3>{jah}<p>{e(detail)}</p>{mapbtn(mq, "Open in Maps")}{cr}</div></div></li>"""
+<span class="kind">{lab}</span><h3>{e(title)}</h3>{jah}<p>{e(detail)}</p>{mapbtn(mq, "Photos on Google Maps")}{cr}</div></div></li>"""
 
 
 def highlights(t, n=3):
@@ -211,8 +213,58 @@ def foodcard(t, idx, f):
     else:
         note = " A photo of the dish, not of this restaurant."
     return f"""<article class="food"><div class="fimg">{img(k)}</div><div class="fbody"><h3>{e(n)}</h3><span class="ja">{e(ja)}</span>
-<p class="where">{e(w)}</p><p>{e(dsc)}</p><p class="hours">{e(h)}</p>{mapbtn(mq)}
+<p class="where">{e(w)}</p><p>{e(dsc)}</p><p class="hours">{e(h)}</p>{mapbtn(mq, "Photos on Google Maps")}
 <p class="phcredit">{e(i["cap"])}.{note} {credit(i)}</p></div></article>"""
+
+
+ROUTES = {
+    "manazuru": dict(
+        file="manazuru_route.json",
+        title="Peninsula walking route",
+        note=("Solid line: walking route on OpenStreetMap paths. Dashed line: the forest paths and steps down to the shore, "
+              "drawn straight because the map has no detail there. Times are on foot at an easy pace."),
+        pts=[("1", "Manazuru station", 35.156809, 139.13234),
+             ("2", "Unisei (lunch)", 35.1463889, 139.1516667),
+             ("3", "Ohayashi forest", 35.1420539, 139.1588355),
+             ("4", "Cape Manazuru", 35.1409876, 139.1605902),
+             ("5", "Mitsuishi rocks", 35.1374606, 139.1636448)],
+        dashed=[[35.14219, 139.158877], [35.1409876, 139.1605902], [35.1374606, 139.1636448]],
+        legs=[("Station to Unisei", "2.5 km", "about 33 min", "Downhill through town to the port."),
+              ("Unisei to the Ohayashi forest", "1.3 km", "about 20 min", "Uphill on the road into the forest."),
+              ("Forest to Cape Manazuru", "about 0.2 km", "about 5 min", "Forest paths down to the cape (estimate)."),
+              ("Cape to the Mitsuishi rocks", "about 0.5 km", "about 10 min", "Stone steps down to the shore (estimate)."),
+              ("Mitsuishi back to the station", "about 4.3 km", "about 1h05", "Back up the steps, then the road along the peninsula (estimate).")],
+        total="About 8.8 km on foot in all.",
+        gmaps=("https://www.google.com/maps/dir/?api=1&amp;travelmode=walking"
+               "&amp;origin=35.156809,139.13234&amp;destination=35.156809,139.13234"
+               "&amp;waypoints=35.1463889,139.1516667%7C35.1420539,139.1588355%7C35.1374606,139.1636448"),
+    ),
+}
+
+
+def routebox(t):
+    r = ROUTES.get(t["slug"])
+    if not r:
+        return ""
+    geo = json.load(open(os.path.join(os.path.dirname(__file__), r["file"]), encoding="utf-8"))
+    data = json.dumps(dict(lines=[geo["a"], geo["b"], geo["c"]], dashed=r["dashed"],
+                           pts=[[n, lab, la, lo] for n, lab, la, lo in r["pts"]]), separators=(",", ":"))
+    rows = "".join(f'<li><span class="rn">{i}</span><div><b>{e(a)}</b><p>{e(d)}</p></div><em>{e(km)}<br>{e(tm)}</em></li>'
+                   for i, (a, km, tm, d) in enumerate(r["legs"], 1))
+    return f"""<section id="route"><h2>{e(r['title'])}</h2><p class="note">{e(r['note'])}</p>
+<div id="routemap" class="routemap" role="img" aria-label="Map of the walking route on the Manazuru peninsula"></div>
+<ol class="routelegs">{rows}</ol><p class="note">{e(r['total'])}</p>
+<a class="mapbtn" href="{r['gmaps']}" target="_blank" rel="noopener">{ICON_MAP}Walking directions in Google Maps</a>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>(function(){{var d={data};if(!window.L)return;
+var m=L.map('routemap',{{scrollWheelZoom:false}});
+L.tileLayer('https://tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png',{{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}}).addTo(m);
+var c=getComputedStyle(document.body).getPropertyValue('--c')||'#2f6f73',all=[];
+d.lines.forEach(function(l){{L.polyline(l,{{color:c,weight:5,opacity:.85}}).addTo(m);all=all.concat(l);}});
+L.polyline(d.dashed,{{color:c,weight:4,dashArray:'6 8'}}).addTo(m);
+d.pts.forEach(function(p){{L.marker([p[2],p[3]],{{icon:L.divIcon({{className:'rpin',html:'<span>'+p[0]+'</span>',iconSize:[26,26],iconAnchor:[13,13]}})}}).bindTooltip(p[1]).addTo(m);all.push([p[2],p[3]]);}});
+m.fitBounds(all,{{padding:[18,18]}});}})();</script></section>"""
 
 
 def trip_page(t, prev, nxt):
@@ -248,11 +300,12 @@ def trip_page(t, prev, nxt):
 <div><dt>Backup day</dt><dd>{e(t['backup'])}</dd></div>
 </dl>
 {bookbox(t)}
-<nav class="jump"><a href="#plan">Plan</a><a href="#events">Events</a><a href="#food">Food</a><a href="#costs">Costs</a><a href="#tips">Tips</a></nav>
+<nav class="jump"><a href="#plan">Plan</a>{'<a href="#route">Route</a>' if t["slug"] in ROUTES else ""}<a href="#events">Events</a><a href="#food">Food</a><a href="#costs">Costs</a><a href="#tips">Tips</a></nav>
 <aside class="callout why"><b>Why this date</b><p>{e(t['why'])}</p></aside>
 <section id="events"><h2>Festivals &amp; events</h2><ul class="eventlist">{events}</ul></section>
 <section id="plan"><h2>Hour by hour</h2><p class="note">Times are typical unless they say exact. Check the next departure on the day.</p>
 <ol class="tl">{steps}</ol>{pb}</section>
+{routebox(t)}
 <section class="gallery" aria-label="More photos">{gallery}</section>
 <section id="food"><h2>Where to eat</h2><p class="note">Where no free photo of a restaurant exists, the card shows its dish or area instead.</p><div class="foods">{food}</div></section>
 <section id="costs"><h2>Hours &amp; fees</h2><ul class="fees">{sights}</ul>
@@ -518,6 +571,14 @@ ROLL_CSS = r"""
 .minidie i:nth-child(1){grid-area:1/1}.minidie i:nth-child(2){grid-area:1/3}.minidie i:nth-child(3){grid-area:2/2}.minidie i:nth-child(4){grid-area:3/1}.minidie i:nth-child(5){grid-area:3/3}
 @media (min-width:720px){.panel{grid-template-columns:1fr 1fr 1fr;align-items:end}.ctx,.rollbtn{grid-column:1/-1}
 .result{display:grid;grid-template-columns:1fr 1fr}.rimg{aspect-ratio:auto;min-height:100%}.facts{grid-template-columns:1fr 1fr}.facts div:last-child{grid-column:1/-1}}
+
+.routemap{height:340px;border-radius:14px;border:1px solid #e6e2d8;margin:.6rem 0 1rem;background:#eef0ea;z-index:0}
+.rpin span{display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;font:600 13px/1 system-ui,sans-serif;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.routelegs{list-style:none;padding:0;margin:0 0 .6rem;display:grid;gap:.5rem}
+.routelegs li{display:flex;gap:.7rem;align-items:flex-start;background:#fff;border:1px solid #e6e2d8;border-radius:12px;padding:.7rem .8rem}
+.routelegs .rn{flex:none;width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:600}
+.routelegs div{flex:1}.routelegs p{margin:.15rem 0 0;color:#6b675e;font-size:.9rem}
+.routelegs em{font-style:normal;text-align:right;font-size:.85rem;color:#3d3a33;white-space:nowrap}
 """
 
 

@@ -81,6 +81,8 @@ _PH = {
     "mitsuishi": ("Mitsuishi_-_Manazuru.jpg", "The Mitsuishi rocks and their sacred rope at sunrise"),
     "rotenburo": ("Yakushi-yu_open-air_bath_01.jpg", "An outdoor rock bath in another onsen town. Not a photo of Tenzan"),
     "katsucurry": ("Katsu-curry_003.jpg", "Katsu curry"),
+    "ohayashi": ("Forest_in_Manazuru_Peninsula_03.jpg", "A path through the old Ohayashi forest on the Manazuru peninsula"),
+    "manazuru_port": ("Manazuru_port_-_Kanagawa_-_2025_Nov_23_various_02.jpg", "Manazuru port, where Unisei is. Not a photo of the restaurant itself"),
 }
 PH = {k: _entry(f, c) for k, (f, c) in _PH.items()}
 
@@ -90,7 +92,7 @@ STOP = {
     "nikko": {"09:40": "nikko_kegon", "10:20": "lake_chuzenji", "11:40": "yuba2", "12:30": "nikko_shinkyo", "12:45": "rinnoji", "13:15": "toshogu_s", "14:45": "futarasan", "16:30": "yuba"},
     "ashikaga": {"12:00": "soba", "13:00": "ashikaga_bannaji", "13:45": "ashikaga_gakko", "14:15": "orihime", "15:00": "monaka", "16:00": "ashikaga_flower"},
     "kamakura-enoshima": {"09:45": "kamakura_daibutsu", "10:30": "hasedera", "11:30": "komachi", "12:00": "kamakura_hachimangu", "13:45": "shirasudon", "14:45": "enoshima_shrine", "16:15": "enoshima", "17:00": "enoshima_candle"},
-    "manazuru": {"12:30": "unidon", "13:30": "manazuru_trail", "14:15": "cape_manazuru", "14:45": "mitsuishi", "16:50": "katsucurry", "18:00": "rotenburo"},
+    "manazuru": {"12:30": "manazuru_port", "13:35": "ohayashi", "14:00": "cape_manazuru", "14:15": "mitsuishi", "16:50": "katsucurry", "18:00": "rotenburo"},
     "nokogiri": {"09:30": "noko_ropeway", "09:45": "noko_quarry", "10:00": "noko_jigoku2", "10:45": "hyakushaku", "11:30": "noko_daibutsu2", "12:45": "kaisendon", "14:00": "kanaya"},
     "kawagoe": {"09:00": "daruma", "11:15": "ichibangai", "11:45": "kawagoe_toki", "12:15": "yakisoba", "13:15": "kashiya", "14:15": "hikawa", "15:15": "coffee"},
 }
@@ -107,4 +109,4 @@ FOOD = {
     "kawagoe": ["yakisoba", "soba", "kabayaki", "sweetpotato", "coffee", "daigakuimo"],
 }
 # Photos that show a place rather than a dish.
-PLACE = {"lake_ashi", "komachi", "enoshima_shrine", "kanaya", "cape_manazuru"}
+PLACE = {"lake_ashi", "komachi", "enoshima_shrine", "kanaya", "cape_manazuru", "manazuru_port"}
