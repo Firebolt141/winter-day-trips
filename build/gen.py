@@ -198,7 +198,7 @@ def bookbox(t):
     booked = any(lv == "booked" for _, lv, _ in rows)
     head = "Book ahead" if needs else ("Bookings" if booked else "Nothing you have to book")
     ck = t.get("checked", "Dec 13, 2026")
-    note = f"Checked {ck}. Bookings added Dec 14." if booked else f"Checked {ck}. Nothing has been booked for you."
+    note = f"Checked {ck}. Bookings added {t.get('booked_on', 'Dec 14')}." if booked else f"Checked {ck}. Nothing has been booked for you."
     return f'<section class="book" id="book"><h2>{head}</h2><p class="note">{note}</p><ul>{lis}</ul></section>'
 
 
@@ -304,6 +304,9 @@ def index():
         for what, lv, note in BOOK.get(t["slug"], []):
             if lv == "booked":
                 col, _ = THEME[t["slug"]]
+                if t["slug"] != "nikko":
+                    booked.append(f'<li style="--c:{col}"><a href="/{t["slug"]}.html#book"><b>{e(t["name"])} · {e(t["date"])}</b><span>{e(what)}: {e(note)}</span></a></li>')
+                    continue
                 booked.append(f'<li style="--c:{col}"><a href="/{t["slug"]}.html#book"><b>{e(t["name"])} · {e(t["date"])}</b><span>Revaty Kegon 1 at 6:30 from Asakusa, Kegon 52 at 18:41 back, car 4, seat 1C (Asakusa 20:35). Show Tobu’s confirmation mail to board, plus a regular fare ticket.</span></a></li>')
     mv = MOVIE
     booked.insert(0, f'<li style="--c:#9a3b2f"><a href="{e(mv["map"])}" target="_blank" rel="noopener"><b>{e(mv["title"])} · {e(mv["date"])}</b><span>{e(mv["when"])}, {e(mv["where"])}. {e(mv["seat"])}. {e(mv["how"])}</span></a></li>')
@@ -316,7 +319,7 @@ def index():
 <figure class="heroimg">{img('hakone_torii', eager=True)}<figcaption>{e(hero['cap'])}. {credit(hero)}</figcaption></figure>
 <section><h2>Your break at a glance</h2><div class="cal">{''.join(cal)}</div>
 <p class="note">Free days double as backup dates if the weather turns.</p></section>
-<section class="book home-book" id="booked"><h2>Already booked</h2><p class="note">Added Dec 14. Booking codes stay in your mail, not on this page.</p><ul class="tobook">{''.join(booked)}</ul></section>
+<section class="book home-book" id="booked"><h2>Already booked</h2><p class="note">Added Dec 14 and 16. Booking codes stay in your mail, not on this page.</p><ul class="tobook">{''.join(booked)}</ul></section>
 {('<section class="book home-book"><h2>Worth booking ahead</h2><p class="note">Everything else is buy-on-the-day. Each trip page has the full list.</p><ul class="tobook">' + ''.join(tobook) + '</ul></section>') if tobook else '<p class="note">Nothing else needs booking ahead. Every other ticket is bought on the day, and each trip page says so.</p>'}
 <section class="cards">{''.join(cards)}</section>
 <a class="rollcta" href="/roll.html"><span class="minidie" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>

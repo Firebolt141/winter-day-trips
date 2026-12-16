@@ -125,7 +125,7 @@ dict(
 ),
 dict(
     slug="manazuru", order=2, name="Manazuru + Hakone-Yumoto", ja="真鶴・箱根湯本", date="Sat Dec 26", backup="Sun Dec 27",
-    checked="Dec 16, 2026",
+    checked="Dec 16, 2026", booked_on="Dec 16",
     tagline="Sea urchin by the harbour, a forest walk out to the cape, then curry and a long riverside soak in Hakone-Yumoto.",
     hero="manazuru_mitsuishi", gallery=["manazuru_peninsula"],
     budget="about ¥11,000", budget_lines=[
@@ -141,12 +141,12 @@ dict(
     events=[
         "No festival was found for this day in Manazuru or Hakone-Yumoto. It's an ordinary Saturday, so expect weekend crowds at Tenzan in the afternoon.",
         "Sunset is about 16:35. The cape walk is timed to finish before dark, and the rest of the evening is in town.",
-        "Nothing on this plan is booked.",
+        "Lunch at Unisei is booked for 12:30. Everything else is paid on the day.",
     ],
     timeline=[
         ("10:32", "Tokaido line from Tokyo to Manazuru", "東海道線 東京→真鶴", "A local train with no change, about 1h30. Saturday timetable, checked against JR East's December 2026 times. Into Manazuru at 12:00.", "東京駅 東海道線", "go"),
         ("12:00", "Walk down to Manazuru port", "真鶴港", "About 30 min on foot (about 2.5 km), downhill from the station to the harbour.", "真鶴港", "go"),
-        ("12:30", "Seafood lunch at Unisei", "うに清", "Known for sea urchin, aji tataki and kinme (golden-eye snapper). Open 11:00 to 19:00, closed Thursdays and the 2nd Friday, so Sat Dec 26 is open. Cash only. A reservation is strongly recommended, and nothing is booked yet.", "うに清 真鶴", "eat"),
+        ("12:30", "Seafood lunch at Unisei", "うに清", "Known for sea urchin, aji tataki and kinme (golden-eye snapper). Open 11:00 to 19:00, closed Thursdays and the 2nd Friday, so Sat Dec 26 is open. Booked for 12:30. Cash only.", "うに清 真鶴", "eat"),
         ("13:30", "Forest walk through Ohayashi", "真鶴半島 御林", "An old protected forest of pine and camphor trees on the way out to the cape. Gentle paths with some steps.", "真鶴 御林", "see"),
         ("14:15", "Cape Manazuru", "真鶴岬", "The headland at the tip of the peninsula, with views over Sagami Bay. The shop and cafe there is open Saturdays 10:00 to 16:30.", "真鶴岬", "see"),
         ("14:45", "Steps down to the Mitsuishi rocks", "三ツ石", "Stone steps lead down to the rocky shore facing three rocks joined by a sacred rope. The rocks can be wet, so take care. Then walk back to the station. The whole loop is about 2 hours (estimate).", "三ツ石 真鶴", "see"),
@@ -161,16 +161,16 @@ dict(
         ("Cape Manazuru and Mitsuishi", "Open area. Shop and cafe Sat 10:00 to 16:30", "Free"),
     ],
     food=[
-        ("Unisei", "うに清", "By Manazuru port, about 30 min on foot from the station", "Sea urchin, aji tataki and kinme. Cash only, and a reservation is strongly recommended.", "11:00 to 19:00. Closed Thu and the 2nd Fri", "うに清 真鶴"),
+        ("Unisei", "うに清", "By Manazuru port, about 30 min on foot from the station", "Sea urchin, aji tataki and kinme. Booked for 12:30. Cash only.", "11:00 to 19:00. Closed Thu and the 2nd Fri", "うに清 真鶴"),
         ("Hakone Curry Kokoro", "箱根かれー心", "About 5 min on foot from Hakone-Yumoto station", "Katsu, seafood and omelet curry. Rated 4.5 on Google.", "Tue to Sun 11:00 to 14:30 and 17:00 to 20:15. Closed Mon", "箱根かれー心"),
         ("Cape Manazuru shop and cafe", "真鶴岬", "At the cape", "A drink and a snack during the walk.", "Sat 10:00 to 16:30", "真鶴岬"),
     ],
     watch=[
-        "Unisei and Tenzan are cash only. A reservation at Unisei is strongly recommended, and it's yours to make.",
+        "Unisei and Tenzan are cash only.",
         "Curry Kokoro gets busy on Saturday evenings. Join the line by about 16:50.",
         "Leave Tenzan by about 20:50 to walk back for the 21:14 train.",
         "Walk times on the peninsula are estimates. Leave the cape by about 15:15 to catch the 15:58 train.",
-        "Nothing on this plan is booked.",
+        "Lunch at Unisei is booked for 12:30, so leave Manazuru station by about 12:00.",
     ],
     weather="Mild by the sea in late December (around 10°C by day), but the cape is windy and it gets cold fast after sunset. A warm layer for the walk back after the bath helps.",
 ),

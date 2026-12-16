@@ -10,8 +10,8 @@ BOOK = {
          "Online booking costs ¥500 a person, non-refundable, and you may still wait. Only matters if you do the loop in reverse."),
     ],
     "manazuru": [
-        ("Unisei table", "advisable",
-         "Unisei is cash only and a reservation is strongly recommended. Call ahead for 12:30 if you want a seat. Nothing is booked yet."),
+        ("Unisei lunch", "booked",
+         "Booked for 12:30 on Sat Dec 26. Cash only."),
         ("Trains and Tenzan", "none", "Pay on the day: tap in with Suica or PASMO, and bring cash for Tenzan. Tenzan confirmed by phone that it's open until 23:00 on Dec 26."),
         ("Hakone Curry Kokoro", "none", "Walk-in. Dinner opens at 17:00, so line up a little before."),
     ],
