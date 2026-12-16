@@ -17,7 +17,7 @@ import json
 
 OUT = sys.argv[1]
 e = html.escape
-CHECKED = ("Prices, hours and times were checked on Dec 13, 2026. Times marked typical are a guide: "
+CHECKED = ("Prices, hours and times were checked on Dec 13, 2026 (the Dec 26 Manazuru plan on Dec 16). Times marked typical are a guide: "
            "check Jorudan or Navitime on the day. Over New Year (about Dec 30 to Jan 3) many lines run holiday timetables.")
 
 TS = sorted(TRIPS, key=lambda t: t["order"])
@@ -26,6 +26,7 @@ ACCENT = "#b5573a"
 # Per-trip muted colour and short label
 THEME = {
     "hakone": ("#4f7a5e", "Hakone"),
+    "manazuru": ("#2f6f73", "Manazuru"),
     "nikko": ("#a9503a", "Nikko"),
     "ashikaga": ("#7a5876", "Ashikaga"),
     "kamakura-enoshima": ("#47687f", "Kamakura"),
@@ -59,6 +60,11 @@ LEGS = {
     ("kamakura-enoshima", "09:10"): ("train", "30 min", "In Freepass"),
     ("kamakura-enoshima", "13:00"): ("train", "25 min + 15 min walk", "In Freepass"),
     ("kamakura-enoshima", "18:30"): ("train", "1h15", "In Freepass"),
+    ("manazuru", "10:32"): ("train", "1h28", "¥1,790"),
+    ("manazuru", "12:00"): ("walk", "about 30 min", "Free"),
+    ("manazuru", "15:58"): ("train", "about 35 min with a change", "≈ ¥560 (estimate)"),
+    ("manazuru", "16:35"): ("bus", "about 10 min", "≈ ¥200 (estimate)"),
+    ("manazuru", "20:28"): ("train", "about 1h50 from Yumoto", "≈ ¥1,900 (estimate)"),
     ("nokogiri", "07:00"): ("train", "about 45 min", "Part of ≈ ¥2,090"),
     ("nokogiri", "07:50"): ("train", "1h20 with a change", "Part of ≈ ¥2,090"),
     ("nokogiri", "09:15"): ("walk", "8 min", "Free"),
@@ -191,7 +197,8 @@ def bookbox(t):
     needs = any(lv == "advisable" for _, lv, _ in rows)
     booked = any(lv == "booked" for _, lv, _ in rows)
     head = "Book ahead" if needs else ("Bookings" if booked else "Nothing you have to book")
-    note = "Checked Dec 13, 2026. Bookings added Dec 14." if booked else "Checked Dec 13, 2026. Nothing has been booked for you."
+    ck = t.get("checked", "Dec 13, 2026")
+    note = f"Checked {ck}. Bookings added Dec 14." if booked else f"Checked {ck}. Nothing has been booked for you."
     return f'<section class="book" id="book"><h2>{head}</h2><p class="note">{note}</p><ul>{lis}</ul></section>'
 
 
@@ -303,9 +310,9 @@ def index():
     body = f"""<main class="home">
 <div class="wrap">
 <header class="intro"><p class="eyebrow">Dec 20, 2026 to Jan 3, 2027</p>
-<h1>Six winter day trips from Tokyo</h1>
-<p class="lede">Solo, on a budget, back home every night. Hour-by-hour plans with trains, fares, food and festivals.</p>
-<p class="herostats"><span><b>6</b> trips</span><span><b>~¥50,000</b> in total</span><span><b>1</b> rest day</span></p></header>
+<h1>Seven winter day trips from Tokyo</h1>
+<p class="lede">On a budget, back home every night. Hour-by-hour plans with trains, fares, food and festivals.</p>
+<p class="herostats"><span><b>7</b> trips</span><span><b>~¥60,000</b> in total</span><span><b>1</b> rest day</span></p></header>
 <figure class="heroimg">{img('hakone_torii', eager=True)}<figcaption>{e(hero['cap'])}. {credit(hero)}</figcaption></figure>
 <section><h2>Your break at a glance</h2><div class="cal">{''.join(cal)}</div>
 <p class="note">Free days double as backup dates if the weather turns.</p></section>
@@ -323,8 +330,8 @@ def index():
 </dl></section>
 </div>
 </main>"""
-    return page("Six winter day trips from Tokyo", body,
-                "Hour-by-hour winter day trips from Tokyo: Hakone, Nikko, Ashikaga, Kamakura and Enoshima, Nokogiriyama, Kawagoe.",
+    return page("Seven winter day trips from Tokyo", body,
+                "Hour-by-hour winter day trips from Tokyo: Hakone, Manazuru and Hakone-Yumoto, Nikko, Ashikaga, Kamakura and Enoshima, Nokogiriyama, Kawagoe.",
                 "home", ACCENT, hero["src"])
 
 
@@ -716,7 +723,7 @@ open(os.path.join(OUT, "credits.html"), "w").write(credits())
 open(os.path.join(OUT, "roll.html"), "w").write(roll_page())
 open(os.path.join(OUT, "style.css"), "w").write(CSS.strip() + "\n" + ROLL_CSS.strip() + "\n")
 open(os.path.join(OUT, "README.md"), "w").write(
-    "# Winter day trips from Tokyo\n\nStatic site: six hour-by-hour winter day trips (Dec 25, 2026 to Jan 3, 2027). "
+    "# Winter day trips from Tokyo\n\nStatic site: seven hour-by-hour winter day trips (Dec 25, 2026 to Jan 3, 2027). "
     "Plain HTML and CSS, no build step on Vercel.\n\nTo regenerate: `python3 build/gen.py .`\n\n"
     "Photos are hotlinked from Wikimedia Commons; credits are on credits.html.\n")
 print("ok", sorted(os.listdir(OUT)))

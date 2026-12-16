@@ -75,6 +75,12 @@ _PH = {
     "sweetpotato": ("Ipomoea_batatas_006.JPG", "Sweet potatoes, Kawagoe's famous crop"),
     "daigakuimo": ("Daigaku-imo_002.jpg", "Daigaku-imo (candied sweet potato)"),
     "coffee": ("Latte_and_dark_coffee.jpg", "Coffee"),
+    "unidon": ("みなと食堂のウニ丼20200723-P1100187.jpg", "A sea urchin rice bowl (uni-don)"),
+    "manazuru_trail": ("Shiosai_Trail_near_Mitsuishi_(Rock).jpg", "The wooded coast path on the Manazuru peninsula"),
+    "cape_manazuru": ("Cape_Manazuru_01.jpg", "The rocky shore at Cape Manazuru, with the Mitsuishi rocks offshore"),
+    "mitsuishi": ("Mitsuishi_-_Manazuru.jpg", "The Mitsuishi rocks and their sacred rope at sunrise"),
+    "rotenburo": ("Yakushi-yu_open-air_bath_01.jpg", "An outdoor rock bath in another onsen town. Not a photo of Tenzan"),
+    "katsucurry": ("Katsu-curry_003.jpg", "Katsu curry"),
 }
 PH = {k: _entry(f, c) for k, (f, c) in _PH.items()}
 
@@ -84,6 +90,7 @@ STOP = {
     "nikko": {"09:40": "nikko_kegon", "10:20": "lake_chuzenji", "11:40": "yuba2", "12:30": "nikko_shinkyo", "12:45": "rinnoji", "13:15": "toshogu_s", "14:45": "futarasan", "16:30": "yuba"},
     "ashikaga": {"12:00": "soba", "13:00": "ashikaga_bannaji", "13:45": "ashikaga_gakko", "14:15": "orihime", "15:00": "monaka", "16:00": "ashikaga_flower"},
     "kamakura-enoshima": {"09:45": "kamakura_daibutsu", "10:30": "hasedera", "11:30": "komachi", "12:00": "kamakura_hachimangu", "13:45": "shirasudon", "14:45": "enoshima_shrine", "16:15": "enoshima", "17:00": "enoshima_candle"},
+    "manazuru": {"12:30": "unidon", "13:30": "manazuru_trail", "14:15": "cape_manazuru", "14:45": "mitsuishi", "16:35": "hakone_yumoto", "16:50": "rotenburo", "18:45": "katsucurry"},
     "nokogiri": {"09:30": "noko_ropeway", "09:45": "noko_quarry", "10:00": "noko_jigoku2", "10:45": "hyakushaku", "11:30": "noko_daibutsu2", "12:45": "kaisendon", "14:00": "kanaya"},
     "kawagoe": {"09:00": "daruma", "11:15": "ichibangai", "11:45": "kawagoe_toki", "12:15": "yakisoba", "13:15": "kashiya", "14:15": "hikawa", "15:15": "coffee"},
 }
@@ -95,8 +102,9 @@ FOOD = {
     "nikko": ["yuba", "yuba2", "yuba", "crepe", "yuba2"],
     "ashikaga": ["soba", "monaka", "potato_yakisoba", "tonkatsu", "soba"],
     "kamakura-enoshima": ["shirasudon", "komachi", "enoshima_shrine"],
+    "manazuru": ["unidon", "katsucurry", "cape_manazuru"],
     "nokogiri": ["kaisendon", "kanaya", "onigiri"],
     "kawagoe": ["yakisoba", "soba", "kabayaki", "sweetpotato", "coffee", "daigakuimo"],
 }
 # Photos that show a place rather than a dish.
-PLACE = {"lake_ashi", "komachi", "enoshima_shrine", "kanaya"}
+PLACE = {"lake_ashi", "komachi", "enoshima_shrine", "kanaya", "cape_manazuru"}

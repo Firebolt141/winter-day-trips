@@ -47,6 +47,12 @@ IMG = {
     "noko_daibutsu": dict(src='https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Nihon-ji_Daibutsu.jpg/960px-Nihon-ji_Daibutsu.jpg',
         cap='The Daibutsu at Nihonji', author='Dandy1022', lic='CC BY-SA 4.0', licurl='https://creativecommons.org/licenses/by-sa/4.0/',
         page='https://commons.wikimedia.org/wiki/File:Nihon-ji_Daibutsu.jpg'),
+    "manazuru_mitsuishi": dict(src='https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Mitsuishi_%28Rock%29_viewed_from_Cape_Manazuru.jpg/960px-Mitsuishi_%28Rock%29_viewed_from_Cape_Manazuru.jpg',
+        cap='The Mitsuishi rocks seen from Cape Manazuru', author='Yoshi Canopus', lic='CC BY-SA 4.0', licurl='https://creativecommons.org/licenses/by-sa/4.0/',
+        page='https://commons.wikimedia.org/wiki/File:Mitsuishi_(Rock)_viewed_from_Cape_Manazuru.jpg'),
+    "manazuru_peninsula": dict(src='https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Manazuru-Peninsula.jpg/960px-Manazuru-Peninsula.jpg',
+        cap='The Manazuru peninsula reaching into Sagami Bay, from the hills inland', author='Σ64', lic='CC BY-SA 3.0', licurl='https://creativecommons.org/licenses/by-sa/3.0/',
+        page='https://commons.wikimedia.org/wiki/File:Manazuru-Peninsula.jpg'),
     "takao_yakuoin": dict(src=f"https://{T}/c/c5/Mount_Takao_-_Yakuo-in_Temple_%289409445148%29.jpg/960px-Mount_Takao_-_Yakuo-in_Temple_%289409445148%29.jpg",
         cap="Yakuoin Temple on Mt Takao", author="Rob Young", lic="CC BY 2.0", licurl="https://creativecommons.org/licenses/by/2.0/",
         page="https://commons.wikimedia.org/wiki/File:Mount_Takao_-_Yakuo-in_Temple_(9409445148).jpg"),
@@ -118,7 +124,59 @@ dict(
     weather="Owakudani is above 1,000 m: expect 0 to 5°C with wind. Bring gloves, a hat and a warm layer. Lakeside is a few degrees warmer.",
 ),
 dict(
-    slug="nikko", order=2, name="Nikko", ja="日光", date="Mon Dec 28", backup="Sun Dec 27",
+    slug="manazuru", order=2, name="Manazuru + Hakone-Yumoto", ja="真鶴・箱根湯本", date="Sat Dec 26", backup="Sun Dec 27",
+    checked="Dec 16, 2026",
+    tagline="Sea urchin by the harbour, a forest walk out to the cape, then a riverside soak and curry in Hakone-Yumoto.",
+    hero="manazuru_mitsuishi", gallery=["manazuru_peninsula"],
+    budget="about ¥11,000", budget_lines=[
+        ("JR Tokyo to Manazuru", "¥1,790"),
+        ("Manazuru to Odawara, then the Tozan line to Hakone-Yumoto (estimate)", "about ¥560"),
+        ("Bus to Tenzan and back (estimate)", "about ¥400"),
+        ("Tenzan entry, cash", "¥1,450"),
+        ("Seafood lunch at Unisei, cash (estimate)", "about ¥3,500"),
+        ("Curry dinner (estimate)", "about ¥1,500"),
+        ("Hakone-Yumoto to Odawara, then JR to Ueno (estimate)", "about ¥1,900"),
+    ],
+    leave="10:32 from Tokyo Station", home="about 21:50 (Ueno)",
+    why="A late, easy start. Seafood by the sea for lunch, a short coastal walk before sunset, then a hot spring and a warm dinner in Hakone-Yumoto. Every stop on the plan is open on Saturday Dec 26.",
+    events=[
+        "No festival was found for this day in Manazuru or Hakone-Yumoto. It's an ordinary Saturday, so expect weekend crowds at Tenzan in the afternoon.",
+        "Sunset is about 16:35. The cape walk is timed to finish before dark, and the rest of the evening is in town.",
+        "Nothing on this plan is booked.",
+    ],
+    timeline=[
+        ("10:32", "Tokaido line from Tokyo to Manazuru", "東海道線 東京→真鶴", "A local train with no change, about 1h30. Saturday timetable, checked against JR East's December 2026 times. Into Manazuru at 12:00.", "東京駅 東海道線", "go"),
+        ("12:00", "Walk down to Manazuru port", "真鶴港", "About 30 min on foot (about 2.5 km), downhill from the station to the harbour.", "真鶴港", "go"),
+        ("12:30", "Seafood lunch at Unisei", "うに清", "Known for sea urchin, aji tataki and kinme (golden-eye snapper). Open 11:00 to 19:00, closed Thursdays and the 2nd Friday, so Sat Dec 26 is open. Cash only. A reservation is strongly recommended, and nothing is booked yet.", "うに清 真鶴", "eat"),
+        ("13:30", "Forest walk through Ohayashi", "真鶴半島 御林", "An old protected forest of pine and camphor trees on the way out to the cape. Gentle paths with some steps.", "真鶴 御林", "see"),
+        ("14:15", "Cape Manazuru", "真鶴岬", "The headland at the tip of the peninsula, with views over Sagami Bay. The shop and cafe there is open Saturdays 10:00 to 16:30.", "真鶴岬", "see"),
+        ("14:45", "Steps down to the Mitsuishi rocks", "三ツ石", "Stone steps lead down to the rocky shore facing three rocks joined by a sacred rope. The rocks can be wet, so take care. Then walk back to the station. The whole loop is about 2 hours (estimate).", "三ツ石 真鶴", "see"),
+        ("15:58", "Train to Odawara, then up to Hakone-Yumoto", "東海道線 真鶴→小田原・箱根登山線", "Manazuru 15:58, Odawara about 16:10. Change to the Hakone Tozan line, into Hakone-Yumoto about 16:35.", "箱根湯本駅", "go"),
+        ("16:35", "Bus to Tenzan", "箱根登山バス 湯本→奥湯本入口", "Hakone Tozan bus K line from Yumoto stop 4 to Okuyumoto Iriguchi, about 10 min. The inn shuttle B (Soun-dori route) also goes that way.", "奥湯本入口", "go"),
+        ("16:50", "Tenzan hot spring", "天山湯治郷", "A day-use onsen with outdoor baths by the river. Open 9:00 to 23:00, last entry 22:00. ¥1,450, cash only. Tattoos are OK. It closes for about five days in mid-December and the exact dates weren't found, so check before you go. Backup: Tenseien, a 12 min walk away, reception 10:00 to 22:00.", "天山湯治郷", "see"),
+        ("18:45", "Curry dinner at Hakone Curry Kokoro", "箱根かれー心", "Katsu, seafood and omelet curries, about 5 min on foot from Yumoto station. Open Tue to Sun, 17:00 to 20:15 in the evening (from Google). The last order time wasn't checked, so aim to arrive by about 19:00.", "箱根かれー心", "eat"),
+        ("20:28", "Train home from Odawara", "東海道線 小田原→上野", "Take the Tozan line from Yumoto at about 20:00 to Odawara. Then train 1668E at 20:28, Tokyo 21:44, Ueno 21:50. Later trains leave Odawara at 20:42, 20:57, 21:12 and 21:24.", "小田原駅", "go"),
+    ],
+    sights=[
+        ("Tenzan Tohji-kyo", "9:00 to 23:00, last entry 22:00. Closed about five days in mid-December, dates not confirmed", "¥1,450, cash only"),
+        ("Cape Manazuru and Mitsuishi", "Open area. Shop and cafe Sat 10:00 to 16:30", "Free"),
+    ],
+    food=[
+        ("Unisei", "うに清", "By Manazuru port, about 30 min on foot from the station", "Sea urchin, aji tataki and kinme. Cash only, and a reservation is strongly recommended.", "11:00 to 19:00. Closed Thu and the 2nd Fri", "うに清 真鶴"),
+        ("Hakone Curry Kokoro", "箱根かれー心", "About 5 min on foot from Hakone-Yumoto station", "Katsu, seafood and omelet curry. Rated 4.5 on Google.", "Tue to Sun 11:00 to 14:30 and 17:00 to 20:15. Closed Mon. Last order not checked", "箱根かれー心"),
+        ("Cape Manazuru shop and cafe", "真鶴岬", "At the cape", "A drink and a snack during the walk.", "Sat 10:00 to 16:30", "真鶴岬"),
+    ],
+    watch=[
+        "Tenzan's mid-December closure days are not confirmed. Check its site or call before Dec 26. The backup is Tenseien nearby.",
+        "Unisei and Tenzan are cash only. A reservation at Unisei is strongly recommended, and it's yours to make.",
+        "Curry Kokoro's last order time wasn't checked.",
+        "Walk times on the peninsula are estimates. Leave the cape by about 15:15 to catch the 15:58 train.",
+        "Nothing on this plan is booked.",
+    ],
+    weather="Mild by the sea in late December (around 10°C by day), but the cape is windy and it gets cold fast after sunset. A warm layer for after the bath helps.",
+),
+dict(
+    slug="nikko", order=3, name="Nikko", ja="日光", date="Mon Dec 28", backup="Sun Dec 27",
     tagline="Kegon Falls and Lake Chuzenji in the morning, Toshogu's gold-leaf shrines in the afternoon.",
     hero="nikko_yomeimon", gallery=["nikko_kegon", "nikko_shinkyo"],
     budget="about ¥12,000 to ¥14,000", budget_lines=[
@@ -176,7 +234,7 @@ dict(
     weather="Town highs around 3°C, lows around −5°C. Lake Chuzenji is colder still. Thermal layers, gloves, hat and grippy shoes.",
 ),
 dict(
-    slug="ashikaga", order=3, name="Ashikaga", ja="足利", date="Tue Dec 29", backup="Sat Dec 26",
+    slug="ashikaga", order=4, name="Ashikaga", ja="足利", date="Tue Dec 29", backup="Sun Dec 27",
     tagline="A National Treasure temple by day, then one of Japan's biggest light shows at Ashikaga Flower Park.",
     hero="ashikaga_flower", gallery=["ashikaga_bannaji"],
     budget="about ¥7,000", budget_lines=[
@@ -224,7 +282,7 @@ dict(
     weather="North Kanto winters are dry and windy. After dark it drops to around 0°C, and you'll stand outside for 2 to 3 hours. Warm coat, hat, gloves, hand warmers.",
 ),
 dict(
-    slug="kamakura-enoshima", order=4, name="Kamakura + Enoshima", ja="鎌倉・江の島", date="Thu Dec 31", backup="Sun Dec 27",
+    slug="kamakura-enoshima", order=5, name="Kamakura + Enoshima", ja="鎌倉・江の島", date="Thu Dec 31", backup="Sun Dec 27",
     tagline="The Great Buddha and seaside temples, then sunset and lights on Enoshima on New Year's Eve.",
     hero="kamakura_daibutsu", gallery=["enoshima_candle", "kamakura_hachimangu"],
     budget="about ¥6,500", budget_lines=[
@@ -275,7 +333,7 @@ dict(
     weather="Coastal and milder than Tokyo by day (around 10°C), but windy on Enoshima after dark. A windproof layer helps.",
 ),
 dict(
-    slug="nokogiri", order=5, name="Nokogiriyama", ja="鋸山", date="Fri Jan 1", backup="Sat Jan 2",
+    slug="nokogiri", order=6, name="Nokogiriyama", ja="鋸山", date="Fri Jan 1", backup="Sat Jan 2",
     tagline="A cliff-edge lookout, two giant stone carvings and Mt Fuji across the bay, then seafood by the port.",
     hero="noko_jigoku", gallery=["noko_view", "noko_daibutsu"],
     budget="about ¥8,000", budget_lines=[
@@ -321,7 +379,7 @@ dict(
     weather="Usually dry and sunny on the Boso coast in early January, but windy and colder at the top. A windproof layer, gloves and a hat help.",
 ),
 dict(
-    slug="kawagoe", order=6, name="Kawagoe", ja="川越", date="Sun Jan 3", backup="No backup",
+    slug="kawagoe", order=7, name="Kawagoe", ja="川越", date="Sun Jan 3", backup="No backup",
     tagline="Kitain's once-a-year daruma market, then Edo-era storehouse streets and candy alley.",
     hero="kawagoe_toki", gallery=["kawagoe_kitain"],
     budget="about ¥4,000", budget_lines=[

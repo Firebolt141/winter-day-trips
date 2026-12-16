@@ -9,6 +9,12 @@ BOOK = {
         ("Tamura Ginkatsu-tei table (optional)", "optional",
          "Online booking costs ¥500 a person, non-refundable, and you may still wait. Only matters if you do the loop in reverse."),
     ],
+    "manazuru": [
+        ("Unisei table", "advisable",
+         "Unisei is cash only and a reservation is strongly recommended. Call ahead for 12:30 if you want a seat. Nothing is booked yet."),
+        ("Trains, bus and Tenzan", "none", "Pay on the day: tap in with Suica or PASMO, and bring cash for Tenzan."),
+        ("Hakone Curry Kokoro", "none", "Walk-in. Hours are from Google only."),
+    ],
     "nikko": [
         ("Tobu limited express, both ways", "booked",
          "Booked. Out: Revaty Kegon 1, 6:30 from Asakusa, ¥1,850. Back: Kegon 52, 18:41 from Tobu-Nikko, car 4, seat 1C, arriving Asakusa 20:35, ¥1,850. Board by showing Tobu's confirmation mail or purchase history. You also need a regular fare ticket for the base fare."),
