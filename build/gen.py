@@ -258,7 +258,7 @@ def routebox(t):
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>(function(){{var d={data};if(!window.L)return;
-var m=L.map('routemap',{{scrollWheelZoom:false}});
+var m=L.map('routemap',{{scrollWheelZoom:false,zoomControl:false}});L.control.zoom({{position:'topright'}}).addTo(m);
 L.tileLayer('https://tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png',{{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}}).addTo(m);
 var c=getComputedStyle(document.body).getPropertyValue('--c')||'#2f6f73',all=[];
 d.lines.forEach(function(l){{L.polyline(l,{{color:c,weight:5,opacity:.85}}).addTo(m);all=all.concat(l);}});
