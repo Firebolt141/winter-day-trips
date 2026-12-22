@@ -10,8 +10,12 @@ BOOK = {
     "manazuru": [
         ("Unisei lunch", "booked",
          "Booked for 12:30 on Sat Dec 26. Cash only."),
+        ("Horse ride at HORSE BASE (not confirmed)", "advisable",
+         "Jalan shows 11:00, 13:00 and 15:00 on Dec 26 as request-only, ¥8,800 each by card online, 1 or 2 people. The stable confirms or declines. Its Asoview page says it's closed Dec 6 to Mar 6. Nothing requested yet. Free to cancel until 9:00 the day before."),
+        ("E-bikes", "advisable",
+         "Book by phone with Manazuru's tourist office: day rate ¥1,500, 10:00 to 16:00, photo ID. Not booked yet. Ask what time the bikes must be back, since Google lists the office closing at 15:00."),
+        ("Sightseeing boat", "none", "Pay cash at the pier about 10 min before. Phone that morning to check it's sailing."),
         ("Trains and Tenzan", "none", "Pay on the day: tap in with Suica or PASMO, and bring cash for Tenzan. Tenzan confirmed by phone that it's open until 23:00 on Dec 26, and its site agrees (last entry 22:00). Its restaurants take no reservations."),
-        ("Hakone Curry Kokoro", "none", "Walk-in. Dinner opens at 17:00, so line up a little before."),
     ],
     "nikko": [
         ("Tobu limited express, both ways", "booked",

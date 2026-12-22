@@ -191,6 +191,14 @@ background:rgba(250,249,245,.92);backdrop-filter:blur(12px);-webkit-backdrop-fil
 .stopcard:not(:has(.stimg)){display:block}
 .tl li{grid-template-columns:3.2rem 1fr}.tl::before{left:3.75rem}.tl li::after{left:3.55rem}
 }
+.optwrap{overflow-x:auto;margin:.8rem 0 1rem}
+.opts{border-collapse:collapse;width:100%;font-size:.9rem;min-width:560px}
+.opts th,.opts td{border-bottom:1px solid var(--line);padding:.5rem .45rem;text-align:left;vertical-align:top}
+.opts thead th{font-weight:600;color:var(--muted,#6b6a65)}
+.opts tbody th{font-weight:600}
+.planb.option summary{font-size:1.02rem}
+.optstatus{margin:.7rem 0 .3rem;font-weight:500}
+
 /* Roll page */
 .rollhead{padding:2.2rem 0 1.2rem}
 .rollhead h1{margin:.4rem 0 .4rem}

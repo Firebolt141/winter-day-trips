@@ -34,7 +34,7 @@ THEME = {
     "kawagoe": ("#8c5a3e", "Kawagoe"),
 }
 
-MODE = {"train": "Train", "bus": "Bus", "boat": "Boat", "cable": "Cable car", "walk": "Walk", "ticket": "Ticket"}
+MODE = {"bike": "E-bike", "train": "Train", "bus": "Bus", "boat": "Boat", "cable": "Cable car", "walk": "Walk", "ticket": "Ticket"}
 
 # Transport legs: (slug, time) -> (mode, duration, fare)
 LEGS = {
@@ -78,6 +78,8 @@ LEGS = {
 
 import home_routes
 home_routes.apply(TRIPS, STOP, LEGS)
+home_routes.apply_v2(TRIPS, STOP, LEGS)
+home_routes.apply_v3(TRIPS, STOP, LEGS)
 
 ICON_MAP = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>')
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
@@ -223,21 +225,21 @@ def foodcard(t, idx, f):
 ROUTES = {
     "manazuru": dict(
         file="manazuru_route.json",
-        title="Peninsula walking route",
+        title="Peninsula route",
         note=("Solid line: walking route on OpenStreetMap paths. Dashed line: the forest paths and steps down to the shore, "
-              "drawn straight because the map has no detail there. Times are on foot at an easy pace."),
+              "drawn straight because the map has no detail there. The plan rides it by e-bike; walking times are for the bad-weather version. The stable is in the hills north-west of the station, off this map."),
         pts=[("1", "Manazuru station", 35.156809, 139.13234),
              ("2", "Unisei (lunch)", 35.1463889, 139.1516667),
              ("3", "Ohayashi forest", 35.1420539, 139.1588355),
              ("4", "Cape Manazuru", 35.1409876, 139.1605902),
              ("5", "Mitsuishi rocks", 35.1374606, 139.1636448)],
         dashed=[[35.14219, 139.158877], [35.1409876, 139.1605902], [35.1374606, 139.1636448]],
-        legs=[("Station to Unisei", "2.5 km", "about 33 min", "Downhill through town to the port."),
-              ("Unisei to the Ohayashi forest", "1.3 km", "about 20 min", "Uphill on the road into the forest."),
+        legs=[("Station to Unisei", "2.5 km", "about 10 min by bike, 33 min on foot", "Downhill through town to the port."),
+              ("Unisei to the Ohayashi forest", "1.3 km", "about 8 min by bike, 20 min on foot", "Uphill on the road into the forest (bike time estimate)."),
               ("Forest to Cape Manazuru", "about 0.2 km", "about 5 min", "Forest paths down to the cape (estimate)."),
               ("Cape to the Mitsuishi rocks", "about 0.5 km", "about 10 min", "Stone steps down to the shore (estimate)."),
               ("Mitsuishi back to the station", "about 4.3 km", "about 1h05", "Back up the steps, then the road along the peninsula (estimate).")],
-        total="About 8.8 km on foot in all.",
+        total="About 8.8 km in all, the cape steps on foot.",
         gmaps=("https://www.google.com/maps/dir/?api=1&amp;travelmode=walking"
                "&amp;origin=35.156809,139.13234&amp;destination=35.156809,139.13234"
                "&amp;waypoints=35.1463889,139.1516667%7C35.1420539,139.1588355%7C35.1374606,139.1636448"),
@@ -255,7 +257,7 @@ def routebox(t):
     rows = "".join(f'<li><span class="rn">{i}</span><div><b>{e(a)}</b><p>{e(d)}</p></div><em>{e(km)}<br>{e(tm)}</em></li>'
                    for i, (a, km, tm, d) in enumerate(r["legs"], 1))
     return f"""<section id="route"><h2>{e(r['title'])}</h2><p class="note">{e(r['note'])}</p>
-<div id="routemap" class="routemap" role="img" aria-label="Map of the walking route on the Manazuru peninsula"></div>
+<div id="routemap" class="routemap" role="img" aria-label="Map of the route on the Manazuru peninsula"></div>
 <ol class="routelegs">{rows}</ol><p class="note">{e(r['total'])}</p>
 <a class="mapbtn" href="{r['gmaps']}" target="_blank" rel="noopener">{ICON_MAP}Walking directions in Google Maps</a>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
@@ -274,11 +276,21 @@ def trip_page(t, prev, nxt):
     col, short = THEME[t["slug"]]
     hero = IMG[t["hero"]]
     steps = "".join(leg(t, s) if s[5] == "go" else stop(t, s) for s in t["timeline"])
+    optshtml = ""
+    if t.get("options"):
+        rows = "".join(f'<tr><th scope="row">{e(o["title"])}</th><td>{e(o["leave"])}</td><td>{e(o["includes"])}</td><td>{e(o["cost"])}</td><td>{e(o["home"])}</td></tr>' for o in t["options"])
+        optshtml = ('<div class="optwrap"><table class="opts"><thead><tr><th scope="col">Option</th><th scope="col">Leave Myogadani</th>'
+                    '<th scope="col">What\'s in it</th><th scope="col">Per person</th><th scope="col">Home</th></tr></thead><tbody>' + rows + '</tbody></table></div>')
+        for o in t["options"]:
+            pt = dict(t, slug=t["slug"] + "-" + o["key"])
+            ost = "".join(leg(pt, s) if s[5] == "go" else stop(pt, s) for s in o["steps"])
+            extra = f'<p class="note"><b>Bikes due at 15:00?</b> {e(o["if15"])}</p>' if o["if15"] else ""
+            optshtml += (f'<details class="planb option"{" open" if o["open"] else ""}><summary>{e(o["title"])} · leave {e(o["leave"])}</summary>'
+                         f'<p class="optstatus">{e(o["status"])}</p>{extra}<ol class="tl">{ost}</ol></details>')
     pb = ""
-    if t.get("plan_b"):
-        b = t["plan_b"]
-        rows = "".join(f'<li class="stop see"><time>{e(a)}</time><div class="stopcard"><div class="stbody"><h3>{e(c)}</h3><p>{e(dd)}</p></div></div></li>' for a, c, dd in b["steps"])
-        pb = f'<details class="planb"><summary>{e(b["title"])}</summary><ol class="tl">{rows}</ol></details>'
+    for b in (t.get("plans") or ([t["plan_b"]] if t.get("plan_b") else [])):
+        rows = "".join(f'<li class="stop see"><time>{e(a)}</time><div class="stopcard"><div class="stbody"><h3>{e(c)}</h3>' + (f'<p>{e(dd)}</p>' if dd else '') + '</div></div></li>' for a, c, dd in b["steps"])
+        pb += f'<details class="planb"><summary>{e(b["title"])}</summary><ol class="tl">{rows}</ol></details>'
     events = "".join(f"<li>{e(x)}</li>" for x in t["events"])
     watch = "".join(f"<li>{e(x)}</li>" for x in t["watch"])
     food = "".join(foodcard(t, i, f) for i, f in enumerate(t["food"]))
@@ -306,8 +318,8 @@ def trip_page(t, prev, nxt):
 <nav class="jump"><a href="#plan">Plan</a>{'<a href="#route">Route</a>' if t["slug"] in ROUTES else ""}<a href="#events">Events</a><a href="#food">Food</a><a href="#costs">Costs</a><a href="#tips">Tips</a></nav>
 <aside class="callout why"><b>Why this date</b><p>{e(t['why'])}</p></aside>
 <section id="events"><h2>Festivals &amp; events</h2><ul class="eventlist">{events}</ul></section>
-<section id="plan"><h2>Hour by hour</h2><p class="note">Times are typical unless they say exact. Check the next departure on the day.</p>
-<ol class="tl">{steps}</ol>{pb}</section>
+<section id="plan"><h2>{"Options for the day" if t.get("options") else "Hour by hour"}</h2><p class="note">Times are typical unless they say exact. Check the next departure on the day.</p>
+{optshtml if optshtml else '<ol class="tl">' + steps + '</ol>'}{pb}</section>
 {routebox(t)}
 <section class="gallery" aria-label="More photos">{gallery}</section>
 <section id="food"><h2>Where to eat</h2><p class="note">Where no free photo of a restaurant exists, the card shows its dish or area instead.</p><div class="foods">{food}</div></section>
@@ -524,6 +536,14 @@ def roll_page():
 
 
 ROLL_CSS = r"""
+.optwrap{overflow-x:auto;margin:.8rem 0 1rem}
+.opts{border-collapse:collapse;width:100%;font-size:.9rem;min-width:560px}
+.opts th,.opts td{border-bottom:1px solid var(--line);padding:.5rem .45rem;text-align:left;vertical-align:top}
+.opts thead th{font-weight:600;color:var(--muted,#6b6a65)}
+.opts tbody th{font-weight:600}
+.planb.option summary{font-size:1.02rem}
+.optstatus{margin:.7rem 0 .3rem;font-weight:500}
+
 /* Roll page */
 .rollhead{padding:2.2rem 0 1.2rem}
 .rollhead h1{margin:.4rem 0 .4rem}

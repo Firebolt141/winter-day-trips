@@ -263,3 +263,266 @@ def apply(trips, stop_map, legs):
         t["watch"] = [wr.get(w, w) for w in t["watch"]] + ed.get("watch_add", [])
         t["checked"] = CHECKED_HOME
     legs.update(LEGS_HOME)
+
+
+# ---- Dec 26 round 12: e-bikes, horses (not confirmed), boat, one soak, dinner at Tenzan ----
+G2 = "go"
+MANAZURU_V2 = dict(
+    leave="7:55 from Myogadani", home="22:30 at Myogadani",
+    budget="about ¥21,000 with the horses",
+    tagline="Horses in the hills, sea urchin by the harbour, a boat out to the Mitsuishi rocks, e-bikes to the cape, then one riverside soak and dinner at Tenzan.",
+    why="A full, active day by the sea: a beginner horse ride, lunch at Unisei, a 30-minute boat trip and e-bikes round the peninsula, then a soak and dinner at Tenzan. The horse ride isn't confirmed yet, so the plan without it is just below.",
+    timeline=[
+        ("07:55", "Marunouchi line to Tokyo", "茗荷谷→東京",
+         "Marunouchi line from platform 1 (Ogikubo-bound) at 7:55, Tokyo 8:07. About 6 min on foot to the JR Tokaido line, platform 10.", "茗荷谷駅", G2),
+        ("08:15", "Tokaido line from Tokyo to Manazuru", "東海道線 東京→真鶴",
+         "A local train to Atami with no change: Tokyo 8:15, Manazuru 9:55. Saturday timetable on Jorudan, checked Dec 22.", "東京駅", G2),
+        ("10:00", "Pick up e-bikes at the station", "真鶴駅 観光案内所 レンタサイクル",
+         "Electric-assist bikes from Manazuru's tourist office by the station: ¥1,500 for the day, 10:00 to 16:00. Bring photo ID. Book by phone ahead; not booked yet. No rentals in rain. Take the day rate, since the 3-hour rate (¥1,000) can't be extended. Google lists the office as closing at 15:00, so ask what time the bikes must be back.",
+         "真鶴町観光案内所", G2),
+        ("10:05", "Ride up to HORSE BASE", "真鶴町岩天辺",
+         "Up into the hills north-west of the station, about 15 to 20 min by e-bike (estimate). Phone the stable on arrival for directions, as it asks.",
+         "HORSE BASE 真鶴", G2),
+        ("11:00", "Beginner horse ride (not confirmed)", "HORSE BASE 乗馬体験",
+         "A private 45-minute beginner ride, 11:00 to 11:45, check-in 10:45. ¥8,800 each, paid by card online on Jalan, which takes it only as a request the stable has to accept. The stable's Asoview page says all plans pause from Dec 6 to Mar 6, so it may say no. Nothing requested yet. Cancelled in rain or strong wind. Sneakers, no shorts or skirts. No toilet or changing room.",
+         "HORSE BASE 真鶴", "see"),
+        ("11:50", "Ride down to Unisei", "うに清",
+         "Mostly downhill to the port, about 20 min by e-bike (estimate).", "うに清 真鶴", G2),
+        ("12:30", "Seafood lunch at Unisei", "うに清",
+         "Known for sea urchin, aji tataki and kinme (golden-eye snapper). Open 11:00 to 19:00, closed Thursdays and the 2nd Friday, so Sat Dec 26 is open. Booked for 12:30. Cash only.",
+         "うに清 真鶴", "eat"),
+        ("13:40", "Ride to the boat pier", "真鶴港 魚座",
+         "About 1.2 km along the harbour, 5 min by e-bike. Buy boat tickets by 13:50.", "真鶴半島遊覧船", G2),
+        ("14:00", "Sightseeing boat out to the Mitsuishi rocks", "真鶴半島遊覧船",
+         "About 30 min out to the Mitsuishi rocks and back, from beside the Uoza building at the port. ¥1,500, cash only. Winter boats leave hourly from 10:00, the last at 15:00, and run Saturday to Monday. They don't sail in strong wind or high waves, or on winter holiday days (no dates given). Phone that morning to check it's sailing.",
+         "真鶴半島遊覧船", "see"),
+        ("14:35", "Ride up through the Ohayashi forest to the cape", "御林→真鶴岬",
+         "About 3 km, mostly uphill under old pines and camphor trees, about 15 min by e-bike (estimate).", "真鶴岬", G2),
+        ("14:50", "Cape Manazuru and the Mitsuishi steps", "真鶴岬・三ツ石",
+         "Lock the bikes at the cape. Look out over Sagami Bay, then take the stone steps down to the rocky shore facing the rocks you saw from the boat. The rocks can be wet. The cape's shop and cafe is open Saturdays until 16:30.",
+         "真鶴岬", "see"),
+        ("15:25", "Ride back to the station", "真鶴岬→真鶴駅",
+         "About 4 km along the peninsula road, about 20 min by e-bike (estimate). Return the bikes by about 15:50.", "真鶴駅", G2),
+        ("15:58", "Train to Odawara, then up to Hakone-Yumoto", "東海道線 真鶴→小田原・箱根登山線",
+         "Manazuru 15:58, Odawara 16:10. Change to the Hakone Tozan line at 16:21, Hakone-Yumoto 16:35.", "箱根湯本駅", G2),
+        ("16:40", "To Tenzan", "箱根湯本→天山湯治郷",
+         "About 15 min on foot, or the Tozan bus K line from stop 4 to Okuyumoto Iriguchi (about 10 min).", "天山湯治郷", G2),
+        ("17:00", "Tenzan hot spring, one soak", "天山湯治郷",
+         "A day-use onsen with outdoor baths by the river. Open until 23:00 (last entry 22:00) on Dec 26, confirmed by phone and on Tenzan's site. ¥1,450, cash only. Tattoos are OK. The men's steam bath is closed for work until Dec 31. Soak until about 18:30.",
+         "天山湯治郷", "see"),
+        ("18:30", "Dinner inside Tenzan", "天山 楽天・山法師",
+         "Rakuten (楽天, 2F) dips shabu-shabu in the hot spring water: dinner 17:30 to 22:00. Yamaboshi (山法師, 1F) serves grated yam and eel dishes: dinner 18:00 to 22:00. Last orders 21:00 at both, no reservations, and they can stop taking orders early when busy (Tenzan's year-end notice, Dec 20). Prices aren't posted on its site.",
+         "天山湯治郷", "eat"),
+        ("19:55", "Walk back to Hakone-Yumoto station", "天山湯治郷→箱根湯本駅", "About 15 min on foot.", "箱根湯本駅", G2),
+        ("20:17", "Train home to Myogadani", "箱根登山線・小田急線・山手線・丸ノ内線",
+         "Tozan line from Yumoto 20:17, Odawara 20:31. Odakyu rapid express 20:34 (no seat fee), Shinjuku 22:03. JR Yamanote line 22:11 to Ikebukuro (22:20), Marunouchi line 22:26, Myogadani 22:30. A little later and still comfortable: Yumoto 20:36, JR Tokaido line from Odawara 20:57, Myogadani 22:59 (¥2,320).",
+         "箱根湯本駅", G2),
+    ],
+    plans=[
+        dict(title="Without the horses: leave at 9:45", steps=[
+            ("09:45", "Marunouchi line to Tokyo", "Tokyo 9:57, then the 10:03 Tokaido line, Manazuru 11:46."),
+            ("11:50", "E-bikes, then down to the port", "Pick up bikes at the station (day rate ¥1,500) and ride down to Unisei, about 10 min."),
+            ("12:30", "Lunch at Unisei", "Then the same afternoon as above: the 14:00 boat, the cape by bike, the 15:58 train, Tenzan and home at 22:30."),
+        ]),
+        dict(title="Curry instead of dinner at Tenzan", steps=[
+            ("16:50", "Line up at Hakone Curry Kokoro", "About 5 min on foot from Yumoto station. Dinner opens at 17:00 and it's busy on Saturdays."),
+            ("17:50", "Walk to Tenzan", "About 15 min on foot."),
+            ("18:00", "Tenzan, one soak", "Soak until about 19:55, then walk back for the same 20:17 train, Myogadani 22:30."),
+        ]),
+        dict(title="If it rains, snows or the sea is rough", steps=[
+            ("", "Rough sea only", "The boat stops but the bikes still run. Skip the boat and spend longer at the cape, or visit the Nakagawa Kazumasa art museum in the forest (9:30 to 16:30, last entry 16:00, ¥600; its year-end closing days weren't checked)."),
+            ("09:45", "Rain or snow: leave later", "No bikes or horse ride in rain. Take the 9:45 from Myogadani and the 10:03 from Tokyo, Manazuru 11:46."),
+            ("11:50", "Walk down to Unisei", "About 33 min on foot, downhill."),
+            ("12:30", "Lunch at Unisei", ""),
+            ("13:30", "Nakagawa Kazumasa art museum", "Indoors, in the forest on the road to the cape, about 20 min uphill on foot from the port (estimate). Paintings and calligraphy by Nakagawa Kazumasa. ¥600."),
+            ("14:40", "Cape if it clears, or back to the station", "The walk back to the station is about 50 min. A bus runs from the cape to the station, but its times weren't checked. Then the 15:58 train and the same evening."),
+        ]),
+    ],
+    sights_add=[
+        ("HORSE BASE beginner ride (not confirmed)", "11:00, 13:00 or 15:00 on Jalan, as a request only", "¥8,800 each"),
+        ("Manazuru sightseeing boat", "Hourly from 10:00, last 15:00 in winter, Sat to Mon", "¥1,500, cash only"),
+        ("E-bikes at the station tourist office", "10:00 to 16:00 (Google lists the office closing 15:00)", "¥1,500 a day"),
+        ("Nakagawa Kazumasa art museum (bad weather)", "9:30 to 16:30, last entry 16:00", "¥600"),
+    ],
+    budget_lines=[
+        ("Myogadani to Manazuru, Metro + JR", "¥1,960"),
+        ("E-bike, day rate", "¥1,500"),
+        ("Horse ride, not confirmed", "¥8,800"),
+        ("Seafood lunch at Unisei, cash (estimate)", "about ¥3,500"),
+        ("Sightseeing boat, cash", "¥1,500"),
+        ("Manazuru to Hakone-Yumoto, JR + Tozan line", "¥613"),
+        ("Tenzan entry, cash", "¥1,450"),
+        ("Dinner at Tenzan (prices not posted) or curry (about ¥1,500)", "not included"),
+        ("Hakone-Yumoto to Myogadani (¥2,320 on the later JR route)", "¥1,638"),
+    ],
+    watch=[
+        "Unisei, the boat and Tenzan are cash only.",
+        "The horse ride isn't confirmed. Jalan takes it only as a request, and the stable's Asoview page says it's closed Dec 6 to Mar 6.",
+        "Rain cancels the bikes and the horse ride, and wind or high waves cancel the boat. The bad-weather version is under the plan.",
+        "Ride times on the peninsula are estimates. Leave the cape by about 15:25 to return the bikes and catch the 15:58.",
+        "Leave Tenzan by about 19:55 to walk back for the 20:17. The 20:36 is the later choice, home at 22:59.",
+        "Forecasts on Dec 21 said snow is possible on low ground around Tokyo on Dec 26. Check the forecast and JR East's train status that morning.",
+    ],
+    stops={"12:30": "manazuru_port", "14:00": "mitsuishi", "14:35": "ohayashi", "14:50": "cape_manazuru", "17:00": "rotenburo"},
+    legs={
+        ("manazuru", "07:55"): ("train", "12 min", "¥178"),
+        ("manazuru", "08:15"): ("train", "1h40", "¥1,782"),
+        ("manazuru", "10:00"): ("bike", "", "¥1,500 a day"),
+        ("manazuru", "10:05"): ("bike", "about 15–20 min", "In bike rental"),
+        ("manazuru", "11:50"): ("bike", "about 20 min", "In bike rental"),
+        ("manazuru", "13:40"): ("bike", "5 min, 1.2 km", "In bike rental"),
+        ("manazuru", "14:35"): ("bike", "about 15 min, 3 km", "In bike rental"),
+        ("manazuru", "15:25"): ("bike", "about 20 min, 4 km", "In bike rental"),
+        ("manazuru", "15:58"): ("train", "37 min with a change", "¥613"),
+        ("manazuru", "16:40"): ("walk", "about 15 min", "Free (bus fare if you ride)"),
+        ("manazuru", "19:55"): ("walk", "about 15 min", "Free"),
+        ("manazuru", "20:17"): ("train", "2h13, 3 changes", "¥1,638"),
+    },
+)
+
+
+def apply_v2(trips, stop_map, legs):
+    m = MANAZURU_V2
+    for t in trips:
+        if t["slug"] != "manazuru":
+            continue
+        for k in ("leave", "home", "budget", "tagline", "why", "timeline", "plans", "budget_lines", "watch"):
+            t[k] = m[k]
+        t.pop("plan_b", None)
+        t["sights"] = list(t["sights"]) + m["sights_add"]
+    stop_map["manazuru"] = dict(m["stops"])
+    legs.update(m["legs"])
+
+
+# ---- Dec 26 round 13: options side by side (nothing decided yet) ----
+_T = {s[0]: s for s in MANAZURU_V2["timeline"]}
+_EVE = [_T["15:58"], _T["16:40"], _T["17:00"], _T["18:30"], _T["19:55"], _T["20:17"]]
+_EVE_LEGS = {k: v for (sl, k), v in ((key, val) for key, val in MANAZURU_V2["legs"].items()) if k in ("15:58", "16:40", "19:55", "20:17")}
+
+def _opt_steps_1():
+    return [_T[k] for k in ("07:55", "08:15", "10:00", "10:05", "11:00", "11:50", "12:30", "13:40", "14:00", "14:35", "14:50", "15:25")] + _EVE
+
+_LATE_START = [
+    ("09:15", "Marunouchi line to Tokyo", "茗荷谷→東京",
+     "Marunouchi line from platform 1 (Ogikubo-bound) at 9:15, Tokyo 9:27. About 6 min on foot to the JR Tokaido line, platform 10.", "茗荷谷駅", "go"),
+    ("09:37", "Tokaido line from Tokyo to Manazuru", "東海道線 東京→真鶴",
+     "A local train to Atami with no change: Tokyo 9:37, Manazuru 11:17. Saturday timetable on Jorudan, checked Dec 22.", "東京駅", "go"),
+    ("11:20", "Pick up e-bikes at the station", "真鶴駅 観光案内所 レンタサイクル",
+     "Electric-assist bikes from Manazuru's tourist office by the station: ¥1,500 for the day. Bring photo ID. Book by phone ahead; not booked yet. No rentals in rain. Check by phone whether the bikes are due back at 15:00 or 16:00.", "真鶴町観光案内所", "go"),
+    ("11:25", "Ride down to the boat pier", "真鶴港 魚座",
+     "About 2.5 km downhill, about 10 min (estimate). Buy boat tickets by 11:50.", "真鶴半島遊覧船", "go"),
+    ("12:00", "Sightseeing boat out to the Mitsuishi rocks", "真鶴半島遊覧船",
+     "About 30 min out to the Mitsuishi rocks and back, from beside the Uoza building at the port. ¥1,500, cash only. Winter boats leave hourly from 10:00 (last 15:00), Saturday to Monday, and stop in strong wind, high waves or on winter holiday days (no dates given). Phone that morning to check it's sailing.", "真鶴半島遊覧船", "see"),
+    ("12:30", "Ride to Unisei for lunch", "うに清",
+     "About 1.2 km along the harbour, 5 min by e-bike, so you reach your 12:30 table at about 12:35. Worth telling Unisei you'll be a few minutes late. Sea urchin, aji tataki and kinme. Booked for 12:30. Cash only.", "うに清 真鶴", "eat"),
+]
+
+OPTIONS = [
+    dict(key="o1", open=True, title="1. Early start with the horse ride",
+         leave="7:55", includes="E-bikes, horse ride at 11:00 (not confirmed), Unisei, 14:00 boat, cape, Tenzan",
+         cost="about ¥21,000 + dinner", home="22:30",
+         status="Fits with room to spare if the bikes are due back at 16:00.",
+         if15=("If the bikes are due back at 15:00: after the 14:00 boat, ride straight back to the station (about 12 min uphill), "
+               "return the bikes by 15:00 and take the 15:10 train, Hakone-Yumoto 15:55. You'd skip the cape, but you see the Mitsuishi rocks from the boat, and you get more time at Tenzan."),
+         steps=_opt_steps_1(), stops={"11:00": None, "12:30": "manazuru_port", "14:00": "mitsuishi", "14:50": "cape_manazuru", "17:00": "rotenburo"}),
+    dict(key="o2", open=False, title="2. Later start, no horses",
+         leave="9:15", includes="E-bikes, 12:00 boat, Unisei, cape, Tenzan",
+         cost="about ¥12,000 + dinner", home="22:30",
+         status="Works. You reach Unisei about 5 min after 12:30. Leaving at 9:45 and taking the 14:00 boat after lunch avoids that.",
+         if15=("If the bikes are due back at 15:00: leave the cape by about 14:30, return the bikes by 14:50 and take the 15:10 train, Hakone-Yumoto 15:55. "
+               "With a 16:00 return you can stay at the cape longer, or add the Nakagawa Kazumasa art museum in the forest (¥600), and take the 15:58."),
+         steps=_LATE_START + [
+             ("13:30", "Ride up through the Ohayashi forest to the cape", "御林→真鶴岬",
+              "About 1.5 km uphill under old pines and camphor trees, about 15 min by e-bike (estimate).", "真鶴岬", "go"),
+             ("13:45", "Cape Manazuru and the Mitsuishi steps", "真鶴岬・三ツ石",
+              "Lock the bikes at the cape. Look out over Sagami Bay, then take the stone steps down to the rocky shore facing the rocks you saw from the boat. The cape's shop and cafe is open Saturdays until 16:30.", "真鶴岬", "see"),
+             ("15:25", "Ride back to the station", "真鶴岬→真鶴駅",
+              "About 4 km, about 20 min by e-bike (estimate). Return the bikes by about 15:50, or by 15:00 if that's the rule (see below).", "真鶴駅", "go"),
+         ] + _EVE,
+         stops={"12:00": "mitsuishi", "12:30": "manazuru_port", "13:45": "cape_manazuru", "17:00": "rotenburo"}),
+    dict(key="o3", open=False, title="3. Later start with the horse ride at 15:00 (too tight)",
+         leave="9:15", includes="E-bikes, 12:00 boat, Unisei, cape, horse ride at 15:00 (not confirmed), Tenzan",
+         cost="about ¥21,000 + dinner", home="22:30",
+         status="Too tight. The ride ends at 15:45 and the bikes are due back at 16:00 at the latest, with about 10 min of riding in between and no spare time. If the bikes are due back at 15:00, it doesn't work at all.",
+         if15="If the bikes are due back at 15:00, this option doesn't work: the horse ride starts at 15:00 and the stable is about 35 to 40 min on foot from the station.",
+         steps=_LATE_START + [
+             ("13:30", "Ride up through the Ohayashi forest to the cape", "御林→真鶴岬",
+              "About 15 min by e-bike (estimate).", "真鶴岬", "go"),
+             ("13:45", "Cape Manazuru, quickly", "真鶴岬",
+              "About 25 min at the cape. Leave by 14:10.", "真鶴岬", "see"),
+             ("14:10", "Ride to HORSE BASE", "真鶴岬→真鶴町岩天辺",
+              "About 6 km, mostly uphill, about 30 min by e-bike (estimate). Check-in is 14:45.", "HORSE BASE 真鶴", "go"),
+             ("15:00", "Beginner horse ride (not confirmed)", "HORSE BASE 乗馬体験",
+              "45 min, 15:00 to 15:45. ¥8,800 each, a request on Jalan the stable has to accept; its Asoview page says it's closed Dec 6 to Mar 6. Nothing requested yet.", "HORSE BASE 真鶴", "see"),
+             ("15:45", "Ride down and return the bikes", "真鶴町岩天辺→真鶴駅",
+              "About 10 min downhill (estimate), back just before 16:00. No spare time.", "真鶴駅", "go"),
+             ("16:13", "Train to Odawara, then up to Hakone-Yumoto", "東海道線 真鶴→小田原・箱根登山線",
+              "Manazuru 16:13, Odawara 16:25. Tozan line 16:41, Hakone-Yumoto 16:56.", "箱根湯本駅", "go"),
+             ("17:00", "To Tenzan", "箱根湯本→天山湯治郷", "About 15 min on foot, or the Tozan bus K line from stop 4.", "天山湯治郷", "go"),
+             ("17:15", "Tenzan hot spring, one soak", "天山湯治郷",
+              "Soak until about 18:40, then dinner inside Tenzan (Rakuten or Yamaboshi, last orders 21:00). Leave by 19:55 for the 20:17.", "天山湯治郷", "see"),
+             _T["20:17"],
+         ],
+         stops={"12:00": "mitsuishi", "12:30": "manazuru_port", "13:45": "cape_manazuru", "17:15": "rotenburo"}),
+    dict(key="o4", open=False, title="4. Bad weather: rain, snow or rough sea",
+         leave="9:45", includes="Walk, Unisei, Nakagawa Kazumasa art museum, cape if it clears, Tenzan",
+         cost="about ¥10,000 + dinner", home="22:30",
+         status="Rain cancels the bikes and the horse ride, and wind or high waves cancel the boat. If only the sea is rough, keep the bikes and skip the boat.",
+         if15="",
+         steps=[
+             ("09:45", "Marunouchi line to Tokyo", "茗荷谷→東京", "Marunouchi line at 9:45, Tokyo 9:57.", "茗荷谷駅", "go"),
+             ("10:03", "Tokaido line from Tokyo to Manazuru", "東海道線 東京→真鶴", "Tokyo 10:03, Manazuru 11:46, no change.", "東京駅", "go"),
+             ("11:50", "Walk down to Unisei", "真鶴港", "About 33 min on foot (2.5 km), downhill.", "うに清 真鶴", "go"),
+             ("12:30", "Seafood lunch at Unisei", "うに清", "Booked for 12:30. Cash only.", "うに清 真鶴", "eat"),
+             ("13:30", "Nakagawa Kazumasa art museum", "中川一政美術館",
+              "Indoors, in the forest on the road to the cape, about 20 min uphill on foot from the port (estimate). Paintings and calligraphy by Nakagawa Kazumasa. 9:30 to 16:30, last entry 16:00, ¥600. Its year-end closing days weren't checked.", "中川一政美術館", "see"),
+             ("14:40", "Cape if it clears, or back to the station", "真鶴岬",
+              "The walk back to the station is about 50 min. A bus runs from the cape to the station, but its times weren't checked.", "真鶴岬", "go"),
+         ] + _EVE,
+         stops={"12:30": "manazuru_port", "17:00": "rotenburo"}),
+]
+
+_OPT_LEGS = {
+    "o1": dict(MANAZURU_V2["legs"]),
+    "o2": {"09:15": ("train", "12 min", "¥178"), "09:37": ("train", "1h40", "¥1,782"), "11:20": ("bike", "", "¥1,500 a day"),
+           "11:25": ("bike", "about 10 min, 2.5 km", "In bike rental"), "13:30": ("bike", "about 15 min", "In bike rental"),
+           "15:25": ("bike", "about 20 min, 4 km", "In bike rental")},
+    "o3": {"09:15": ("train", "12 min", "¥178"), "09:37": ("train", "1h40", "¥1,782"), "11:20": ("bike", "", "¥1,500 a day"),
+           "11:25": ("bike", "about 10 min, 2.5 km", "In bike rental"), "13:30": ("bike", "about 15 min", "In bike rental"),
+           "14:10": ("bike", "about 30 min, 6 km", "In bike rental"), "15:45": ("bike", "about 10 min", "In bike rental"),
+           "16:13": ("train", "43 min with a change", "¥613"), "17:00": ("walk", "about 15 min", "Free")},
+    "o4": {"09:45": ("train", "12 min", "¥178"), "10:03": ("train", "1h43", "¥1,782"), "11:50": ("walk", "about 33 min, 2.5 km", "Free"),
+           "14:40": ("walk", "about 50 min to the station", "Free")},
+}
+for k in ("o2", "o3", "o4"):
+    for tm in ("15:58", "16:40", "19:55", "20:17"):
+        _OPT_LEGS[k].setdefault(tm, MANAZURU_V2["legs"][("manazuru", tm)])
+_OPT_LEGS["o1"] = {tm: v for (sl, tm), v in _OPT_LEGS["o1"].items()}
+
+CURRY_PLAN = dict(title="Curry instead of dinner at Tenzan (any option)", steps=[
+    ("16:50", "Line up at Hakone Curry Kokoro", "About 5 min on foot from Yumoto station. Dinner opens at 17:00 and it's busy on Saturdays."),
+    ("17:50", "Walk to Tenzan", "About 15 min on foot."),
+    ("18:00", "Tenzan, one soak", "Soak until about 19:55, then walk back for the 20:17 train, Myogadani 22:30."),
+])
+
+
+def apply_v3(trips, stop_map, legs):
+    for t in trips:
+        if t["slug"] != "manazuru":
+            continue
+        t["options"] = OPTIONS
+        t["plans"] = [CURRY_PLAN]
+        t["timeline"] = OPTIONS[0]["steps"]
+        t["leave"] = "7:55 to 9:45 from Myogadani (pick an option)"
+        t["home"] = "22:30 at Myogadani"
+        t["budget"] = "about ¥10,000 to ¥21,000 + dinner"
+        t["why"] = ("Nothing is decided yet, so this page shows four ways to do the day. All of them keep your 12:30 Unisei table, "
+                    "end with one soak and dinner at Tenzan, and get you back to Myogadani at 22:30.")
+        t["tagline"] = "Horses, a boat out to the Mitsuishi rocks, e-bikes and sea urchin by the harbour, then one riverside soak and dinner at Tenzan."
+        t["watch"] = [w for w in t["watch"] if not w.startswith("Ride times")] + [
+            "Ride times on the peninsula are estimates. Check by phone whether the bikes are due back at 15:00 or 16:00, and that the boat is sailing."]
+    for o in OPTIONS:
+        sl = "manazuru-" + o["key"]
+        stop_map[sl] = {k: v for k, v in o["stops"].items() if v}
+        for tm, v in _OPT_LEGS[o["key"]].items():
+            legs[(sl, tm)] = v
