@@ -17,7 +17,7 @@ import json
 
 OUT = sys.argv[1]
 e = html.escape
-CHECKED = ("Prices, hours and times were checked on Dec 13, 2026 (the Dec 26 Manazuru plan on Dec 16). Times marked typical are a guide: "
+CHECKED = ("Train times from and back to Myogadani were checked on Jorudan on Dec 22, 2026, each for its own date. Other prices and hours were checked Dec 13 to 22. Times marked typical are a guide: "
            "check Jorudan or Navitime on the day. Over New Year (about Dec 30 to Jan 3) many lines run holiday timetables.")
 
 TS = sorted(TRIPS, key=lambda t: t["order"])
@@ -75,6 +75,9 @@ LEGS = {
     ("kawagoe", "08:40"): ("bus", "Walk 20 min", ""),
     ("kawagoe", "16:00"): ("train", "", "≈ ¥490"),
 }
+
+import home_routes
+home_routes.apply(TRIPS, STOP, LEGS)
 
 ICON_MAP = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>')
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
@@ -368,7 +371,7 @@ def index():
 <header class="intro"><p class="eyebrow">Dec 20, 2026 to Jan 3, 2027</p>
 <h1>Seven winter day trips from Tokyo</h1>
 <p class="lede">On a budget, back home every night. Hour-by-hour plans with trains, fares, food and festivals.</p>
-<p class="herostats"><span><b>7</b> trips</span><span><b>~¥60,000</b> in total</span><span><b>1</b> rest day</span></p></header>
+<p class="herostats"><span><b>7</b> trips</span><span><b>~¥64,000</b> in total</span><span><b>1</b> rest day</span></p></header>
 <figure class="heroimg">{img('hakone_torii', eager=True)}<figcaption>{e(hero['cap'])}. {credit(hero)}</figcaption></figure>
 <section><h2>Your break at a glance</h2><div class="cal">{''.join(cal)}</div>
 <p class="note">Free days double as backup dates if the weather turns.</p></section>

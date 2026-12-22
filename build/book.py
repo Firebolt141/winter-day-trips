@@ -3,16 +3,14 @@
 # level: "booked", "advisable", "optional" or "none"
 BOOK = {
     "hakone": [
-        ("Romancecar seat (optional)", "optional",
-         "On sale one month ahead at 10:00, so Dec 25 seats are on sale now on Odakyu's site. Only needed if you want the faster direct train. The plan works on the rapid express with the Freepass."),
-        ("Hakone Freepass", "none", "Buy it on the day at Odakyu Shinjuku. No booking."),
+        ("Hakone Freepass, 2-day", "none", "You're buying it yourself in the EMot app (¥7,100). It covers Odakyu from Shinjuku and back, and ends when you exit at Shinjuku, so it won't cover Dec 26. Normal trains both ways, no Romancecar."),
         ("Tamura Ginkatsu-tei table (optional)", "optional",
          "Online booking costs ¥500 a person, non-refundable, and you may still wait. Only matters if you do the loop in reverse."),
     ],
     "manazuru": [
         ("Unisei lunch", "booked",
          "Booked for 12:30 on Sat Dec 26. Cash only."),
-        ("Trains and Tenzan", "none", "Pay on the day: tap in with Suica or PASMO, and bring cash for Tenzan. Tenzan confirmed by phone that it's open until 23:00 on Dec 26."),
+        ("Trains and Tenzan", "none", "Pay on the day: tap in with Suica or PASMO, and bring cash for Tenzan. Tenzan confirmed by phone that it's open until 23:00 on Dec 26, and its site agrees (last entry 22:00). Its restaurants take no reservations."),
         ("Hakone Curry Kokoro", "none", "Walk-in. Dinner opens at 17:00, so line up a little before."),
     ],
     "nikko": [
