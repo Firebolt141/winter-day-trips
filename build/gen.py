@@ -188,7 +188,7 @@ def highlights(t, n=3):
     out = []
     for s in t["timeline"]:
         if s[5] == "see":
-            out.append(re.sub(r"\s*\(.*?\)", "", s[1]))
+            out.append(re.sub(r"\s*\((?!not confirmed).*?\)", "", s[1]))
     return out[:n]
 
 
