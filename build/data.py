@@ -140,7 +140,7 @@ dict(
     why="A late, easy start. Seafood by the sea for lunch, a short coastal walk before sunset, then an early curry dinner and a long soak in Hakone-Yumoto. Every stop on the plan is open on Saturday Dec 26, and Tenzan confirmed by phone that it's open until 23:00 that day.",
     events=[
         "No festival was found for this day in Manazuru or Hakone-Yumoto. It's an ordinary Saturday, so expect weekend crowds at Tenzan in the afternoon.",
-        "Sunset is about 16:35. The cape walk is timed to finish before dark, and the rest of the evening is in town.",
+        "The cape is in the morning, so there is no sunset at the cape on this plan. You'll catch sunset at Enoshima on Dec 31.",
         "Lunch at Unisei is booked for 12:30. Everything else is paid on the day.",
     ],
     timeline=[

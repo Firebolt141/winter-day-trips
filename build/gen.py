@@ -238,11 +238,11 @@ ROUTES = {
              ("4", "Cape Manazuru", 35.1409876, 139.1605902),
              ("5", "Mitsuishi rocks", 35.1374606, 139.1636448)],
         dashed=[[35.14219, 139.158877], [35.1409876, 139.1605902], [35.1374606, 139.1636448]],
-        legs=[("Station to Unisei", "2.5 km", "about 33 min on foot", "Downhill through town to the port. On the day you take the bus to the forest instead, and walk this way back up after lunch (about 40 min uphill)."),
-              ("Unisei to the Ohayashi forest", "1.3 km", "about 20 min on foot", "On the day you walk this the other way, down from the forest to Unisei."),
+        legs=[("Station to Unisei", "2.5 km", "about 33 min on foot", "Downhill through town to the port. On the day you walk this the other way, back up after lunch (about 40 min uphill)."),
+              ("Unisei to the Ohayashi forest", "1.3 km", "about 20 min on foot", "On the day you walk this the other way, from the cape through the forest down to Unisei (about 1.5 km and 25 min from the cape, estimate)."),
               ("Forest to Cape Manazuru", "about 0.2 km", "about 5 min", "Forest paths down to the cape (estimate)."),
               ("Cape to the Mitsuishi rocks", "about 0.5 km", "about 10 min", "Stone steps down to the shore (estimate)."),
-              ("Mitsuishi back to the station", "about 4.3 km", "about 1h05", "Back up the steps, then the road along the peninsula (estimate).")],
+              ("Mitsuishi back to the station", "about 4.3 km", "about 1h05", "Back up the steps, then the road along the peninsula (estimate). On the day you take the 11:00 taxi this way instead, from the station to the cape.")],
         total="About 8.8 km in all, the cape steps on foot.",
         gmaps=("https://www.google.com/maps/dir/?api=1&amp;travelmode=walking"
                "&amp;origin=35.156809,139.13234&amp;destination=35.156809,139.13234"
