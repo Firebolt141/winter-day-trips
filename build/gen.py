@@ -81,6 +81,7 @@ home_routes.apply(TRIPS, STOP, LEGS)
 home_routes.apply_v2(TRIPS, STOP, LEGS)
 home_routes.apply_v3(TRIPS, STOP, LEGS)
 home_routes.apply_v4(TRIPS, STOP, LEGS)
+home_routes.apply_v5(TRIPS, STOP, LEGS)
 
 ICON_MAP = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>')
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
@@ -228,15 +229,15 @@ ROUTES = {
         file="manazuru_route.json",
         title="Peninsula route",
         note=("Solid line: walking route on OpenStreetMap paths. Dashed line: the forest paths and steps down to the shore, "
-              "drawn straight because the map has no detail there. The plan rides from the station to the port and up into the forest by e-bike, walks in the forest, and takes a taxi to the cape for sunset. The stable is in the hills north-west of the station, off this map."),
+              "drawn straight because the map has no detail there. The plan takes the bus into the forest, walks down to Unisei and back up to the station, and takes a taxi to the cape for sunset. The stable is in the hills north-west of the station, off this map."),
         pts=[("1", "Manazuru station", 35.156809, 139.13234),
              ("2", "Unisei (lunch)", 35.1463889, 139.1516667),
              ("3", "Ohayashi forest", 35.1420539, 139.1588355),
              ("4", "Cape Manazuru", 35.1409876, 139.1605902),
              ("5", "Mitsuishi rocks", 35.1374606, 139.1636448)],
         dashed=[[35.14219, 139.158877], [35.1409876, 139.1605902], [35.1374606, 139.1636448]],
-        legs=[("Station to Unisei", "2.5 km", "about 10 min by bike, 33 min on foot", "Downhill through town to the port."),
-              ("Unisei to the Ohayashi forest", "1.3 km", "about 8 min by bike, 20 min on foot", "Uphill on the road into the forest (bike time estimate)."),
+        legs=[("Station to Unisei", "2.5 km", "about 33 min on foot", "Downhill through town to the port. On the day you take the bus to the forest instead, and walk this way back up after lunch (about 40 min uphill)."),
+              ("Unisei to the Ohayashi forest", "1.3 km", "about 20 min on foot", "On the day you walk this the other way, down from the forest to Unisei."),
               ("Forest to Cape Manazuru", "about 0.2 km", "about 5 min", "Forest paths down to the cape (estimate)."),
               ("Cape to the Mitsuishi rocks", "about 0.5 km", "about 10 min", "Stone steps down to the shore (estimate)."),
               ("Mitsuishi back to the station", "about 4.3 km", "about 1h05", "Back up the steps, then the road along the peninsula (estimate).")],

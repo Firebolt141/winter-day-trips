@@ -621,3 +621,71 @@ def apply_v4(trips, stop_map, legs):
         del legs[k]
     for tm, v in FINAL_LEGS.items():
         legs[("manazuru", tm)] = v
+
+
+# ---- Dec 26 round 15 (Dec 25): no e-bikes, no boat ----
+_F = {s[0]: s for s in FINAL}
+FINAL2 = [
+    _F["09:15"], _F["09:37"],
+    ("11:30", "Bus from the station into the forest", "伊豆箱根バス 真13 ケープ真鶴行",
+     "Izuhakone bus route 真13 towards ケープ真鶴, from stop 3 outside the station at 11:30 (Saturday times on Yahoo Transit, checked Dec 25; buses can run a year-end timetable, so check the board). Get off at 中川一政美術館 (Nakagawa Kazumasa art museum) at 11:39, in the Ohayashi forest. ¥350, IC card OK. The next bus is not until about 13:10.", "真鶴駅", "go"),
+    ("11:40", "Walk in the Ohayashi forest", "御林 遊歩道",
+     "About 25 min on the forest paths under old pines and camphor trees, some over 350 years old. Start down to the port by about 12:05.", "真鶴町 御林", "see"),
+    ("12:05", "Walk down to Unisei", "御林→うに清",
+     "About 1.3 km downhill to the port, about 20 min on foot (estimate).", "うに清 真鶴", "go"),
+    ("12:30", "Seafood lunch at Unisei", "うに清",
+     "Known for sea urchin, aji tataki and kinme (golden-eye snapper). Booked for 12:30. Cash only.", "うに清 真鶴", "eat"),
+    ("13:45", "Walk back up to the station", "うに清→真鶴駅",
+     "About 2.5 km, uphill through town, about 40 min on foot (estimate). A taxi takes about 5 min if you'd rather save your legs.", "真鶴駅", "go"),
+    _F["14:30"], _F["15:00"], _F["15:50"],
+    ("16:00", "Taxi to Cape Manazuru", "真鶴駅→真鶴岬",
+     "About 4 km, about 10 min. Ask the driver to come back for you at 16:45, as there may be no taxis waiting at the cape. "
+     "Cheaper but later: the last bus of the day leaves stop 3 at 16:05 and reaches the cape at 16:25 (¥350), which leaves only about 10 min before sunset. No bus comes back from the cape after that.", "真鶴岬", "go"),
+] + [(s[0], s[1], s[2], s[3].replace(" you saw from the boat", ""), s[4], s[5]) for s in FINAL if s[0] >= "16:10"]
+FINAL2_LEGS = {k: v for k, v in FINAL_LEGS.items() if k in ("09:15", "09:37", "14:30", "15:50", "16:00", "16:45", "17:16", "17:55", "19:55", "20:17")}
+FINAL2_LEGS.update({
+    "11:30": ("bus", "9 min", "¥350"), "12:05": ("walk", "about 20 min, 1.3 km", "Free"),
+    "13:45": ("walk", "about 40 min, 2.5 km", "Free (taxi about ¥1,000)"),
+})
+FINAL2_STOPS = {"11:40": "ohayashi", "12:30": "manazuru_port", "16:10": "cape_manazuru", "18:10": "rotenburo"}
+
+BAD_WEATHER2 = dict(title="If it rains", steps=[
+    ("", "Rain", "The stable cancels in rain or strong wind. Take the same 11:30 bus but get off at the art museum for the Nakagawa Kazumasa art museum (indoors, 9:30 to 16:30, last entry 16:00, ¥600; year-end closing days not checked), then walk down to Unisei for 12:30. After lunch, take a taxi back to the station and go straight to Tenzan for a longer soak. Same trains home."),
+])
+
+def apply_v5(trips, stop_map, legs):
+    for t in trips:
+        if t["slug"] != "manazuru":
+            continue
+        t["timeline"] = FINAL2
+        t["plans"] = [BAD_WEATHER2, CURRY_V4]
+        t["budget"] = "about ¥20,000 + dinner"
+        t["checked"] = "Dec 25, 2026"
+        t["tagline"] = "A forest walk, sea urchin by the harbour, a horse ride and sunset at the cape, then one riverside soak and dinner at Tenzan."
+        t["why"] = ("Your plan for the day: a bus into the Ohayashi forest and a walk down to lunch at Unisei, the 3 PM horse ride, "
+                    "and sunset at the cape before one soak and dinner at Tenzan. Home at 22:30.")
+        t["budget_lines"] = [
+            ("Myogadani to Manazuru, Metro + JR", "¥1,960"), ("Bus to the forest", "¥350"),
+            ("Seafood lunch at Unisei, cash (estimate)", "about ¥3,500"),
+            ("Horse ride, booked", "¥8,800"),
+            ("Two taxi rides to and from the cape, your half (fare not found, estimate)", "about ¥2,000"),
+            ("Manazuru to Hakone-Yumoto, JR + Tozan line", "¥613"), ("Tenzan entry, cash", "¥1,450"),
+            ("Dinner at Tenzan (prices not posted) or curry (about ¥1,500)", "not included"),
+            ("Hakone-Yumoto to Myogadani (¥2,320 on the later JR route)", "¥1,638"),
+        ]
+        t["watch"] = [
+            "Unisei and Tenzan are cash only. Taxis usually take cards, but bring cash in case.",
+            "The 11:30 bus is the only one that fits; the next is about 13:10. If you miss it, a taxi to the forest takes about 10 min.",
+            "Rain or strong wind cancels the horse ride. The backup is under the plan.",
+            "No bus comes back from the cape after the last one arrives at 16:25, so the taxi back at 16:45 matters. Book the return pickup when you're dropped off.",
+            "Walking times and taxi fares are estimates.",
+            "Leave Tenzan by about 19:55 for the 20:17. The 20:36 is the later choice, home at 22:59.",
+            "Check the forecast and JR East's train status that morning.",
+        ]
+        t["sights"] = [s for s in t["sights"] if not s[0].startswith(("Manazuru sightseeing boat", "E-bikes"))]
+        t["sights"] = [("Nakagawa Kazumasa art museum (rainy-day backup)", b, c) if a.startswith("Nakagawa") else (a, b, c) for a, b, c in t["sights"]]
+    stop_map["manazuru"] = dict(FINAL2_STOPS)
+    for k in [k for k in legs if k[0] == "manazuru"]:
+        del legs[k]
+    for tm, v in FINAL2_LEGS.items():
+        legs[("manazuru", tm)] = v
