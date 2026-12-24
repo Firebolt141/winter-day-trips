@@ -10,12 +10,12 @@ BOOK = {
     "manazuru": [
         ("Unisei lunch", "booked",
          "Booked for 12:30 on Sat Dec 26. Cash only."),
-        ("Horse ride at HORSE BASE (not confirmed)", "advisable",
-         "Jalan shows 11:00, 13:00 and 15:00 on Dec 26 as request-only, ¥8,800 each by card online, 1 or 2 people. The stable confirms or declines. Its Asoview page says it's closed Dec 6 to Mar 6. Nothing requested yet. Free to cancel until 9:00 the day before."),
+        ("Horse ride at HORSE BASE", "booked",
+         "Reserved by phone for 15:00 on Sat Dec 26, for the two of you. ¥8,800 each. The stable's car picks you up at Manazuru station at 14:30 and brings you back."),
         ("E-bikes", "advisable",
-         "Book by phone with Manazuru's tourist office: day rate ¥1,500, 10:00 to 16:00, photo ID. Not booked yet. Ask what time the bikes must be back, since Google lists the office closing at 15:00."),
+         "Not confirmed as reserved. Book by phone with Manazuru's tourist office: ¥1,500 for the day, photo ID. Friday Dec 25 is the last day to book for Saturday."),
         ("Sightseeing boat", "none", "Pay cash at the pier about 10 min before. Phone that morning to check it's sailing."),
-        ("Trains and Tenzan", "none", "Pay on the day: tap in with Suica or PASMO, and bring cash for Tenzan. Tenzan confirmed by phone that it's open until 23:00 on Dec 26, and its site agrees (last entry 22:00). Its restaurants take no reservations."),
+        ("Taxis, trains and Tenzan", "none", "Pay on the day. Call a local taxi for the 16:00 ride from the station to the cape, and book the 16:45 return when you're dropped off. Tap in on trains with Suica or PASMO, and bring cash for Tenzan. Tenzan confirmed by phone that it's open until 23:00 on Dec 26, and its site agrees (last entry 22:00). Its restaurants take no reservations."),
     ],
     "nikko": [
         ("Tobu limited express, both ways", "booked",

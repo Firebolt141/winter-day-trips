@@ -34,7 +34,7 @@ THEME = {
     "kawagoe": ("#8c5a3e", "Kawagoe"),
 }
 
-MODE = {"bike": "E-bike", "train": "Train", "bus": "Bus", "boat": "Boat", "cable": "Cable car", "walk": "Walk", "ticket": "Ticket"}
+MODE = {"bike": "E-bike", "taxi": "Taxi", "car": "Stable's car", "train": "Train", "bus": "Bus", "boat": "Boat", "cable": "Cable car", "walk": "Walk", "ticket": "Ticket"}
 
 # Transport legs: (slug, time) -> (mode, duration, fare)
 LEGS = {
@@ -80,6 +80,7 @@ import home_routes
 home_routes.apply(TRIPS, STOP, LEGS)
 home_routes.apply_v2(TRIPS, STOP, LEGS)
 home_routes.apply_v3(TRIPS, STOP, LEGS)
+home_routes.apply_v4(TRIPS, STOP, LEGS)
 
 ICON_MAP = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>')
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
@@ -227,7 +228,7 @@ ROUTES = {
         file="manazuru_route.json",
         title="Peninsula route",
         note=("Solid line: walking route on OpenStreetMap paths. Dashed line: the forest paths and steps down to the shore, "
-              "drawn straight because the map has no detail there. The plan rides it by e-bike; walking times are for the bad-weather version. The stable is in the hills north-west of the station, off this map."),
+              "drawn straight because the map has no detail there. The plan rides from the station to the port and up into the forest by e-bike, walks in the forest, and takes a taxi to the cape for sunset. The stable is in the hills north-west of the station, off this map."),
         pts=[("1", "Manazuru station", 35.156809, 139.13234),
              ("2", "Unisei (lunch)", 35.1463889, 139.1516667),
              ("3", "Ohayashi forest", 35.1420539, 139.1588355),
@@ -387,7 +388,7 @@ def index():
 <figure class="heroimg">{img('hakone_torii', eager=True)}<figcaption>{e(hero['cap'])}. {credit(hero)}</figcaption></figure>
 <section><h2>Your break at a glance</h2><div class="cal">{''.join(cal)}</div>
 <p class="note">Free days double as backup dates if the weather turns.</p></section>
-<section class="book home-book" id="booked"><h2>Already booked</h2><p class="note">Added Dec 14 and 16. Booking codes stay in your mail, not on this page.</p><ul class="tobook">{''.join(booked)}</ul></section>
+<section class="book home-book" id="booked"><h2>Already booked</h2><p class="note">Added Dec 14, 16 and 24. Booking codes stay in your mail, not on this page.</p><ul class="tobook">{''.join(booked)}</ul></section>
 {('<section class="book home-book"><h2>Worth booking ahead</h2><p class="note">Everything else is buy-on-the-day. Each trip page has the full list.</p><ul class="tobook">' + ''.join(tobook) + '</ul></section>') if tobook else '<p class="note">Nothing else needs booking ahead. Every other ticket is bought on the day, and each trip page says so.</p>'}
 <section class="cards">{''.join(cards)}</section>
 <a class="rollcta" href="/roll.html"><span class="minidie" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
