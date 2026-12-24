@@ -689,3 +689,44 @@ def apply_v5(trips, stop_map, legs):
         del legs[k]
     for tm, v in FINAL2_LEGS.items():
         legs[("manazuru", tm)] = v
+
+
+# ---- Dec 26 round 16 (Dec 25): real walk to Tenzan (1.9 km uphill), buses ----
+_TENZAN_UP = ("17:55", "Up to Tenzan by bus or on foot", "箱根湯本→天山湯治郷",
+    "Tenzan is 1.9 km from the station, uphill along the old Tokaido road: about 25 to 30 min on foot (Yahoo Transit says 24 min). "
+    "Or the Hakone Tozan bus towards 畑宿 (old road line) from stop 4 at 18:15 to 奥湯本入口 at 18:22, then 3 min on foot, ¥260 (Saturday times on Yahoo Transit, checked Dec 25). "
+    "A taxi from the station rank takes about 5 min.", "天山湯治郷", "go")
+_TENZAN = ("18:25", "Tenzan hot spring, one soak", "天山湯治郷",
+    "A day-use onsen with outdoor baths by the river. Open until 23:00 (last entry 22:00) on Dec 26, confirmed by phone and on Tenzan's site. ¥1,450, cash only. Tattoos are OK. The men's steam bath is closed for work until Dec 31. Soak until about 19:00.", "天山湯治郷", "see")
+_DINNER = ("19:00", "Dinner inside Tenzan", "天山 楽天・山法師",
+    "Rakuten (楽天, 2F) dips shabu-shabu in the hot spring water; Yamaboshi (山法師, 1F) serves grated yam and eel dishes. Last orders 21:00 at both, no reservations, and they can stop taking orders early when busy (Tenzan's year-end notice, Dec 20). Prices aren't posted. "
+    "For the 20:17 train you have about 30 min to eat: leave by 19:30 for the bus. With the 20:36 train you have about 50 min.", "天山湯治郷", "eat")
+_DOWN = ("19:30", "Back down to Hakone-Yumoto station", "天山湯治郷→箱根湯本駅",
+    "Walk 3 min to 奥湯本入口 for the 19:37 bus, at the station 19:52 (Saturday, Yahoo Transit). The next bus, at 20:37, is too late for either train. "
+    "On foot it's about 20 to 25 min downhill: leave by about 19:50 for the 20:17, or by 20:10 for the 20:36.", "箱根湯本駅", "go")
+
+CURRY_V6 = dict(title="Curry instead of dinner at Tenzan", steps=[
+    ("17:55", "Hakone Curry Kokoro", "About 5 min on foot from Yumoto station. Dinner is 17:00 to 20:15 and it's busy on Saturdays."),
+    ("18:50", "Up to Tenzan", "About 25 to 30 min uphill on foot (1.9 km), or about 5 min by taxi."),
+    ("19:20", "Tenzan, one soak", "Soak until about 20:05, then walk down (about 20 to 25 min) for the 20:36 train, Myogadani 22:59. The last bus down, at 20:37, is too late."),
+])
+
+def apply_v6(trips, stop_map, legs):
+    for t in trips:
+        if t["slug"] != "manazuru":
+            continue
+        tl = [s for s in t["timeline"] if s[0] not in ("17:55", "18:10", "19:00", "19:55")]
+        i = [s[0] for s in tl].index("20:17")
+        t["timeline"] = tl[:i] + [_TENZAN_UP, _TENZAN, _DINNER, _DOWN] + tl[i:]
+        t["plans"] = [p if not p["title"].startswith("Curry") else CURRY_V6 for p in t["plans"]]
+        t["watch"] = [w for w in t["watch"] if not w.startswith("Leave Tenzan")] + [
+            "Tenzan is 1.9 km uphill from Hakone-Yumoto station, not a short stroll. The 18:15 bus up and the 19:37 bus down fit the 20:17 train; the last bus down, at 20:37, fits neither train.",
+            "With the 20:17 train, dinner at Tenzan is about 30 min. The 20:36 (home 22:59) gives you about 50 min."]
+        t["budget_lines"] = [(a, b) for a, b in t["budget_lines"]] + [("Tozan bus up and down to Tenzan, if you ride", "¥520")]
+        t["budget"] = "about ¥21,000 + dinner"
+    for k in [("manazuru", "17:55"), ("manazuru", "19:55")]:
+        legs.pop(k, None)
+    legs[("manazuru", "17:55")] = ("bus", "7 min + 3 min walk, or 25–30 min on foot", "¥260 by bus")
+    legs[("manazuru", "19:30")] = ("bus", "15 min + 3 min walk, or 20–25 min on foot", "¥260 by bus")
+    stop_map["manazuru"] = {k: v for k, v in stop_map["manazuru"].items() if k != "18:10"}
+    stop_map["manazuru"]["18:25"] = "rotenburo"
