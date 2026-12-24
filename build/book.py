@@ -12,7 +12,7 @@ BOOK = {
          "Booked for 12:30 on Sat Dec 26. Cash only."),
         ("Horse ride at HORSE BASE", "booked",
          "Reserved by phone for 15:00 on Sat Dec 26, for the two of you. ¥8,800 each. The stable's car picks you up at Manazuru station at 14:30 and brings you back."),
-        ("Bus, taxis, trains and Tenzan", "none", "Pay on the day. The 11:30 bus takes Suica or PASMO. Call a local taxi for the 16:00 ride from the station to the cape, and book the 16:45 return when you're dropped off. Tap in on trains with Suica or PASMO, and bring cash for Tenzan. Tenzan confirmed by phone that it's open until 23:00 on Dec 26, and its site agrees (last entry 22:00). Its restaurants take no reservations."),
+        ("Taxi, trains, buses and Tenzan", "none", "Pay on the day. Phone Manazuru Taxi ahead for the 11:00 ride from the station to the cape; if none comes, the 11:30 bus takes Suica or PASMO. Tap in on trains and the Tozan buses with Suica or PASMO, and bring cash for Tenzan. Tenzan confirmed by phone that it's open until 23:00 on Dec 26, and its site agrees (last entry 22:00). Its restaurants take no reservations."),
     ],
     "nikko": [
         ("Tobu limited express, both ways", "booked",

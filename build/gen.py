@@ -83,6 +83,7 @@ home_routes.apply_v3(TRIPS, STOP, LEGS)
 home_routes.apply_v4(TRIPS, STOP, LEGS)
 home_routes.apply_v5(TRIPS, STOP, LEGS)
 home_routes.apply_v6(TRIPS, STOP, LEGS)
+home_routes.apply_v7(TRIPS, STOP, LEGS)
 
 ICON_MAP = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>')
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
@@ -230,7 +231,7 @@ ROUTES = {
         file="manazuru_route.json",
         title="Peninsula route",
         note=("Solid line: walking route on OpenStreetMap paths. Dashed line: the forest paths and steps down to the shore, "
-              "drawn straight because the map has no detail there. The plan takes the bus into the forest, walks down to Unisei and back up to the station, and takes a taxi to the cape for sunset. The stable is in the hills north-west of the station, off this map."),
+              "drawn straight because the map has no detail there. The plan takes a taxi to the cape first, walks through the forest down to Unisei, then walks back up to the station. The stable is in the hills north-west of the station, off this map."),
         pts=[("1", "Manazuru station", 35.156809, 139.13234),
              ("2", "Unisei (lunch)", 35.1463889, 139.1516667),
              ("3", "Ohayashi forest", 35.1420539, 139.1588355),
