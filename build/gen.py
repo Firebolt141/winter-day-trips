@@ -817,4 +817,6 @@ open(os.path.join(OUT, "README.md"), "w").write(
     "# Winter day trips from Tokyo\n\nStatic site: seven hour-by-hour winter day trips (Dec 25, 2026 to Jan 3, 2027). "
     "Plain HTML and CSS, no build step on Vercel.\n\nTo regenerate: `python3 build/gen.py .`\n\n"
     "Photos are hotlinked from Wikimedia Commons; credits are on credits.html.\n")
+import ja
+ja.run(OUT)
 print("ok", sorted(os.listdir(OUT)))
