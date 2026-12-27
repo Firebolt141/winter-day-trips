@@ -20,7 +20,6 @@ e = html.escape
 CHECKED = ("Train times from and back to Myogadani were checked on Jorudan on Dec 22, 2026, each for its own date. Other prices and hours were checked Dec 13 to 22. Times marked typical are a guide: "
            "check Jorudan or Navitime on the day. Over New Year (about Dec 30 to Jan 3) many lines run holiday timetables.")
 
-TS = sorted(TRIPS, key=lambda t: t["order"])
 ACCENT = "#b5573a"
 
 # Per-trip muted colour and short label
@@ -29,6 +28,7 @@ THEME = {
     "manazuru": ("#2f6f73", "Manazuru"),
     "nikko": ("#a9503a", "Nikko"),
     "ashikaga": ("#7a5876", "Ashikaga"),
+    "kichijoji": ("#8a6a2f", "Kichijoji"),
     "kamakura-enoshima": ("#47687f", "Kamakura"),
     "nokogiri": ("#a4742a", "Nokogiri"),
     "kawagoe": ("#8c5a3e", "Kawagoe"),
@@ -76,6 +76,8 @@ LEGS = {
     ("kawagoe", "16:00"): ("train", "", "≈ ¥490"),
 }
 
+import kichijoji
+kichijoji.apply(TRIPS, STOP, LEGS)
 import home_routes
 home_routes.apply(TRIPS, STOP, LEGS)
 home_routes.apply_v2(TRIPS, STOP, LEGS)
@@ -86,6 +88,7 @@ home_routes.apply_v6(TRIPS, STOP, LEGS)
 home_routes.apply_v7(TRIPS, STOP, LEGS)
 import nikko_options
 nikko_options.apply(TRIPS, STOP, LEGS)
+TS = sorted(TRIPS, key=lambda t: t["order"])
 import rides
 from rides import RIDES, SLUGS, rides_html, points_html
 import ride_data
@@ -144,7 +147,7 @@ def daynav(cur):
             f'<a href="/roll.html"{roll} style="--c:{ACCENT}"><b>Roll</b><span>Ideas</span></a>{"".join(chips)}</nav>')
 
 
-def page(title, body, desc, cur, color=ACCENT, preload=None):
+def page(title, body, desc, cur, color=ACCENT, preload=None, checked=CHECKED):
     pre = f'<link rel="preload" as="image" href="{preload}">' if preload else ""
     return f"""<!doctype html>
 <html lang="en">
@@ -162,7 +165,7 @@ def page(title, body, desc, cur, color=ACCENT, preload=None):
 <header class="bar"><a href="/" class="brand">Winter Day Trips</a>{daynav(cur)}</header>
 {body}
 <footer class="foot">
-<p>{e(CHECKED)}</p>
+<p>{e(checked)}</p>
 <p>Photos from Wikimedia Commons under their own licenses. <a href="/credits.html">Photo credits</a></p>
 </footer>
 </body>
@@ -356,7 +359,7 @@ def trip_page(t, prev, nxt):
     prevlink = f'<a href="/{prev["slug"]}.html">← {e(prev["name"])}</a>' if prev else ''
     body = f"""<main class="trip">
 <div class="wrap">
-<header class="intro"><p class="eyebrow">{e(t['date'])} · Day trip</p>
+<header class="intro"><p class="eyebrow">{e(t['date'])} · {e(t.get('kind', 'Day trip'))}</p>
 <h1>{e(t['name'])} <span class="ja">{e(t['ja'])}</span></h1><p class="lede">{e(t['tagline'])}</p></header>
 <figure class="heroimg">{img(pagehero, eager=True)}<figcaption>{e(hero['cap'])}. {credit(hero)}</figcaption></figure>
 <dl class="stats">
@@ -369,7 +372,7 @@ def trip_page(t, prev, nxt):
 <nav class="jump"><a href="#plan">Plan</a>{'<a href="#route">Route</a>' if t["slug"] in ROUTES else ""}<a href="#events">Events</a><a href="#food">Food</a><a href="#costs">Costs</a><a href="#tips">Tips</a></nav>
 <aside class="callout why"><b>{e(t.get("why_title", "Why this date"))}</b><p>{e(t['why'])}</p></aside>
 <section id="events"><h2>Festivals &amp; events</h2><ul class="eventlist">{events}</ul></section>
-<section id="plan"><h2>{"Options for the day" if t.get("options") else "Hour by hour"}</h2><p class="note">Times are typical unless they say exact. Check the next departure on the day.</p>
+<section id="plan"><h2>{"Options for the day" if t.get("options") else "Hour by hour"}</h2><p class="note">{e(t.get("plan_note", "Times are typical unless they say exact. Check the next departure on the day."))}</p>
 {optshtml if optshtml else '<ol class="tl">' + steps + '</ol>'}{pb}</section>
 {routebox(t)}
 <section class="gallery" aria-label="More photos">{gallery}</section>
@@ -382,7 +385,7 @@ def trip_page(t, prev, nxt):
 <p class="pager">{prevlink}<a href="/">All trips</a></p>
 </div>
 </main>"""
-    return page(f"{t['name']} day trip · {t['date']}", body, t["tagline"], t["slug"], col, hero["src"])
+    return page(f"{t['name']} {t.get('kind', 'day trip').lower()} · {t['date']}", body, t["tagline"], t["slug"], col, hero["src"], t.get("foot_note", CHECKED))
 
 
 def index():
@@ -397,8 +400,6 @@ def index():
         if t:
             col, short = THEME[t["slug"]]
             cal.append(f'<a class="day trip" href="/{t["slug"]}.html" style="--c:{col}"><small>{wd}</small><b>{d}</b><span>{short}</span></a>')
-        elif mo == "Dec" and d == "30":
-            cal.append(f'<div class="day rest"><small>{wd}</small><b>{d}</b><span>Rest</span></div>')
         else:
             cal.append(f'<div class="day free"><small>{wd}</small><b>{d}</b><span>Free</span></div>')
     cards = []
@@ -432,9 +433,9 @@ def index():
     body = f"""<main class="home">
 <div class="wrap">
 <header class="intro"><p class="eyebrow">Dec 20, 2026 to Jan 3, 2027</p>
-<h1>Seven winter day trips from Tokyo</h1>
+<h1>Seven winter day trips and a shopping day</h1>
 <p class="lede">On a budget, back home every night. Hour-by-hour plans with trains, fares, food and festivals.</p>
-<p class="herostats"><span><b>7</b> trips</span><span><b>~¥69,000</b> in total</span><span><b>1</b> rest day</span></p></header>
+<p class="herostats"><span><b>7</b> trips</span><span><b>1</b> shopping day</span><span><b>~¥77,000</b> in total</span></p></header>
 <figure class="heroimg">{img('hakone_torii', eager=True)}<figcaption>{e(hero['cap'])}. {credit(hero)}</figcaption></figure>
 <section><h2>Your break at a glance</h2><div class="cal">{''.join(cal)}</div>
 <p class="note">Free days double as backup dates if the weather turns.</p></section>
