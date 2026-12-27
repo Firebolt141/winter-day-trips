@@ -86,6 +86,9 @@ home_routes.apply_v6(TRIPS, STOP, LEGS)
 home_routes.apply_v7(TRIPS, STOP, LEGS)
 import nikko_options
 nikko_options.apply(TRIPS, STOP, LEGS)
+import rides
+from rides import RIDES, SLUGS, rides_html, points_html
+import ride_data
 
 ICON_MAP = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>')
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
@@ -172,9 +175,27 @@ def leg(t, step):
     mode, dur, fare = LEGS.get((t["slug"], tm), ("train", "", ""))
     meta = [MODE[mode]] + [x for x in (dur, fare) if x]
     jah = f'<span class="ja">{e(ja)}</span>' if ja else ""
+    metah = f'<p class="legmeta">{" · ".join(e(m) for m in meta)}</p>'
+    if t["slug"] in SLUGS:
+        rs = RIDES.get((t["slug"], tm))
+        pts = points_html(t["slug"], tm, detail)
+        if rs:
+            # A single ride carries its own heading and map link.
+            head = f"<h3>{e(title)}</h3>" if len(rs) > 1 else ""
+            return f"""<li class="leg"><time>{e(tm)}</time><div class="legbox">
+{metah}{head}{rides_html(rs)}{pts}</div></li>"""
+        if mode == "walk":
+            return f"""<li class="leg"><time>{e(tm)}</time><div class="legbox"><div class="walkhead"><span class="lb walk">{rides.WALK}</span><div>
+{metah}<h3>{e(title)}</h3>{jah}{pts}{mapbtn(mq)}</div></div></div></li>"""
+        return f"""<li class="leg"><time>{e(tm)}</time><div class="legbox">
+{metah}<h3>{e(title)}</h3>{jah}{pts}{mapbtn(mq)}</div></li>"""
     return f"""<li class="leg"><time>{e(tm)}</time><div class="legbox">
-<p class="legmeta">{" · ".join(e(m) for m in meta)}</p><h3>{e(title)}</h3>{jah}
+{metah}<h3>{e(title)}</h3>{jah}
 <p>{e(detail)}</p>{mapbtn(mq)}</div></li>"""
+
+
+def body_text(t, tm, detail):
+    return points_html(t["slug"], tm, detail) if t["slug"] in SLUGS else f"<p>{e(detail)}</p>"
 
 
 def stop(t, step):
@@ -192,7 +213,7 @@ def stop(t, step):
         note = " Not a photo of this restaurant." if kind == "eat" and k not in PLACE and k in PH else ""
         cr = f'<p class="phcredit">{e(i["cap"])}.{note} {credit(i)}</p>'
     return f"""<li class="stop {kind}"><time>{e(tm)}</time><div class="stopcard">{pic}<div class="stbody">
-<span class="kind">{lab}</span><h3>{e(title)}</h3>{jah}<p>{e(detail)}</p>{mapbtn(mq, "Photos on Google Maps")}{cr}</div></div></li>"""
+<span class="kind">{lab}</span><h3>{e(title)}</h3>{jah}{body_text(t, tm, detail)}{mapbtn(mq, "Photos on Google Maps")}{cr}</div></div></li>"""
 
 
 def shotstop(t, step, lab, jah, shots):
@@ -208,7 +229,7 @@ def shotstop(t, step, lab, jah, shots):
     rest = "".join(fig(k) for k in shots[1:])
     grid = f'<div class="shots">{rest}</div>' if rest else ""
     return f"""<li class="stop {kind}"><time>{e(tm)}</time><div class="stopcard shotcard"><div class="shotlead">{fig(shots[0])}</div><div class="stbody">
-<span class="kind">{lab}</span><h3>{e(title)}</h3>{jah}<p>{e(detail)}</p>{tiph}{mapbtn(mq, "Photos on Google Maps")}</div>{grid}</div></li>"""
+<span class="kind">{lab}</span><h3>{e(title)}</h3>{jah}{body_text(t, tm, detail)}{tiph}{mapbtn(mq, "Photos on Google Maps")}</div>{grid}</div></li>"""
 
 
 def highlights(t, n=3):
@@ -734,9 +755,9 @@ background:rgba(250,249,245,.92);backdrop-filter:blur(12px);-webkit-backdrop-fil
 /* Timeline */
 .tl{list-style:none;margin:0;padding:0;position:relative}
 .tl::before{content:"";position:absolute;left:3.15rem;top:.6rem;bottom:.6rem;width:1px;background:var(--line)}
-.tl li{display:grid;grid-template-columns:2.6rem 1fr;gap:1.1rem;position:relative;margin-bottom:.9rem}
+.tl>li{display:grid;grid-template-columns:2.6rem 1fr;gap:1.1rem;position:relative;margin-bottom:.9rem}
 .tl time{font-weight:500;font-size:.82rem;font-variant-numeric:tabular-nums;padding-top:.75rem;text-align:right;color:var(--mute)}
-.tl li::after{content:"";position:absolute;left:2.95rem;top:1.05rem;width:.45rem;height:.45rem;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px var(--bg)}
+.tl>li::after{content:"";position:absolute;left:2.95rem;top:1.05rem;width:.45rem;height:.45rem;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px var(--bg)}
 .stop time{color:var(--ink)}
 .stopcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .stimg{background:var(--soft)}
@@ -846,7 +867,7 @@ background:rgba(250,249,245,.92);backdrop-filter:blur(12px);-webkit-backdrop-fil
 .gallery figure{flex-basis:48%}
 .stopcard{display:grid;grid-template-columns:38% 1fr}.stimg img{height:100%;aspect-ratio:auto;min-height:11rem}
 .stopcard:not(:has(.stimg)){display:block}
-.tl li{grid-template-columns:3.2rem 1fr}.tl::before{left:3.75rem}.tl li::after{left:3.55rem}
+.tl>li{grid-template-columns:3.2rem 1fr}.tl::before{left:3.75rem}.tl>li::after{left:3.55rem}
 }
 """
 
@@ -857,7 +878,7 @@ for k, t in enumerate(TS):
 open(os.path.join(OUT, "index.html"), "w").write(index())
 open(os.path.join(OUT, "credits.html"), "w").write(credits())
 open(os.path.join(OUT, "roll.html"), "w").write(roll_page())
-open(os.path.join(OUT, "style.css"), "w").write(CSS.strip() + "\n" + ROLL_CSS.strip() + "\n")
+open(os.path.join(OUT, "style.css"), "w").write(CSS.strip() + "\n" + ROLL_CSS.strip() + "\n" + rides.CSS.strip() + "\n")
 open(os.path.join(OUT, "README.md"), "w").write(
     "# Winter day trips from Tokyo\n\nStatic site: seven hour-by-hour winter day trips (Dec 25, 2026 to Jan 3, 2027). "
     "Plain HTML and CSS, no build step on Vercel.\n\nTo regenerate: `python3 build/gen.py .`\n\n"

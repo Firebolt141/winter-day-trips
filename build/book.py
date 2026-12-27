@@ -16,7 +16,7 @@ BOOK = {
     ],
     "nikko": [
         ("Tobu limited express, both ways", "booked",
-         "Booked. Out: Revaty Kegon 1, 6:30 from Asakusa, ¥1,850. Back: Kegon 52, 18:41 from Tobu-Nikko, car 4, seat 1C, arriving Asakusa 20:35, ¥1,850. Board by showing Tobu's confirmation mail or purchase history. You also need a regular fare ticket for the base fare."),
+         "Booked. Out: Revaty Kegon 1, 6:30 from Asakusa, ¥1,850. Back: Kegon 52, 18:41 from Tobu-Nikko, car 4, seat 1C, arriving Asakusa 20:35, ¥1,850. Board by showing Tobu's confirmation mail or purchase history. Tap in with your IC card for the ¥1,400 base fare."),
         ("Bus pass", "none", "Nothing to book. Buy the ¥2,300 Chuzenji Onsen free pass at the tourist center in Tobu-Nikko station when you arrive. It opens at 8:20."),
     ],
     "ashikaga": [

@@ -25,9 +25,9 @@ STEPS = [
     ("12:20", "Edokko 12:20 → Shinkyo 12:25", "江戸っ子→神橋", "Back up the main street.", d("edokko", "shinkyo"), "go"),
     ("12:25", "Shinkyo Bridge", "神橋", "Free from the road bridge beside it, which also has the best view. Walking on it costs ¥300.", "神橋", "see"),
     ("12:40", "Shinkyo 12:40 → Toshogu 12:55", "神橋→表参道→東照宮", "Uphill on the wide cedar approach.", d("shinkyo", "toshogu"), "go"),
-    ("12:55", "Toshogu from the outside", "日光東照宮", "Free up to the ticket gate: the big stone torii and the five-storey pagoda. Going inside is ¥1,600 and needs about an hour, so you'd have to skip Takinoo for it.", "日光東照宮", "see"),
+    ("12:55", "Toshogu from the outside", "日光東照宮", "Free up to the ticket gate: the big stone torii and the five-storey pagoda.", "日光東照宮", "see"),
     ("13:15", "Toshogu 13:15 → Futarasan 13:20", "上新道→二荒山神社", "Along the path lined with stone lanterns.", d("toshogu", "futarasan"), "go"),
-    ("13:20", "Futarasan Shrine", "日光二荒山神社", "The grounds are free. Taiyuin (大猷院) next door is ¥550 if you want one gold-covered interior, but it takes about 40 minutes.", "日光二荒山神社", "see"),
+    ("13:20", "Futarasan Shrine", "日光二荒山神社", "The grounds are free. You can see the front gate of Taiyuin (大猷院) next door from its ticket booth.", "日光二荒山神社", "see"),
     ("13:35", "Futarasan 13:35 → Takinoo Shrine 14:00", "行者堂→滝尾神社", "The forest path starts beside Futarasan: stone steps up to Gyojado (行者堂), then down the other side. If the steps are icy, turn back and go straight to Kanmangafuchi.", d("futarasan", "takinoo"), "go"),
     ("14:00", "Takinoo Shrine and Shiraito Falls", "滝尾神社・白糸の滝", "Free. A quiet shrine deep in the cedars, with a small waterfall by the entrance and a torii you toss pebbles through for luck.", "滝尾神社 日光", "see"),
     ("14:20", "Takinoo 14:20 → Kanmangafuchi 15:10", "滝尾神社→西参道→慈雲寺→憾満ヶ淵", "About 50 minutes and mostly downhill: back past Futarasan, down the Nishisando approach, across the river and in through the Jiunji temple gate.", d("takinoo", "kanman"), "go"),
@@ -52,15 +52,6 @@ SHOTS = {
     "15:10": ["kanman_jizo", "nk_kan_bake", "nk_kan_autumn", "nk_kan_river", "nk_kan_small", "nk_kan_river2", "nk_kan_hut"],
     "16:30": ["yuba2"],
 }
-TIPS = {
-    "09:50": "The morning sun is behind you when you face Mt. Nantai, so it should be well lit. Try 24 to 35 mm at f/8 with the shore in the foreground. Keep the spare battery in an inside pocket, because the cold drains it.",
-    "10:15": "The lake side faces the morning sun, so shade the lens and shoot wide. Then turn around for Mt. Nantai at about 70 mm. Put the camera in its bag before you step into a warm cafe or bus, so the lens doesn't fog.",
-    "12:25": "Shoot from the road bridge at about 50 to 85 mm. Rest on the railing and try 1/4 second for smooth water.",
-    "12:55": "Hold the camera upright for the pagoda. Expose for the bright sky and lift the shadows later, which a7 III raw files handle well.",
-    "13:20": "The red paint stands out against the dark cedars. Drop the exposure by about 2/3 of a stop so the red doesn't wash out.",
-    "14:00": "It's dark under the trees even at midday. Open the lens wide and let ISO go to 3200. For the waterfall, brace on a post and try 1/4 second.",
-    "15:10": "Stand close to the first Jizo and shoot down the row at 85 mm or longer, f/2 to f/2.8, with a single focus point on the nearest face. Expect shade by this hour, so set the minimum shutter speed to 1/125.",
-}
 
 
 def apply(trips, stop_map, legs):
@@ -77,7 +68,7 @@ def apply(trips, stop_map, legs):
     for k, v in {**keep, **L}.items():
         legs[("nikko", k)] = v
     stop_map["nikko"] = {k: v[0] for k, v in SHOTS.items()}
-    t["shots"], t["phototips"] = SHOTS, TIPS
+    t["shots"] = SHOTS  # photo tips are now points in ride_data.py
     FOOD["nikko"] = ["soba", "yuba", "coffee", "yuba2", "katsucurry"]
     t["highlights"] = ["Lake Chuzenji", "Shrines in the cedars", "Kanmangafuchi"]
     t["plans"] = [dict(title="If you're tired, cold or running late", steps=[
@@ -101,14 +92,11 @@ def apply(trips, stop_map, legs):
         ("Chuzenji Onsen free pass, all buses", "¥2,300"),
         ("Lunch, dinner and a coffee (estimate)", "about ¥4,000"),
         ("Already paid, not in the total: express seats both ways", "¥3,700"),
-        ("Optional: Taiyuin", "¥550"),
-        ("Optional: inside Toshogu", "¥1,600"),
     ]
     t["sights"] = [
         ("Lake Chuzenji and the observation terrace", "Always open", "Free"), ("Shinkyo Bridge", "Daytime", "Free to view, ¥300 to cross"),
         ("Futarasan Shrine grounds", "Daytime", "Free (inner garden is paid)"), ("Takinoo Shrine and Shiraito Falls", "Always open", "Free"),
-        ("Kanmangafuchi Abyss", "Always open", "Free"), ("Taiyuin (optional)", "8:00 to 16:00, last entry 15:30", "¥550"),
-        ("Inside Nikko Toshogu (optional)", "9:00 to 16:00, last entry 15:30", "¥1,600"),
+        ("Toshogu, outside the ticket gate", "Daytime", "Free"), ("Kanmangafuchi Abyss", "Always open", "Free"),
     ]
     t["food"] = [
         ("Edokko", "江戸っ子", "5 min from Shinkyo", "Soba and yuba set at about ¥1,500.", "Listed as 11:00 to 15:00, closed Wed", "江戸っ子 日光市中鉢石町"),
