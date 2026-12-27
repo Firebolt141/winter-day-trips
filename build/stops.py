@@ -80,6 +80,7 @@ _PH = {
     "cape_manazuru": ("Cape_Manazuru_01.jpg", "The rocky shore at Cape Manazuru, with the Mitsuishi rocks offshore"),
     "mitsuishi": ("Mitsuishi_-_Manazuru.jpg", "The Mitsuishi rocks and their sacred rope at sunrise"),
     "rotenburo": ("Yakushi-yu_open-air_bath_01.jpg", "An outdoor rock bath in another onsen town. Not a photo of Tenzan"),
+    "kenchin": ("Kenchinjiru_soy_sauce_flavor_2009.JPG", "Kenchin soup, with root vegetables and tofu"),
     "katsucurry": ("Katsu-curry_003.jpg", "Katsu curry"),
     "ohayashi": ("Forest_in_Manazuru_Peninsula_03.jpg", "A path through the old Ohayashi forest on the Manazuru peninsula"),
     "kanman_jizo": ("Jizo_alley,_Kanmangafuchi_abyss,_Nikko_(2483536474).jpg", "The row of stone Jizo at Kanmangafuchi, Nikko"),
@@ -138,4 +139,4 @@ FOOD = {
     "kawagoe": ["yakisoba", "soba", "kabayaki", "sweetpotato", "coffee", "daigakuimo"],
 }
 # Photos that show a place rather than a dish.
-PLACE = {"lake_ashi", "komachi", "enoshima_shrine", "kanaya", "cape_manazuru", "manazuru_port"}
+PLACE = {"lake_ashi", "komachi", "enoshima_shrine", "kanaya", "cape_manazuru", "manazuru_port", "nk_shinkyo_river"}

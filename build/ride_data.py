@@ -16,6 +16,8 @@ def at(r, o, d):
 
 # ---------------------------------------------------------------- Nikko, Mon Dec 28 (weekday timetables)
 N = "nikko"
+# The return ticket was switched from the 18:41 (Kegon 52) to the 17:22 (Revaty Kegon 46) on Dec 27.
+NIKKO_1722 = True
 SLUGS.add(N)
 P_NIK, P_CHU, P_SHI, P_TAM = "36.7478955,139.6194787", "36.7391556,139.4996307", "36.75337,139.6040034", "36.7512,139.5915"
 RIDES.update({
@@ -29,6 +31,12 @@ RIDES.update({
     (N, "11:00"): [at(ride("BUS", "11:00", ("Chuzenji Onsen", "中禅寺温泉"), ("Shinkyo", "神橋"), "11:29", ("Nikko Station-bound", "日光駅行"), "Stop 26B", "26B"), P_CHU, P_SHI)],
     (N, "16:06"): [at(ride("BUS", "about 16:06", ("Tamozawa", "日光田母沢御用邸記念公園"), NIK, "16:16", ("Nikko Station-bound", "日光駅行"), "Stop 11", "11"), P_TAM, P_NIK)],
     (N, "18:41"): [ride("TN", "18:41", NIK, TASA, "20:35", ("Asakusa-bound", "浅草行"), "Platform 4, 5 or 6: check the board", "25", name="Kegon 52 けごん52号")],
+    (N, "17:22"): [ride("TS", "17:22", NIK, TASA, "19:15", ("Asakusa-bound", "浅草行"), "Platform 4, 5 or 6: check the board", "25", name="Revaty Kegon 46 リバティけごん46号")],
+    (N, "19:22"): [
+        ride("G", "19:22", ASA, HIRO, "19:29", ("Shibuya-bound", "渋谷行"), "Platform 1", "19", "Trains leave about every 3 minutes, from platform 1 or 2."),
+        ride("E", "19:33", OKA, HON, "19:35", ("Tochomae-bound", "都庁前行"), "Platform 1", "09"),
+        ride("M", "19:42", HON, MYO, "19:46", ("Ikebukuro-bound", "池袋行"), "Platform 2", "21"),
+    ],
     (N, "20:40"): [
         ride("G", "20:40", ASA, HIRO, "20:47", ("Shibuya-bound", "渋谷行"), "Platform 1", "19", "If you miss it, take the 20:43 from platform 2."),
         ride("E", "20:51", OKA, HON, "20:53", ("Tochomae-bound", "都庁前行"), "Platform 1", "09"),
@@ -57,10 +65,10 @@ POINTS.update({(N, k): v for k, v in {
               ("Cold", "A few degrees below zero with wind. Bag the camera before you go indoors, so the lens doesn't fog.")],
     "10:45": ["Back along the shore to the bus stop."],
     "11:00": ["Get off at stop 7, 神橋.", "If you miss it, the 11:20 reaches Shinkyo at 11:49."],
-    "11:30": ["A short walk down the main street."],
-    "11:35": [("Eat", "Soba and yuba set, about ¥1,500."), ("Open", "Listed as 11:00 to 15:00 on Mondays. You arrive before the noon rush."),
-              ("Backup", "Shinkyouan (神橋庵) by the bridge, yuba soba at about ¥1,600, cash only."), ("Not confirmed", "Either shop's year-end hours.")],
-    "12:20": ["Back up the main street."],
+    "11:30": ["It's right by the bridge."],
+    "11:35": [("Eat", "Katsu curry (かつカレー) with salad ¥1,670, or plain curry ¥1,100."), ("Open", "Its own site says 9:00 to 17:00, with irregular closing days."),
+              ("Backup", "Cafe Restaurant Takumi (匠), about a minute away, for hamburg steak or beef curry. Listed as open from 11:00."), ("Not confirmed", "Year-end hours at either one.")],
+    "12:20": ["Back to the bridge."],
     "12:25": [("See", "The red bridge, best from the road bridge beside it."), ("Cost", "Free. Walking on it is ¥300."),
               ("Photo", "50 to 85 mm from the road bridge. Rest on the railing and try 1/4 second for smooth water.")],
     "12:40": ["Uphill on the wide cedar approach."],
@@ -76,9 +84,12 @@ POINTS.update({(N, k): v for k, v in {
     "15:10": [("See", "About 70 stone Jizo in red hats above a lava-rock gorge."), ("Time", "40 minutes, walking one way from the Jiunji gate to Dainichi bridge. Sunset is 16:32."), ("Cost", "Free, always open."),
               ("Photo", "Stand close to the first Jizo and shoot down the row at 85 mm or longer, f/2 to f/2.8. It's shady by now, so keep to 1/125 or faster.")],
     "15:50": ["Carry on along the river path and cross at Dainichi bridge (大日橋).", "Be at the stop by 16:05."],
-    "16:06": ["The next one is 10 minutes later and gets in at 16:26.", "Tobu prints times only for the stop after this one, so 16:06 is my estimate."],
-    "16:30": [("Eat", "Yuba set meals, 5 minutes from the station."), ("Open", "Listed as until 19:30."),
-              ("Backup", "Junia, a retro cafe a minute from the station, listed until 21:00, cash only."), ("Leave by", "18:20, to be at the station by 18:25.")],
+    "16:06": ["The next one is 10 minutes later and gets in at 16:26.", "Tobu doesn't print a time for this stop, so 16:06 is my estimate."],
+    "16:20": [("Eat", "Fried yuba manju (揚げゆばまんじゅう), ¥250, crisp outside with sweet bean paste inside."), ("Open", "Listed as until 17:00, right in front of the station."),
+              ("Warm up", "Junia, a retro cafe a minute from the station, listed until 21:00, cash only.")],
+    "17:22": ["Car 1, seat 9A, by the window, booked and paid, ¥1,850. Show Tobu's mail from Dec 27 on board.",
+              "Tap in with your IC card for the ¥1,400 base fare.", "Be at the station by about 17:10."],
+    "19:22": ["You have 7 minutes to change at Asakusa.", "Dinner is at home."],
     "18:41": ["Car 4, seat 1C, booked and paid, ¥1,850.", "Tap in with your IC card for the ¥1,400 base fare.", "It arrives at platform 3 in Asakusa."],
     "20:40": ["You have 5 minutes to change at Asakusa."],
 }.items()})

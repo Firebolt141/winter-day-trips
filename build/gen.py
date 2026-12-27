@@ -427,7 +427,7 @@ def index():
                 if t["slug"] != "nikko":
                     booked.append(f'<li style="--c:{col}"><a href="/{t["slug"]}.html#book"><b>{e(t["name"])} · {e(t["date"])}</b><span>{e(what)}: {e(note)}</span></a></li>')
                     continue
-                booked.append(f'<li style="--c:{col}"><a href="/{t["slug"]}.html#book"><b>{e(t["name"])} · {e(t["date"])}</b><span>Revaty Kegon 1 at 6:30 from Asakusa, Kegon 52 at 18:41 back, car 4, seat 1C (Asakusa 20:35). Show Tobu’s confirmation mail to board, plus a regular fare ticket.</span></a></li>')
+                booked.append(f'<li style="--c:{col}"><a href="/{t["slug"]}.html#book"><b>{e(t["name"])} · {e(t["date"])}</b><span>Revaty Kegon 1 at 6:30 from Asakusa, Revaty Kegon 46 at 17:22 back, car 1, seat 9A (Asakusa 19:15). Show Tobu’s confirmation mail to board, plus a regular fare ticket.</span></a></li>')
     mv = MOVIE
     booked.insert(0, f'<li style="--c:#9a3b2f"><a href="{e(mv["map"])}" target="_blank" rel="noopener"><b>{e(mv["title"])} · {e(mv["date"])}</b><span>{e(mv["when"])}, {e(mv["where"])}. {e(mv["seat"])}. {e(mv["how"])}</span></a></li>')
     body = f"""<main class="home">
@@ -435,7 +435,7 @@ def index():
 <header class="intro"><p class="eyebrow">Dec 20, 2026 to Jan 3, 2027</p>
 <h1>Seven winter day trips and a shopping day</h1>
 <p class="lede">On a budget, back home every night. Hour-by-hour plans with trains, fares, food and festivals.</p>
-<p class="herostats"><span><b>7</b> trips</span><span><b>1</b> shopping day</span><span><b>~¥77,000</b> in total</span></p></header>
+<p class="herostats"><span><b>7</b> trips</span><span><b>1</b> shopping day</span><span><b>~¥76,000</b> in total</span></p></header>
 <figure class="heroimg">{img('hakone_torii', eager=True)}<figcaption>{e(hero['cap'])}. {credit(hero)}</figcaption></figure>
 <section><h2>Your break at a glance</h2><div class="cal">{''.join(cal)}</div>
 <p class="note">Free days double as backup dates if the weather turns.</p></section>
