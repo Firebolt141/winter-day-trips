@@ -13,7 +13,7 @@ def d(a, b, mode="walking"):
 
 
 FREE = [
-    ("08:25", "Arrive at Tobu-Nikko and warm up", "東武日光駅", "You have 40 minutes for a toilet stop and a hot drink. It's about −1°C at this hour. The 8:45 bus works too if you'd rather start early.", "東武日光駅", "go"),
+    ("08:25", "Arrive at Tobu-Nikko and warm up", "東武日光駅", "You have 40 minutes for a toilet stop and a hot drink. It's about −1°C at this hour. The 8:45 bus works too if you'd rather start early.", "東武日光駅", "tip"),
     ("09:05", "Tobu-Nikko 9:05 → Tamozawa about 9:12", "東武バス 日光田母沢御用邸記念公園", "Tobu Bus bound for Yumoto Onsen. ¥350, IC card OK. Get off at 日光田母沢御用邸記念公園.", d("nikko", "tamozawa", "transit"), "go"),
     ("09:12", "Tamozawa 9:12 → Kanmangafuchi 9:25", "大日橋→憾満ヶ淵", "Cross the river at Dainichi bridge (大日橋) and follow the riverside path downstream (time is an estimate).", d("tamozawa", "kanman"), "go"),
     ("09:25", "Kanmangafuchi Abyss", "憾満ヶ淵・化け地蔵", "Free and always open. A lava-rock river gorge with a long row of about 70 stone Jizo in red hats. You walk it one way, so there's no backtracking.", "憾満ヶ淵", "see"),
@@ -39,7 +39,7 @@ SNOW = [
     ("15:50", "Yumoto Onsen 15:50 → Tobu-Nikko 17:06", "湯元温泉→東武日光駅", "This leaves 95 minutes before your train in case of delays. The 15:10 (arrives 16:26) is safer if snow falls. The last one worth taking is the 16:03 (arrives 17:11).", d("resthouse", "nikko", "transit"), "go"),
     ("17:15", "Warm dinner near the station", "湯波こまち", "Yuba set meals about 5 minutes from the station, listed on Google as open until 19:30.", "湯波こまち 東武日光", "eat"),
 ]
-L_FREE = {"08:25": ("walk", "40 min to spare", "Free"), "09:05": ("bus", "about 7 min", "¥350"), "09:12": ("walk", "about 13 min", "Free"),
+L_FREE = {"09:05": ("bus", "about 7 min", "¥350"), "09:12": ("walk", "about 13 min", "Free"),
           "10:20": ("walk", "about 30 min", "Free"), "11:50": ("walk", "about 10 min", "Free"), "13:05": ("walk", "about 25 min, some steps", "Free"),
           "14:05": ("walk", "about 35 min", "Free"), "15:50": ("walk", "about 45 min, downhill", "Free")}
 L_SNOW = {"08:25": ("ticket", "", "¥3,500"), "08:45": ("bus", "1h04", "In pass"), "13:31": ("bus", "9 min", "In pass"), "15:50": ("bus", "1h16", "In pass")}
@@ -78,6 +78,7 @@ def apply(trips, stop_map, legs):
     t["budget"] = "about ¥11,000 or ¥14,000"
     t["backup"] = "None, trains are booked"
     t["checked"] = "Dec 27, 2026"
+    t["why_title"] = "What changed"
     t["why"] = ("The old plan charged you at nearly every stop, so this one starts from free places. Of the three you named, Kanmangafuchi is free, "
                 "Taiyuin is ¥550 and Toshogu is ¥1,600, so the last two are optional. I'd do the free walk unless you've bought spikes.")
     t["budget_lines"] = [

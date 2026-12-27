@@ -325,7 +325,7 @@ def trip_page(t, prev, nxt):
 </dl>
 {bookbox(t)}
 <nav class="jump"><a href="#plan">Plan</a>{'<a href="#route">Route</a>' if t["slug"] in ROUTES else ""}<a href="#events">Events</a><a href="#food">Food</a><a href="#costs">Costs</a><a href="#tips">Tips</a></nav>
-<aside class="callout why"><b>Why this date</b><p>{e(t['why'])}</p></aside>
+<aside class="callout why"><b>{e(t.get("why_title", "Why this date"))}</b><p>{e(t['why'])}</p></aside>
 <section id="events"><h2>Festivals &amp; events</h2><ul class="eventlist">{events}</ul></section>
 <section id="plan"><h2>{"Options for the day" if t.get("options") else "Hour by hour"}</h2><p class="note">Times are typical unless they say exact. Check the next departure on the day.</p>
 {optshtml if optshtml else '<ol class="tl">' + steps + '</ol>'}{pb}</section>
