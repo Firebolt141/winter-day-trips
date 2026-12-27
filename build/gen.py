@@ -84,6 +84,8 @@ home_routes.apply_v4(TRIPS, STOP, LEGS)
 home_routes.apply_v5(TRIPS, STOP, LEGS)
 home_routes.apply_v6(TRIPS, STOP, LEGS)
 home_routes.apply_v7(TRIPS, STOP, LEGS)
+import nikko_options
+nikko_options.apply(TRIPS, STOP, LEGS)
 
 ICON_MAP = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>')
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
@@ -103,6 +105,8 @@ def maplink(q):
 
 
 def mapbtn(q, label="Map"):
+    if q and q.startswith("https://"):
+        return f'<a class="mapbtn" href="{e(q)}" target="_blank" rel="noopener">{ICON_MAP}{label if label != "Map" else "Directions"}</a>'
     return f'<a class="mapbtn" href="{maplink(q)}" target="_blank" rel="noopener">{ICON_MAP}{label}</a>' if q else ""
 
 
@@ -278,7 +282,8 @@ m.fitBounds(all,{{padding:[18,18]}});}})();</script></section>"""
 
 def trip_page(t, prev, nxt):
     col, short = THEME[t["slug"]]
-    hero = IMG[t["hero"]]
+    pagehero = t.get("page_hero", t["hero"])
+    hero = IMG[pagehero]
     steps = "".join(leg(t, s) if s[5] == "go" else stop(t, s) for s in t["timeline"])
     optshtml = ""
     if t.get("options"):
@@ -311,7 +316,7 @@ def trip_page(t, prev, nxt):
 <div class="wrap">
 <header class="intro"><p class="eyebrow">{e(t['date'])} · Day trip</p>
 <h1>{e(t['name'])} <span class="ja">{e(t['ja'])}</span></h1><p class="lede">{e(t['tagline'])}</p></header>
-<figure class="heroimg">{img(t['hero'], eager=True)}<figcaption>{e(hero['cap'])}. {credit(hero)}</figcaption></figure>
+<figure class="heroimg">{img(pagehero, eager=True)}<figcaption>{e(hero['cap'])}. {credit(hero)}</figcaption></figure>
 <dl class="stats">
 <div><dt>Leave</dt><dd>{e(t['leave'])}</dd></div>
 <div><dt>Back</dt><dd>{e(t['home'])}</dd></div>
@@ -356,11 +361,11 @@ def index():
             cal.append(f'<div class="day free"><small>{wd}</small><b>{d}</b><span>Free</span></div>')
     cards = []
     for t in TS:
-        i = IMG[t["hero"]]
+        i = IMG[t.get("page_hero", t["hero"])]
         col, short = THEME[t["slug"]]
         hl = "".join(f"<li>{e(h)}</li>" for h in highlights(t))
         cards.append(f"""<a class="tcard" href="/{t['slug']}.html" style="--c:{col}">
-<div class="tcimg">{img(t['hero'])}</div>
+<div class="tcimg">{img(t.get('page_hero', t['hero']))}</div>
 <div class="tcbody"><p class="eyebrow">{e(t['date'])} · {e(t['budget'])}</p><h2>{e(t['name'])} <span class="ja">{e(t['ja'])}</span></h2><p>{e(t['tagline'])}</p>
 <ul class="hl">{hl}</ul>
 <p class="meta">Leave {e(t['leave'])} · Backup {e(t['backup'])}</p>
@@ -387,7 +392,7 @@ def index():
 <header class="intro"><p class="eyebrow">Dec 20, 2026 to Jan 3, 2027</p>
 <h1>Seven winter day trips from Tokyo</h1>
 <p class="lede">On a budget, back home every night. Hour-by-hour plans with trains, fares, food and festivals.</p>
-<p class="herostats"><span><b>7</b> trips</span><span><b>~¥64,000</b> in total</span><span><b>1</b> rest day</span></p></header>
+<p class="herostats"><span><b>7</b> trips</span><span><b>~¥61,000</b> in total</span><span><b>1</b> rest day</span></p></header>
 <figure class="heroimg">{img('hakone_torii', eager=True)}<figcaption>{e(hero['cap'])}. {credit(hero)}</figcaption></figure>
 <section><h2>Your break at a glance</h2><div class="cal">{''.join(cal)}</div>
 <p class="note">Free days double as backup dates if the weather turns.</p></section>

@@ -82,6 +82,10 @@ _PH = {
     "rotenburo": ("Yakushi-yu_open-air_bath_01.jpg", "An outdoor rock bath in another onsen town. Not a photo of Tenzan"),
     "katsucurry": ("Katsu-curry_003.jpg", "Katsu curry"),
     "ohayashi": ("Forest_in_Manazuru_Peninsula_03.jpg", "A path through the old Ohayashi forest on the Manazuru peninsula"),
+    "kanman_jizo": ("Jizo_alley,_Kanmangafuchi_abyss,_Nikko_(2483536474).jpg", "The row of stone Jizo at Kanmangafuchi, Nikko"),
+    "takinoo": ("滝尾神社楼門20240713-P1045374.jpg", "The gate of Takinoo Shrine, Nikko, in summer"),
+    "senjo_snow": ("Japan,_Tochigi_-_Nikko_Senjogahara_winter_2011_1.jpg", "Senjogahara marsh in winter (2011)"),
+    "yudaki": ("Yudaki_Falls_01.jpg", "Yudaki Falls"),
     "manazuru_port": ("Manazuru_port_-_Kanagawa_-_2025_Nov_23_various_02.jpg", "Manazuru port, where Unisei is. Not a photo of the restaurant itself"),
 }
 PH = {k: _entry(f, c) for k, (f, c) in _PH.items()}
@@ -101,7 +105,7 @@ STOP = {
 # A dish photo stands in where no free photo of the restaurant exists.
 FOOD = {
     "hakone": ["soba", "tonkatsu", "yuba2", "lake_ashi", "bread"],
-    "nikko": ["yuba", "yuba2", "yuba", "crepe", "yuba2"],
+    "nikko": ["yuba", "soba", "yuba2", "coffee", "katsucurry"],
     "ashikaga": ["soba", "monaka", "potato_yakisoba", "tonkatsu", "soba"],
     "kamakura-enoshima": ["shirasudon", "komachi", "enoshima_shrine"],
     "manazuru": ["unidon", "katsucurry", "cape_manazuru"],
