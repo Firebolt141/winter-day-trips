@@ -17,7 +17,7 @@ STEPS = [
     ("08:25", "Buy the Chuzenji Onsen free pass, then warm up", "中禅寺温泉フリーパス", "¥2,300 at the tourist center inside Tobu-Nikko station, open from 8:20. It covers today's buses, and two single tickets would cost ¥2,500. You then have time for the toilet and a hot drink. If you're ready early, the 8:45 bus reaches the lake at 9:30 and gives you 20 more minutes there.", "東武日光駅", "go"),
     ("09:05", "Tobu-Nikko 9:05 → Chuzenji Onsen 9:50", "東武バス 湯元温泉行 東武日光駅→中禅寺温泉", "Take the Tobu Bus bound for Yumoto Onsen up the Irohazaka hairpins, and get off at 中禅寺温泉.", d("nikko", "chuzenji", "transit"), "go"),
     ("09:50", "Lake Chuzenji shore", "中禅寺湖", "Free. Walk west along the water for about 10 minutes, with Mt. Nantai (男体山) rising on your right. Toki Coffee, on the way, is listed as open from 8:00 on Mondays if you need to warm up. The boats don't run in winter.", "中禅寺湖", "see"),
-    ("10:15", "Lakefront Observation Terrace", "湖畔展望テラス", "Free. Stay about 30 minutes for the lake and Mt. Nantai together. Expect it to be a few degrees below zero with some wind, so wear everything you brought.", "https://www.google.com/maps/search/?api=1&query=36.7405384,139.4926659&query_place_id=ChIJJ8zqYgCpH2ARxg3SJY55mR0", "see"),
+    ("10:15", "Lakefront Observation Terrace", "湖畔展望テラス", "Free, with the lake on one side and Mt. Nantai on the other. Stay about 30 minutes. If you'd rather have the mountain across the water, that view is from Utagahama (歌ヶ浜) on the east shore, about 20 minutes' walk from the bus stop the other way. There's time for one of the two. Expect it to be a few degrees below zero with some wind, so wear everything you brought.", "https://www.google.com/maps/search/?api=1&query=36.7405384,139.4926659&query_place_id=ChIJJ8zqYgCpH2ARxg3SJY55mR0", "see"),
     ("10:45", "Terrace 10:45 → Chuzenji Onsen stop 10:55", "湖畔展望テラス→中禅寺温泉バス停", "Back along the shore to the bus stop.", d("terrace", "chuzenji"), "go"),
     ("11:00", "Chuzenji Onsen 11:00 → Shinkyo 11:29", "東武バス 中禅寺温泉→神橋", "Covered by the pass. If you miss it, the 11:20 reaches Shinkyo at 11:49.", d("chuzenji", "shinkyo", "transit"), "go"),
     ("11:30", "Shinkyo 11:30 → Edokko 11:35", "神橋→江戸っ子", "A short walk down the main street.", d("shinkyo", "edokko"), "go"),
@@ -54,7 +54,7 @@ SHOTS = {
 }
 TIPS = {
     "09:50": "The morning sun is behind you when you face Mt. Nantai, so it should be well lit. Try 24 to 35 mm at f/8 with the shore in the foreground. Keep the spare battery in an inside pocket, because the cold drains it.",
-    "10:15": "Go longer here, 70 mm or more, to pull Mt. Nantai closer to the water. Put the camera in its bag before you step into a warm cafe or bus, so the lens doesn't fog.",
+    "10:15": "The lake side faces the morning sun, so shade the lens and shoot wide. Then turn around for Mt. Nantai at about 70 mm. Put the camera in its bag before you step into a warm cafe or bus, so the lens doesn't fog.",
     "12:25": "Shoot from the road bridge at about 50 to 85 mm. Rest on the railing and try 1/4 second for smooth water.",
     "12:55": "Hold the camera upright for the pagoda. Expose for the bright sky and lift the shadows later, which a7 III raw files handle well.",
     "13:20": "The red paint stands out against the dark cedars. Drop the exposure by about 2/3 of a stop so the red doesn't wash out.",
