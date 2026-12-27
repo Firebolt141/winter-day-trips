@@ -82,6 +82,8 @@ _PH = {
     "rotenburo": ("Yakushi-yu_open-air_bath_01.jpg", "An outdoor rock bath in another onsen town. Not a photo of Tenzan"),
     "kenchin": ("Kenchinjiru_soy_sauce_flavor_2009.JPG", "Kenchin soup, with root vegetables and tofu"),
     "katsucurry": ("Katsu-curry_003.jpg", "Katsu curry"),
+    "curryrice": ("Kitamoto_tomato_curry.jpg", "Curry rice (a tomato curry from Saitama)"),
+    "katsudon": ("Katsudon_001.jpg", "Katsudon"),
     "ohayashi": ("Forest_in_Manazuru_Peninsula_03.jpg", "A path through the old Ohayashi forest on the Manazuru peninsula"),
     "kanman_jizo": ("Jizo_alley,_Kanmangafuchi_abyss,_Nikko_(2483536474).jpg", "The row of stone Jizo at Kanmangafuchi, Nikko"),
     "takinoo": ("滝尾神社楼門20240713-P1045374.jpg", "The gate of Takinoo Shrine, Nikko, in summer"),
@@ -120,7 +122,7 @@ PH = {k: _entry(f, c) for k, (f, c) in _PH.items()}
 STOP = {
     "hakone": {"10:15": "hakone_owakudani", "12:20": "lake_ashi", "13:15": "cedar", "13:45": "hakone_torii", "16:00": "hakone_yumoto"},
     "nikko": {"09:40": "nikko_kegon", "10:20": "lake_chuzenji", "11:40": "yuba2", "12:30": "nikko_shinkyo", "12:45": "rinnoji", "13:15": "toshogu_s", "14:45": "futarasan", "16:30": "yuba"},
-    "ashikaga": {"12:00": "soba", "13:00": "ashikaga_bannaji", "13:45": "ashikaga_gakko", "14:15": "orihime", "15:00": "monaka", "16:00": "ashikaga_flower"},
+    "ashikaga": {"12:00": "curryrice", "13:00": "ashikaga_bannaji", "13:45": "ashikaga_gakko", "14:15": "orihime", "15:00": "monaka", "16:00": "ashikaga_flower"},
     "kamakura-enoshima": {"09:45": "kamakura_daibutsu", "10:30": "hasedera", "11:30": "komachi", "12:00": "kamakura_hachimangu", "13:45": "shirasudon", "14:45": "enoshima_shrine", "16:15": "enoshima", "17:00": "enoshima_candle"},
     "manazuru": {"12:30": "manazuru_port", "13:35": "ohayashi", "14:00": "cape_manazuru", "14:15": "mitsuishi", "16:50": "katsucurry", "18:00": "rotenburo"},
     "nokogiri": {"09:30": "noko_ropeway", "09:45": "noko_quarry", "10:00": "noko_jigoku2", "10:45": "hyakushaku", "11:30": "noko_daibutsu2", "12:45": "kaisendon", "14:00": "kanaya"},
@@ -132,7 +134,7 @@ STOP = {
 FOOD = {
     "hakone": ["soba", "tonkatsu", "yuba2", "lake_ashi", "bread"],
     "nikko": ["yuba", "soba", "yuba2", "coffee", "katsucurry"],
-    "ashikaga": ["soba", "monaka", "potato_yakisoba", "tonkatsu", "soba"],
+    "ashikaga": ["curryrice", "katsudon", "monaka", "potato_yakisoba"],
     "kamakura-enoshima": ["shirasudon", "komachi", "enoshima_shrine"],
     "manazuru": ["unidon", "katsucurry", "cape_manazuru"],
     "nokogiri": ["kaisendon", "kanaya", "onigiri"],

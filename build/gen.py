@@ -368,8 +368,8 @@ def trip_page(t, prev, nxt):
 <dl class="stats">
 <div><dt>Leave</dt><dd>{e(t['leave'])}</dd></div>
 <div><dt>Back</dt><dd>{e(t['home'])}</dd></div>
-<div><dt>Budget</dt><dd>{e(t['budget'])}</dd></div>
-<div><dt>Backup day</dt><dd>{e(t['backup'])}</dd></div>
+{f"<div><dt>Budget</dt><dd>{e(t['budget'])}</dd></div>" if t["backup"] else f'<div class="wide"><dt>Budget</dt><dd>{e(t["budget"])}</dd></div>'}{f"""
+<div><dt>Backup day</dt><dd>{e(t['backup'])}</dd></div>""" if t["backup"] else ""}
 </dl>
 {bookbox(t)}
 <nav class="jump"><a href="#plan">Plan</a>{'<a href="#route">Route</a>' if t["slug"] in ROUTES else ""}<a href="#events">Events</a><a href="#food">Food</a><a href="#costs">Costs</a><a href="#tips">Tips</a></nav>
@@ -414,7 +414,7 @@ def index():
 <div class="tcimg">{img(t.get('page_hero', t['hero']))}</div>
 <div class="tcbody"><p class="eyebrow">{e(t['date'])} · {e(t['budget'])}</p><h2>{e(t['name'])} <span class="ja">{e(t['ja'])}</span></h2><p>{e(t['tagline'])}</p>
 <ul class="hl">{hl}</ul>
-<p class="meta">Leave {e(t['leave'])} · Backup {e(t['backup'])}</p>
+<p class="meta">Leave {e(t['leave'])}{" · Backup " + e(t['backup']) if t['backup'] else ""}</p>
 <p class="credit">Photo: {e(i['author'])}, {e(i['lic'])}</p></div></a>""")
     tobook = []
     for t in TS:
@@ -722,6 +722,7 @@ background:rgba(250,249,245,.92);backdrop-filter:blur(12px);-webkit-backdrop-fil
 .stats div{padding:.8rem 1rem;border-bottom:1px solid var(--line)}
 .stats div:nth-child(odd){border-right:1px solid var(--line)}
 .stats div:nth-last-child(-n+2){border-bottom:0}
+.stats .wide{grid-column:span 2;border-right:0;border-top:1px solid var(--line);margin-top:-1px}
 .stats dt{font-size:.75rem;color:var(--mute)}
 .stats dd{margin:.15rem 0 0;font-size:.95rem;font-weight:500;line-height:1.35}
 
@@ -863,7 +864,7 @@ background:rgba(250,249,245,.92);backdrop-filter:blur(12px);-webkit-backdrop-fil
 
 @media (min-width:720px){
 .stats{grid-template-columns:repeat(4,1fr)}
-.stats div{border-bottom:0;border-right:1px solid var(--line)}.stats div:last-child{border-right:0}
+.stats div{border-bottom:0;border-right:1px solid var(--line)}.stats div:last-child{border-right:0}.stats .wide{border-top:0;margin-top:0}
 .cards{grid-template-columns:1fr 1fr}
 .cal{grid-template-columns:repeat(10,1fr)}
 .foods{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));overflow:visible;margin:0;padding:0}

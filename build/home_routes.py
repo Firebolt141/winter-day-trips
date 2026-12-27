@@ -127,15 +127,13 @@ EDITS = {
         "10:00": ("09:21", "Trains to Ashikagashi", "茗荷谷→池袋→赤羽→久喜→館林→足利市",
                   "Marunouchi line 9:21 to Ikebukuro, JR Saikyo line 9:30 to Akabane, JR Utsunomiya line 9:46 to Kuki, Tobu 10:38 to Tatebayashi, then on to Ashikagashi at 11:26. No seat fees. Faster: the Tobu Ryomo limited express from Kita-Senju at 9:53 reaches Ashikagashi at 11:00 for ¥1,250 more.",
                   "足利市駅", G),
-        "11:50": ("11:30", "Walk across the Watarase river", "渡良瀬橋", "10 min from Tobu Ashikagashi into the old town.", "渡良瀬橋", G),
+        "11:50": ("11:30", "Ashikagashi 11:30 → Plaza Hamada 11:42", "足利市駅→中橋3連アーチ→プラザハマダ", "Cross the river on the footbridge.",
+                  "https://www.google.com/maps/dir/?api=1&origin=足利市駅&destination=プラザハマダ 足利&travelmode=walking", G),
         "18:45": ("18:47", "JR home via Oyama", "両毛線→小山→宇都宮線→東京→茗荷谷",
                   "Ryomo line from Ashikaga Flower Park 18:47 to Oyama (19:23). Utsunomiya line 19:34, change at Oku to the 20:48 for Tokyo (21:00), then the Marunouchi line at 21:09, Myogadani 21:21.",
                   "あしかがフラワーパーク駅", G),
     },
-    text_replace={"On the Dec 26 backup you can go in.": "On the Sun Dec 27 backup you can go in."},
     watch_replace={
-        "Ashikaga Gakko is closed Dec 29 to 31, and two good restaurants close on Tuesdays. The Sat Dec 26 backup gets both.":
-        "Ashikaga Gakko is closed Dec 29 to 31, and two good restaurants close on Tuesdays. The Sun Dec 27 backup gets both.",
         "The return fare and time via Oyama are estimates. Check Jorudan or Navitime for the exact connection.":
         "Ryomo line trains run 30 to 60 min apart. If you miss the 18:47, check the next one before you leave the park.",
     },
@@ -214,7 +212,7 @@ LEGS_HOME = {
     ("nikko", "05:39"): ("train", "26 min, 2 changes", "¥464"),
     ("nikko", "20:40"): ("train", "24 min, 2 changes", "¥464"),
     ("ashikaga", "09:21"): ("train", "2h05, 4 changes", "¥1,515"),
-    ("ashikaga", "11:30"): ("walk", "10 min", "Free"),
+    ("ashikaga", "11:30"): ("walk", "about 12 min", "Free"),
     ("ashikaga", "18:47"): ("train", "2h34, 3 changes", "¥2,268"),
     ("kamakura-enoshima", "07:35"): ("train", "1h31, 2 changes", "¥377 + Freepass ¥1,640"),
     ("kamakura-enoshima", "09:20"): ("train", "about 33 min", "In Freepass"),

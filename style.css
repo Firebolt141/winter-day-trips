@@ -40,6 +40,7 @@ background:rgba(250,249,245,.92);backdrop-filter:blur(12px);-webkit-backdrop-fil
 .stats div{padding:.8rem 1rem;border-bottom:1px solid var(--line)}
 .stats div:nth-child(odd){border-right:1px solid var(--line)}
 .stats div:nth-last-child(-n+2){border-bottom:0}
+.stats .wide{grid-column:span 2;border-right:0;border-top:1px solid var(--line);margin-top:-1px}
 .stats dt{font-size:.75rem;color:var(--mute)}
 .stats dd{margin:.15rem 0 0;font-size:.95rem;font-weight:500;line-height:1.35}
 
@@ -181,7 +182,7 @@ background:rgba(250,249,245,.92);backdrop-filter:blur(12px);-webkit-backdrop-fil
 
 @media (min-width:720px){
 .stats{grid-template-columns:repeat(4,1fr)}
-.stats div{border-bottom:0;border-right:1px solid var(--line)}.stats div:last-child{border-right:0}
+.stats div{border-bottom:0;border-right:1px solid var(--line)}.stats div:last-child{border-right:0}.stats .wide{border-top:0;margin-top:0}
 .cards{grid-template-columns:1fr 1fr}
 .cal{grid-template-columns:repeat(10,1fr)}
 .foods{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));overflow:visible;margin:0;padding:0}
