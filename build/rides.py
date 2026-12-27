@@ -93,7 +93,7 @@ CSS = r"""
 .plat.ask{background:#fff;color:#6b5a2e;border:1px dashed #b9a46a}
 .rline,.rnote{margin:.25rem 0 0;font-size:.82rem;color:var(--mute)}
 .rnote{color:#5a564d}
-.pts{margin:.5rem 0 0;padding-left:1.05rem;font-size:.92rem;color:#4a4740}
+.pts{list-style:disc;margin:.5rem 0 0;padding-left:1.05rem;font-size:.92rem;color:#4a4740}
 .pts li{margin:.28rem 0;padding-left:.1rem}.pts li::marker{color:var(--c)}
 .pts b{font-weight:600;color:var(--ink)}
 .legbox .pts{font-size:.88rem;color:#5a564d}
