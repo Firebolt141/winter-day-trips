@@ -14,6 +14,17 @@ LINES = {
     "TS": ("sq", "#0f6cc3", "TS", "Tobu limited express"),
     "TN": ("sq", "#d9660a", "TN", "Tobu limited express"),
     "BUS": ("bus", "#2b2a27", "", "Tobu Bus"),
+    "JA": ("sq", "#00ac9a", "JA", "JR Saikyo Line"),
+    "JU": ("sq", "#f68b1e", "JU", "JR Utsunomiya Line"),
+    "JY": ("sq", "#80c241", "JY", "JR Yamanote Line"),
+    "JO": ("sq", "#0070b9", "JO", "JR Sobu rapid line"),
+    "RYO": ("sq", "#e0b400", "JR", "JR Ryomo Line"),
+    "UCH": ("sq", "#00a7db", "JR", "JR Uchibo Line"),
+    "TI": ("sq", "#ed1a3d", "TI", "Tobu Isesaki Line"),
+    "TJ": ("sq", "#004098", "TJ", "Tobu Tojo Line"),
+    "OH": ("sq", "#2288cc", "OH", "Odakyu Line"),
+    "OE": ("sq", "#2288cc", "OE", "Odakyu Enoshima Line"),
+    "EN": ("sq", "#00723c", "EN", "Enoden 江ノ電"),
 }
 BUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a2 2 0 0 1 2 2v12a2 2 0 0 1-1 1.7V20a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-1.3A2 2 0 0 1 4 17V5a2 2 0 0 1 2-2zm0 3v6h12V6zm1.5 8a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zm9 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6z"/></svg>'
 WALK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="4" r="2"/><path d="M12 7.2 8.6 9v4h1.9v-2.8l1-.5L9.8 16 7 20.6l1.7 1.1 3-5 .7-2.6 2.2 2.4.8 5.1 2-.3-.9-5.8-2.4-2.7.6-2.6c.9 1 2.1 1.6 3.4 1.7V10c-1.1-.1-2-.7-2.5-1.6l-.8-1c-.5-.5-1.5-.7-2.8-.2z"/></svg>'

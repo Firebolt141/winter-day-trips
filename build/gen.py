@@ -54,7 +54,7 @@ LEGS = {
     ("nikko", "18:41"): ("train", "1h54", "Booked, ¥1,850 + ¥1,400 fare"),
     ("ashikaga", "10:00"): ("train", "1h46", "¥1,000"),
     ("ashikaga", "11:50"): ("walk", "10 min", "Free"),
-    ("ashikaga", "15:30"): ("train", "Short ride", ""),
+    ("ashikaga", "15:30"): ("train", "6 min", ""),
     ("ashikaga", "18:45"): ("train", "About 2h", "≈ ¥1,500–2,000"),
     ("kamakura-enoshima", "08:00"): ("train", "1h", "Freepass ¥1,640"),
     ("kamakura-enoshima", "09:10"): ("train", "30 min", "In Freepass"),
@@ -198,7 +198,10 @@ def leg(t, step):
 
 
 def body_text(t, tm, detail):
-    return points_html(t["slug"], tm, detail) if t["slug"] in SLUGS else f"<p>{e(detail)}</p>"
+    if t["slug"] not in SLUGS:
+        return f"<p>{e(detail)}</p>"
+    rs = RIDES.get((t["slug"], tm))
+    return (rides_html(rs) if rs else "") + points_html(t["slug"], tm, detail)
 
 
 def stop(t, step):
@@ -385,7 +388,7 @@ def trip_page(t, prev, nxt):
 <p class="pager">{prevlink}<a href="/">All trips</a></p>
 </div>
 </main>"""
-    return page(f"{t['name']} {t.get('kind', 'day trip').lower()} · {t['date']}", body, t["tagline"], t["slug"], col, hero["src"], t.get("foot_note", CHECKED))
+    return page(f"{t['name']} {t.get('kind', 'day trip').lower()} · {t['date']}", body, t["tagline"], t["slug"], col, hero["src"], t.get("foot_note") or CHECKED + ride_data.FOOT.get(t["slug"], ""))
 
 
 def index():

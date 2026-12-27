@@ -142,12 +142,12 @@ EDITS = {
 ),
 
 "kamakura-enoshima": dict(
-    retime={"09:10": "09:15"},
+    retime={"09:10": "09:20", "09:45": "10:00", "10:30": "10:40"},
     leave="7:35 from Myogadani", home="21:20 at Myogadani", budget="about ¥7,300",
     budget_add=[("Myogadani to Shinjuku and back (Metro and JR, not in the Freepass)", "¥754")],
     replace={
-        "08:00": ("07:35", "To Shinjuku, then Odakyu to Fujisawa", "茗荷谷→池袋→新宿→相模大野→藤沢",
-                  "Marunouchi line 7:35 to Ikebukuro, JR Saikyo line 7:45, Shinjuku 7:51. Odakyu rapid express 8:01, change at Sagami-Ono to the 8:44 for Fujisawa, in at 9:06. Buy the Enoshima-Kamakura Freepass (¥1,640) in EMot or at Shinjuku before the 8:01.",
+        "08:00": ("07:35", "To Shinjuku, then Odakyu to Fujisawa", "茗荷谷→池袋→新宿→藤沢",
+                  "Marunouchi line 7:35 to Ikebukuro, JR Saikyo line 7:45, Shinjuku 7:51. Odakyu rapid express 8:10, no change, Fujisawa 9:06. Buy the Enoshima-Kamakura Freepass (¥1,640) in EMot or at Shinjuku before the 8:10.",
                   "新宿駅 小田急線", G),
         "18:30": ("18:30", "Dinner by the bridge", "片瀬江ノ島",
                   "Back at Tobiccho or on the bridge street. Or stay for midnight hatsumode at Hachimangu if you're ready for big crowds and a late night.",
@@ -216,8 +216,8 @@ LEGS_HOME = {
     ("ashikaga", "09:21"): ("train", "2h05, 4 changes", "¥1,515"),
     ("ashikaga", "11:30"): ("walk", "10 min", "Free"),
     ("ashikaga", "18:47"): ("train", "2h34, 3 changes", "¥2,268"),
-    ("kamakura-enoshima", "07:35"): ("train", "1h31, 3 changes", "¥377 + Freepass ¥1,640"),
-    ("kamakura-enoshima", "09:15"): ("train", "30 min", "In Freepass"),
+    ("kamakura-enoshima", "07:35"): ("train", "1h31, 2 changes", "¥377 + Freepass ¥1,640"),
+    ("kamakura-enoshima", "09:20"): ("train", "about 33 min", "In Freepass"),
     ("kamakura-enoshima", "19:36"): ("train", "1h44, 3 changes", "In Freepass + ¥377"),
     ("nokogiri", "06:34"): ("train", "11 min", "¥178"),
     ("nokogiri", "06:51"): ("train", "2h19, 2 changes", "¥2,090"),

@@ -93,3 +93,117 @@ POINTS.update({(N, k): v for k, v in {
     "18:41": ["Car 4, seat 1C, booked and paid, ¥1,850.", "Tap in with your IC card for the ¥1,400 base fare.", "It arrives at platform 3 in Asakusa."],
     "20:40": ["You have 5 minutes to change at Asakusa."],
 }.items()})
+
+
+# ---------------------------------------------------------------- Shared by the next four trips
+IKE, TOK, SHJ = ("Ikebukuro", "池袋"), ("Tokyo", "東京"), ("Shinjuku", "新宿")
+TIKE = ("Tobu Ikebukuro", "東武池袋")
+M_IKE, M_OGI = ("Ikebukuro-bound", "池袋行"), ("Ogikubo-bound", "荻窪行")
+RECHECK = " Trains, directions and platforms on this page were checked again on Dec 27 against the railways' own timetables and station guides."
+FOOT = {s: RECHECK for s in ("ashikaga", "kamakura-enoshima", "nokogiri", "kawagoe")}
+
+# ---------------------------------------------------------------- Ashikaga, Tue Dec 29 (weekday timetables)
+S = "ashikaga"
+SLUGS.add(S)
+AKA, KUKI, TATE, ASHI = ("Akabane", "赤羽"), ("Kuki", "久喜"), ("Tatebayashi", "館林"), ("Ashikagashi", "足利市")
+JASH, FLOW, OYA, OKU = ("Ashikaga", "足利"), ("Ashikaga Flower Park", "あしかがフラワーパーク"), ("Oyama", "小山"), ("Oku", "尾久")
+RIDES.update({
+    (S, "09:21"): [
+        ride("M", "9:21", MYO, IKE, "9:26", M_IKE, "Platform 2", "23"),
+        ride("JA", "9:30", IKE, AKA, "9:39", ("Kawagoe-bound", "川越行"), "Platform 4", "12", "Only about 4 minutes to change at Ikebukuro. It gets in at platform 8.", name="JR Saikyo Line, commuter rapid 通勤快速"),
+        ride("JU", "9:46", AKA, KUKI, "10:26", ("Koganei-bound", "小金井行"), "Platform 4", "04"),
+        ride("TI", "10:38", KUKI, TATE, "about 11:07", ("Tatebayashi-bound", "館林行"), "Platform 1 or 2: check the board", "02", name="Tobu Isesaki Line, section semi-express 区間準急"),
+        ride("TI", "11:09", TATE, ASHI, "11:26", ("Ota-bound", "太田行"), "Platform 3", "10", "About 2 minutes to change, so sit near a door."),
+    ],
+    (S, "15:30"): [ride("RYO", "15:43", JASH, FLOW, "15:49", ("Oyama-bound", "小山行"), "Platform 1")],
+    (S, "18:47"): [
+        ride("RYO", "18:47", FLOW, OYA, "19:23", ("Oyama-bound", "小山行"), "Only one platform", "", "It gets in at platform 8."),
+        ride("JU", "19:34", OYA, OKU, "20:44", ("Ueno-bound", "上野行"), "Platform 12 or 13: check the board"),
+        ride("JU", "20:48", OKU, TOK, "21:00", ("Ito-bound", "伊東行"), "Platform 1", "03", "It gets in at platform 10.", name="JR Ueno-Tokyo Line"),
+        ride("M", "21:09", TOK, MYO, "21:21", M_IKE, "Platform 2", "17"),
+    ],
+})
+POINTS.update({(S, k): v for k, v in {
+    "09:21": ["No seat fees on any of these.",
+              "Marunouchi Line trains run every few minutes, so an earlier one makes Ikebukuro easier.",
+              "Faster: the Tobu Ryomo limited express leaves Kita-Senju (北千住) at 9:53 and reaches Ashikagashi at 11:00, for ¥1,250 more."],
+    "15:30": ["Walk to JR Ashikaga (足利), not Tobu's Ashikagashi (足利市).",
+              "If you miss it, the next ones are 16:16 and 16:56.", "The park gate is 3 minutes from the station."],
+    "18:47": ["Trains from the park run 30 to 60 minutes apart, so aim for this one."],
+}.items()})
+
+# ---------------------------------------------------------------- Kamakura and Enoshima, Thu Dec 31 (Saturday and holiday timetables)
+# The 8:10 from Shinjuku is the same rapid express as the 8:44 from Sagami-Ono, so no change is needed there.
+S = "kamakura-enoshima"
+SLUGS.add(S)
+FUJ, HASE, KAM, ENO, KAT = ("Fujisawa", "藤沢"), ("Hase", "長谷"), ("Kamakura", "鎌倉"), ("Enoshima", "江ノ島"), ("Katase-Enoshima", "片瀬江ノ島")
+RIDES.update({
+    (S, "07:35"): [
+        ride("M", "7:35", MYO, IKE, "7:40", M_IKE, "Platform 2", "23"),
+        ride("JA", "7:45", IKE, SHJ, "7:51", ("Ebina-bound", "海老名行"), "Platform 1", "12", "It gets in at platform 2. Follow the Odakyu Line signs."),
+        ride("OH", "8:10", SHJ, FUJ, "9:06", ("Fujisawa-bound", "藤沢行"), "Platform 4 or 5: check the board", "01", name="Odakyu Line, rapid express 快速急行"),
+    ],
+    (S, "09:20"): [at(ride("EN", "9:20", FUJ, HASE, "about 9:53", ("Kamakura-bound", "鎌倉行"), "Only one track", "01"), "江ノ電藤沢駅", "江ノ電長谷駅")],
+    (S, "11:30"): [at(ride("EN", "11:31", HASE, KAM, "11:36", ("Kamakura-bound", "鎌倉行"), "Platform 2", "12"), "江ノ電長谷駅", "江ノ電鎌倉駅")],
+    (S, "13:00"): [at(ride("EN", "13:04", KAM, ENO, "about 13:30", ("Fujisawa-bound", "藤沢行"), "Platform 3", "15", "On busy days trains can also leave from platform 5."), "江ノ電鎌倉駅", "江ノ電江ノ島駅")],
+    (S, "19:36"): [
+        ride("OE", "19:36", KAT, FUJ, "19:43", ("Fujisawa-bound", "藤沢行"), "Platform: check the board", "16", name="Odakyu Enoshima Line, local 各駅停車"),
+        ride("OE", "19:56", FUJ, SHJ, "20:54", ("Shinjuku-bound", "新宿行"), "Platform 1", "13", name="Odakyu Line, rapid express 快速急行"),
+        ride("JY", "20:59", SHJ, IKE, "about 21:08", ("For Ikebukuro and Ueno", "池袋・上野方面"), "Platform 15", "17"),
+        ride("M", "21:15", IKE, MYO, "21:20", ("Ogikubo or Shinjuku-bound", "荻窪・新宿方面"), "Platform 1 or 2: check the board", "25"),
+    ],
+})
+POINTS.update({(S, k): v for k, v in {
+    "07:35": ["Buy the Enoshima-Kamakura Freepass (¥1,640) in EMot or at Shinjuku before the 8:10. You have 19 minutes there.",
+              "Take the 8:10 for Fujisawa, not the 8:01, which goes to Odawara."],
+    "09:20": ["Unlimited rides on the pass, along the coast.", "Trains leave every 14 minutes. The next one is 9:34.",
+              "These are Enoden's usual times. I found no notice for Dec 31, so check the board."],
+    "11:30": ["Use the Kamakura-side gate at Hase. The two platforms aren't joined inside.", "If you miss it, the next one is 11:45.",
+              "Street snacks along Komachi-dori on the way to the shrine."],
+    "13:00": ["Then a 15 min walk over the bridge to the island.", "Trains leave every 14 minutes. The next one is 13:18."],
+    "19:36": ["Changes at Fujisawa, Shinjuku and Ikebukuro.", "If you miss it, the 19:47 gets you to the 20:15 rapid express at Fujisawa."],
+}.items()})
+
+# ---------------------------------------------------------------- Nokogiriyama, Fri Jan 1 (Saturday and holiday timetables)
+S = "nokogiri"
+SLUGS.add(S)
+HCH, MIN, KANA, KIM = ("Hon-Chiba", "本千葉"), ("Kazusa-Minato", "上総湊"), ("Hamakanaya", "浜金谷"), ("Kimitsu", "君津")
+RIDES.update({
+    (S, "06:34"): [ride("M", "6:34", MYO, TOK, "6:45", M_OGI, "Platform 1", "23")],
+    (S, "06:51"): [
+        ride("JO", "6:51", TOK, HCH, "7:40", ("Kimitsu-bound", "君津行"), "Sobu underground platform 3", "19", "Stay on past Chiba (千葉)."),
+        ride("UCH", "7:53", HCH, MIN, "8:58", ("Kazusa-Minato-bound", "上総湊行"), "Platform 1", "", "It gets in at platform 2."),
+        ride("UCH", "9:00", MIN, KANA, "9:10", ("Awa-Kamogawa-bound", "安房鴨川行"), "Platform 1", "", "Only 2 minutes to change, so sit near a door."),
+    ],
+    (S, "15:08"): [
+        ride("UCH", "15:08", KANA, KIM, "15:36", ("Kisarazu-bound", "木更津行"), "Platform 2", "", "It gets in at platform 2."),
+        ride("JO", "15:39", KIM, TOK, "17:12", ("Kurihama-bound", "久里浜行"), "Platform 3", "", "It starts here, so you should get a seat.", name="JR Uchibo and Sobu rapid line"),
+        ride("M", "17:17", TOK, MYO, "17:28", M_IKE, "Platform 2", "17"),
+    ],
+})
+POINTS.update({(S, k): v for k, v in {
+    "06:34": ["You have 6 minutes at Tokyo, and the Sobu platforms are deep underground.",
+              "Safer: the 6:28 from Myogadani gives you 6 more minutes.", "After the 6:51, the next train is too late for the 7:53."],
+    "06:51": ["No limited express runs on Jan 1, so there are no seat fees."],
+    "15:08": ["If you miss it, the next one is 16:01, also bound for Kisarazu.", "The 15:39 gets in at Sobu underground platform 1. If the 17:17 is too tight, the next Marunouchi Line trains follow within minutes."],
+}.items()})
+
+# ---------------------------------------------------------------- Kawagoe, Sun Jan 3 (Saturday and holiday timetables)
+S = "kawagoe"
+SLUGS.add(S)
+KAW, KSHI = ("Kawagoe", "川越"), ("Kawagoe-shi", "川越市")
+RIDES.update({
+    (S, "07:48"): [
+        ride("M", "7:48", MYO, IKE, "7:53", M_IKE, "Platform 2", "23"),
+        ride("TJ", "8:00", TIKE, KAW, "8:27", ("Ogawamachi-bound", "小川町行"), "Platform 2", "01", name="Tobu Tojo Line, rapid express 快速急行"),
+    ],
+    (S, "16:08"): [
+        ride("TJ", "16:18", KSHI, TIKE, "16:49", ("Ikebukuro-bound", "池袋行"), "Platform 3 or 4: check the board", "22", name="Tobu Tojo Line, Kawagoe Tokkyu 川越特急"),
+        ride("M", "16:53", IKE, MYO, "16:58", ("Ogikubo or Shinjuku-bound", "荻窪・新宿方面"), "Platform 1 or 2: check the board", "25"),
+    ],
+})
+POINTS.update({(S, k): v for k, v in {
+    "07:48": ["No seat fee."],
+    "08:40": ["Tobu's extra Jan 3 buses go to Kitain-mae (喜多院前).", "On foot it's about 20 minutes from Hon-Kawagoe."],
+    "16:08": ["First, about 10 minutes on foot from Hon-Kawagoe to Kawagoe-shi station.", "The Kawagoe Tokkyu has no seat fee."],
+}.items()})
