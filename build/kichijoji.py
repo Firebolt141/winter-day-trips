@@ -36,9 +36,9 @@ PH.update({k: _entry(f, c) for k, (f, c) in {
     "kj_modeoff": ("Mode_off_sakurashinmachi_branch_shop_tokyo_2014.jpg", "A used clothes shop elsewhere in Tokyo, 2014. Not TreFacStyle"),
     "kj_parco": ("Kichijoji_Parco_April2017.jpg", "Kichijoji PARCO, April 2017"),
     "kj_nanban": ("Chicken_nanban_jetalone_in_Tsukishima,_Tokyo.jpg", "Chicken nanban with tartar sauce"),
-    "kj_saba": ("Japanese_Saba_Fish_dish.jpg", "Grilled mackerel (saba)"),
+    "kj_saba": ("Japanese_Saba_Fish_dish.jpg", "A set meal with grilled mackerel (saba)"),
     "kj_nw": ("TokyoMetro-F11-Nishi-waseda-station-entrance-1.jpg", "Exit 1 of Nishi-Waseda station, June 2008"),
-    "kj_lamb": ("Genghis_Khan_dish.jpg", "Jingisukan: lamb and vegetables on a domed grill"),
+    "kj_lamb": ("Genghis_Khan_dish.jpg", "Raw lamb and vegetables for jingisukan"),
     "kj_lamb2": ("Matsuo_Jingisukan.jpg", "Jingisukan in Hokkaido, April 2018"),
 }.items()})
 PLACE.update({"kj_parco", "kj_nw"})
