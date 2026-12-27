@@ -134,7 +134,7 @@ POINTS.update({(S, k): v for k, v in {
     "18:30": [("Eat", "Jingisukan: lamb and vegetables on a hot grill, plus lamb chops and lamb shabu-shabu."),
               ("Cost", "About ¥5,500 a head on average."),
               ("Open", "11:45 to 22:30 on the 30th, last day before New Year, confirmed on its own site."),
-              ("Table", "Dinner reservations are recommended. If nobody has booked yet, do it soon."),
+              ("Table", "Booked for 18:30."),
               ("Pay", "Cards and PayPay are listed."),
               ("Wear", "Something washable, because you'll smell of the grill. Leave the new clothes at home.")],
     "21:05": ["Leave the restaurant by about 20:50.",
@@ -150,7 +150,7 @@ SHOTS = {
     "18:30": ["kj_lamb", "kj_lamb2", "kj_nw"],
 }
 BOOK[S] = [
-    ("Dinner table, if it isn't booked yet", "advisable", "Dinner reservations are recommended at Hitsuji no Lodge. Its site takes them by phone or through Tabelog, and Hot Pepper takes them online."),
+    ("Dinner at Hitsuji no Lodge", "booked", "The table is booked for 18:30 on Wed Dec 30."),
     ("Shops, lunch and trains", "none", "Nothing to book. Tap in with Suica or PASMO."),
 ]
 
@@ -174,6 +174,7 @@ def apply(trips, stop_map, legs):
         budget="about ¥8,400 + shopping", leave="9:40 from Myogadani", home="21:25, or later",
         checked="Dec 27, 2026",
         foot_note="Trains, shop hours and prices were checked on Dec 27, 2026, for Dec 30. Check your train app and the shops' own pages on the day.",
+        booked_on="Dec 27",
         plan_note="Trains are for Dec 30, when JR and Tokyo Metro both run their holiday timetables. Read on Yahoo! Transit on Dec 27. Walking times are estimates.",
         why_title="How the day works",
         why=("MUJI comes first, right as it opens and before the crowds. The used clothes shops around the corner open at 11:00 and 12:00. "

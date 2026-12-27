@@ -439,7 +439,7 @@ def index():
 <figure class="heroimg">{img('hakone_torii', eager=True)}<figcaption>{e(hero['cap'])}. {credit(hero)}</figcaption></figure>
 <section><h2>Your break at a glance</h2><div class="cal">{''.join(cal)}</div>
 <p class="note">Free days double as backup dates if the weather turns.</p></section>
-<section class="book home-book" id="booked"><h2>Already booked</h2><p class="note">Added Dec 14, 16 and 24. Booking codes stay in your mail, not on this page.</p><ul class="tobook">{''.join(booked)}</ul></section>
+<section class="book home-book" id="booked"><h2>Already booked</h2><p class="note">Added Dec 14, 16, 24 and 27. Booking codes stay in your mail, not on this page.</p><ul class="tobook">{''.join(booked)}</ul></section>
 {('<section class="book home-book"><h2>Worth booking ahead</h2><p class="note">Everything else is buy-on-the-day. Each trip page has the full list.</p><ul class="tobook">' + ''.join(tobook) + '</ul></section>') if tobook else '<p class="note">Nothing else needs booking ahead. Every other ticket is bought on the day, and each trip page says so.</p>'}
 <section class="cards">{''.join(cards)}</section>
 <a class="rollcta" href="/roll.html"><span class="minidie" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
