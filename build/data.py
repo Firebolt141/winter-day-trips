@@ -282,7 +282,7 @@ dict(
     weather="North Kanto winters are dry and windy. After dark it drops to around 0°C, and you'll stand outside for 2 to 3 hours. Warm coat, hat, gloves, hand warmers.",
 ),
 dict(
-    slug="kamakura-enoshima", order=5, name="Kamakura + Enoshima", ja="鎌倉・江の島", date="Thu Dec 31", backup="Sun Dec 27",
+    slug="kamakura-enoshima", order=5, name="Kamakura + Enoshima", ja="鎌倉・江の島", date="Thu Dec 31", backup="",
     tagline="The Great Buddha and seaside temples, then sunset and lights on Enoshima on New Year's Eve.",
     hero="kamakura_daibutsu", gallery=["enoshima_candle", "kamakura_hachimangu"],
     budget="about ¥6,500", budget_lines=[
