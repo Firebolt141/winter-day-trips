@@ -198,6 +198,21 @@ background:rgba(250,249,245,.92);backdrop-filter:blur(12px);-webkit-backdrop-fil
 .opts tbody th{font-weight:600}
 .planb.option summary{font-size:1.02rem}
 .optstatus{margin:.7rem 0 .3rem;font-weight:500}
+.shotcard{display:block!important}
+.shotcard figure{margin:0}
+.shotcard img{display:block;width:100%;object-fit:cover;background:var(--soft)}
+.shotlead img{aspect-ratio:3/2}
+.shotcard figcaption{font-size:.74rem;line-height:1.4;color:#4a4740;padding:.4rem .1rem 0}
+.shotlead figcaption{padding:.45rem 1rem 0}
+.shotcard figcaption span{display:block;font-size:.66rem;color:var(--mute)}
+.shotcard figcaption a{color:var(--mute)}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:.8rem .6rem;padding:.2rem 1rem 1rem}
+.shots img{aspect-ratio:4/3;border-radius:8px}
+.shots figure:last-child:nth-child(odd){grid-column:1/-1}
+.shots figure:last-child:nth-child(odd) img{aspect-ratio:16/9}
+.phototip{background:var(--soft);border-radius:8px;padding:.6rem .75rem;font-size:.86rem!important}
+.phototip b{display:block;font-size:.74rem;color:var(--c);font-weight:600;margin-bottom:.1rem}
+@media (min-width:720px){.shots{grid-template-columns:repeat(3,1fr)}.shots figure:last-child:nth-child(odd){grid-column:auto}.shots figure:last-child:nth-child(odd) img{aspect-ratio:4/3}}
 
 /* Roll page */
 .rollhead{padding:2.2rem 0 1.2rem}

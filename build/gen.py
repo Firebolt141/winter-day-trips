@@ -183,6 +183,9 @@ def stop(t, step):
     jah = f'<span class="ja">{e(ja)}</span>' if ja else ""
     k = STOP.get(t["slug"], {}).get(tm)
     pic, cr = "", ""
+    shots = t.get("shots", {}).get(tm)
+    if shots:
+        return shotstop(t, step, lab, jah, shots)
     if k:
         i = ph(k)
         pic = f'<div class="stimg">{img(k)}</div>'
@@ -192,7 +195,25 @@ def stop(t, step):
 <span class="kind">{lab}</span><h3>{e(title)}</h3>{jah}<p>{e(detail)}</p>{mapbtn(mq, "Photos on Google Maps")}{cr}</div></div></li>"""
 
 
+def shotstop(t, step, lab, jah, shots):
+    # A stop with several photos: one large, the rest in a grid, each with its own caption and credit.
+    tm, title, ja, detail, mq, kind = step
+
+    def fig(k):
+        i = ph(k)
+        note = " Not a photo of this restaurant." if kind == "eat" and k not in PLACE else ""
+        return f'<figure>{img(k)}<figcaption>{e(i["cap"])}.{note} <span>{credit(i)}</span></figcaption></figure>'
+    tip = t.get("phototips", {}).get(tm)
+    tiph = f'<p class="phototip"><b>Photo tip</b> {e(tip)}</p>' if tip else ""
+    rest = "".join(fig(k) for k in shots[1:])
+    grid = f'<div class="shots">{rest}</div>' if rest else ""
+    return f"""<li class="stop {kind}"><time>{e(tm)}</time><div class="stopcard shotcard"><div class="shotlead">{fig(shots[0])}</div><div class="stbody">
+<span class="kind">{lab}</span><h3>{e(title)}</h3>{jah}<p>{e(detail)}</p>{tiph}{mapbtn(mq, "Photos on Google Maps")}</div>{grid}</div></li>"""
+
+
 def highlights(t, n=3):
+    if t.get("highlights"):
+        return t["highlights"][:n]
     out = []
     for s in t["timeline"]:
         if s[5] == "see":
@@ -392,7 +413,7 @@ def index():
 <header class="intro"><p class="eyebrow">Dec 20, 2026 to Jan 3, 2027</p>
 <h1>Seven winter day trips from Tokyo</h1>
 <p class="lede">On a budget, back home every night. Hour-by-hour plans with trains, fares, food and festivals.</p>
-<p class="herostats"><span><b>7</b> trips</span><span><b>~¥61,000</b> in total</span><span><b>1</b> rest day</span></p></header>
+<p class="herostats"><span><b>7</b> trips</span><span><b>~¥69,000</b> in total</span><span><b>1</b> rest day</span></p></header>
 <figure class="heroimg">{img('hakone_torii', eager=True)}<figcaption>{e(hero['cap'])}. {credit(hero)}</figcaption></figure>
 <section><h2>Your break at a glance</h2><div class="cal">{''.join(cal)}</div>
 <p class="note">Free days double as backup dates if the weather turns.</p></section>
@@ -419,6 +440,10 @@ def used_stop_photos():
     keys = []
     for s in [t["slug"] for t in TS]:
         for k in list(STOP.get(s, {}).values()) + FOOD.get(s, []):
+            if k in PH and k not in keys:
+                keys.append(k)
+    for t in TS:
+        for k in [k for v in t.get("shots", {}).values() for k in v]:
             if k in PH and k not in keys:
                 keys.append(k)
     return keys
@@ -552,6 +577,21 @@ ROLL_CSS = r"""
 .opts tbody th{font-weight:600}
 .planb.option summary{font-size:1.02rem}
 .optstatus{margin:.7rem 0 .3rem;font-weight:500}
+.shotcard{display:block!important}
+.shotcard figure{margin:0}
+.shotcard img{display:block;width:100%;object-fit:cover;background:var(--soft)}
+.shotlead img{aspect-ratio:3/2}
+.shotcard figcaption{font-size:.74rem;line-height:1.4;color:#4a4740;padding:.4rem .1rem 0}
+.shotlead figcaption{padding:.45rem 1rem 0}
+.shotcard figcaption span{display:block;font-size:.66rem;color:var(--mute)}
+.shotcard figcaption a{color:var(--mute)}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:.8rem .6rem;padding:.2rem 1rem 1rem}
+.shots img{aspect-ratio:4/3;border-radius:8px}
+.shots figure:last-child:nth-child(odd){grid-column:1/-1}
+.shots figure:last-child:nth-child(odd) img{aspect-ratio:16/9}
+.phototip{background:var(--soft);border-radius:8px;padding:.6rem .75rem;font-size:.86rem!important}
+.phototip b{display:block;font-size:.74rem;color:var(--c);font-weight:600;margin-bottom:.1rem}
+@media (min-width:720px){.shots{grid-template-columns:repeat(3,1fr)}.shots figure:last-child:nth-child(odd){grid-column:auto}.shots figure:last-child:nth-child(odd) img{aspect-ratio:4/3}}
 
 /* Roll page */
 .rollhead{padding:2.2rem 0 1.2rem}
