@@ -116,6 +116,9 @@ def mapbtn(q, label="Map"):
     return f'<a class="mapbtn" href="{maplink(q)}" target="_blank" rel="noopener">{ICON_MAP}{label}</a>' if q else ""
 
 
+NODATE = "Date not set"  # a plan kept for later: no calendar day, listed last
+
+
 def daynum(t):
     # "Fri Dec 25" -> ("Fri", "Dec", "25")
     return t["date"].split()
@@ -139,7 +142,7 @@ def daynav(cur):
         wd, mo, d = daynum(t)
         col, short = THEME[t["slug"]]
         on = ' aria-current="page" class="on"' if cur == t["slug"] else ""
-        chips.append(f'<a href="/{t["slug"]}.html" style="--c:{col}"{on}><b>{mo} {d}</b><span>{short}</span></a>')
+        chips.append(f'<a href="/{t["slug"]}.html" style="--c:{col}"{on}><b>{"Saved" if t["date"] == NODATE else f"{mo} {d}"}</b><span>{short}</span></a>')
     home = ' aria-current="page" class="on"' if cur == "home" else ""
     roll = ' aria-current="page" class="on"' if cur == "roll" else ""
     return (f'<nav class="daynav" aria-label="Trips"><a href="/"{home} style="--c:#2b2a27">'
@@ -438,7 +441,7 @@ def index():
 <header class="intro"><p class="eyebrow">Dec 20, 2026 to Jan 3, 2027</p>
 <h1>Seven winter day trips and a shopping day</h1>
 <p class="lede">On a budget, back home every night. Hour-by-hour plans with trains, fares, food and festivals.</p>
-<p class="herostats"><span><b>7</b> trips</span><span><b>1</b> shopping day</span><span><b>~¥76,000</b> in total</span></p></header>
+<p class="herostats"><span><b>6</b> trips</span><span><b>1</b> shopping day</span><span><b>~¥68,000</b> in total</span><span><b>1</b> saved for later</span></p></header>
 <figure class="heroimg">{img('hakone_torii', eager=True)}<figcaption>{e(hero['cap'])}. {credit(hero)}</figcaption></figure>
 <section><h2>Your break at a glance</h2><div class="cal">{''.join(cal)}</div>
 <p class="note">Free days double as backup dates if the weather turns.</p></section>
@@ -877,9 +880,11 @@ background:rgba(250,249,245,.92);backdrop-filter:blur(12px);-webkit-backdrop-fil
 """
 
 os.makedirs(OUT, exist_ok=True)
-for k, t in enumerate(TS):
+DATED = [t for t in TS if t["date"] != NODATE]
+for t in TS:
+    k = DATED.index(t) if t in DATED else None
     with open(os.path.join(OUT, t["slug"] + ".html"), "w") as f:
-        f.write(trip_page(t, TS[k - 1] if k else None, TS[k + 1] if k + 1 < len(TS) else None))
+        f.write(trip_page(t, DATED[k - 1] if k else None, DATED[k + 1] if k is not None and k + 1 < len(DATED) else None))
 open(os.path.join(OUT, "index.html"), "w").write(index())
 open(os.path.join(OUT, "credits.html"), "w").write(credits())
 open(os.path.join(OUT, "roll.html"), "w").write(roll_page())

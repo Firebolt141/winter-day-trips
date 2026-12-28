@@ -102,7 +102,7 @@ M_IKE, M_OGI = ("Ikebukuro-bound", "池袋行"), ("Ogikubo-bound", "荻窪行")
 RECHECK = " Trains, directions and platforms on this page were checked again on Dec 27 against the railways' own timetables and station guides."
 FOOT = {s: RECHECK for s in ("ashikaga", "kamakura-enoshima", "nokogiri", "kawagoe")}
 
-# ---------------------------------------------------------------- Ashikaga, Tue Dec 29 (weekday timetables)
+# ---------------------------------------------------------------- Ashikaga, no date set (times checked for Tue Dec 29 2026, weekday timetables)
 S = "ashikaga"
 SLUGS.add(S)
 AKA, KUKI, TATE, ASHI = ("Akabane", "赤羽"), ("Kuki", "久喜"), ("Tatebayashi", "館林"), ("Ashikagashi", "足利市")
@@ -130,9 +130,8 @@ POINTS.update({(S, k): v for k, v in {
     "11:30": ["Cross the river on Nakabashi's three-arch footbridge (中橋3連アーチ). The road bridge beside it is closed for rebuilding.",
               "The path from the station changed with the works, so follow the signs to 3連アーチ."],
     "12:00": [("Eat", "Watarase Bridge curry (渡良瀬橋カレー), about ¥850: rice shaped like the bridge, with two curries you pick from chicken, keema, beef and pork."),
-              ("Open", "Tuesdays 11:00 to 18:30."),
-              ("Not confirmed", "Dec 29. It closes over New Year, and two winters ago that began on Dec 30."),
-              ("Backup", "Kakita Shokudo (かきた食堂), about 8 minutes' walk west, for katsudon or omelette rice. Tuesday lunch is 11:30 to 14:00.")],
+              ("Open", "11:00 to 18:30, closed Mondays, Wednesdays and over New Year."),
+              ("Backup", "Kakita Shokudo (かきた食堂), about 8 minutes' walk west, for katsudon or omelette rice. Lunch is 11:30 to 14:00, closed Thursdays.")],
     "15:30": ["Walk to JR Ashikaga (足利), not Tobu's Ashikagashi (足利市).",
               "If you miss it, the next ones are 16:16 and 16:56.", "The park gate is 3 minutes from the station."],
     "18:47": ["Trains from the park run 30 to 60 minutes apart, so aim for this one."],

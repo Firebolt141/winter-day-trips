@@ -235,7 +235,7 @@ dict(
     weather="Town highs around 3°C, lows around −5°C. Lake Chuzenji is colder still. Thermal layers, gloves, hat and grippy shoes.",
 ),
 dict(
-    slug="ashikaga", order=4, name="Ashikaga", ja="足利", date="Tue Dec 29", backup="",
+    slug="ashikaga", order=8, name="Ashikaga", ja="足利", date="Date not set", backup="",
     tagline="A National Treasure temple by day, then one of Japan's biggest light shows at Ashikaga Flower Park.",
     hero="ashikaga_flower", gallery=["ashikaga_bannaji"],
     budget="about ¥7,000", budget_lines=[
@@ -245,18 +245,19 @@ dict(
         ("Food and sweets", "¥2,500"),
     ],
     leave="10:00 from Asakusa", home="about 21:00",
-    why="The Flower Park lights are open every night except Dec 31. A late start suits the evening light show.",
+    why_title="Saved for a day not decided yet",
+    why="The train times and opening hours here were checked for Tue, Dec 29, 2026, so they need a fresh check for a new date. The Flower Park lights run to Feb 14, 2027, closed only on Dec 31.",
     events=[
         "Hikari no Hana no Niwa (Garden of Flowers of Light) runs Oct 17, 2026 to Feb 14, 2027, closed only Dec 31. 25th anniversary edition with the light wisteria, a Flower Road and a 21 m tree (Christmas pieces may come down after Dec 25).",
         "Until Jan 3 the park opens at 15:30 and lights come on about 16:30. It closes 21:00 on weekdays, 21:30 on weekends and holidays.",
-        "Ashikaga Gakko (Japan's oldest school) is closed Dec 29 to 31, so you see it from outside.",
+        "Ashikaga Gakko (Japan's oldest school) is closed Dec 29 to 31. On another date, check whether you can go in.",
     ],
     timeline=[
         ("10:00", "Tobu from Asakusa to Ashikagashi", "東武 浅草→足利市", "About 1h46 with express and local trains, ¥1,000. The limited express Ryomo to Ota adds about ¥1,250 and is only slightly faster.", "浅草駅 東武", "go"),
         ("11:50", "Walk across the Watarase river", "渡良瀬橋", "10 min from Tobu Ashikagashi into the old town.", "渡良瀬橋", "go"),
         ("12:00", "Watarase Bridge curry at Plaza Hamada", "渡良瀬橋カレー プラザハマダ", "Two curries on one plate with the rice shaped like the bridge.", "プラザハマダ 足利", "eat"),
         ("13:00", "Bannaji Temple", "鑁阿寺", "The Ashikaga clan's former residence, with a moat and a National Treasure main hall. Grounds free, 9:00 to 16:00.", "鑁阿寺", "see"),
-        ("13:45", "Ashikaga Gakko (outside only today)", "足利学校", "Closed Dec 29 to 31. See the gate from outside.", "足利学校", "see"),
+        ("13:45", "Ashikaga Gakko", "足利学校", "Japan's oldest school. Closed Dec 29 to 31, so check whether it's open on your date.", "足利学校", "see"),
         ("14:15", "Orihime Shrine", "織姫神社", "229 steps up to a red shrine with views over the town. Free (not checked for year-end).", "織姫神社", "see"),
         ("15:00", "Sweets stop", "香雲堂本店", "Koin monaka wafers, a local classic. 9:00 to 17:45, open daily.", "香雲堂本店", "eat"),
         ("15:30", "JR Ryomo Line to Ashikaga Flower Park", "JR両毛線 足利→あしかがフラワーパーク", "Walk to JR Ashikaga station, then a short ride. The park gate is 3 min from the station. Trains can be 30 to 60 min apart, so check the next one.", "あしかがフラワーパーク駅", "go"),
@@ -265,17 +266,17 @@ dict(
     ],
     sights=[
         ("Bannaji", "9:00 to 16:00", "Grounds free"),
-        ("Ashikaga Gakko", "Closed Dec 29 to 31", "Outside only"),
+        ("Ashikaga Gakko", "Closed Dec 29 to 31", "Not checked for other dates"),
         ("Ashikaga Flower Park illumination", "15:30 to 21:00 (lights from about 16:30)", "¥1,500 (may vary)"),
     ],
     food=[
-        ("Cafe Labo. Hamada, in Plaza Hamada", "プラザハマダ", "On the main street, about 12 min from Ashikagashi", "Lunch pick. Watarase Bridge curry with two curries, about ¥850. Omelette rice (オムライス) about ¥850.", "Tuesdays 11:00 to 18:30, last order 18:00. Dec 29 not confirmed", "プラザハマダ 足利"),
-        ("Kakita Shokudo", "かきた食堂", "About 8 min walk west of Plaza Hamada", "Backup. Half katsudon with ramen about ¥1,100, omelette rice about ¥900.", "Tuesday lunch 11:30 to 14:00. Dec 29 not confirmed", "かきた食堂 足利"),
+        ("Cafe Labo. Hamada, in Plaza Hamada", "プラザハマダ", "On the main street, about 12 min from Ashikagashi", "Lunch pick. Watarase Bridge curry with two curries, about ¥850. Omelette rice (オムライス) about ¥850.", "11:00 to 18:30, last order 18:00, closed Mon and Wed", "プラザハマダ 足利"),
+        ("Kakita Shokudo", "かきた食堂", "About 8 min walk west of Plaza Hamada", "Backup. Half katsudon with ramen about ¥1,100, omelette rice about ¥900.", "Lunch 11:30 to 14:00, closed Thu", "かきた食堂 足利"),
         ("Kouundo, main shop", "香雲堂本店", "Old town", "Koin monaka sweet wafers.", "9:00 to 17:45, open daily", "香雲堂本店"),
         ("Potato yakisoba", "ポテト入り焼きそば", "Around town", "Ashikaga's cheap local snack: fried noodles with potato chunks.", "Varies", "足利 ポテト入り焼きそば"),
     ],
     watch=[
-        "I couldn't confirm either lunch place's hours for Dec 29. Both normally open on Tuesdays. If both are shut, try Seika (清華 本店), a small Chinese diner between them that takes cash only.",
+        "On a Monday or Wednesday, Plaza Hamada is shut, so have lunch at Kakita Shokudo. Seika (清華 本店), a small Chinese diner between them, takes cash only and closes on Wednesdays.",
         "The ride home is busy at closing time. Leaving around 18:45 to 19:30 avoids most of it.",
         "The return fare and time via Oyama are estimates. Check Jorudan or Navitime for the exact connection.",
     ],
