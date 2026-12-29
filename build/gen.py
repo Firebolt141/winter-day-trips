@@ -32,6 +32,7 @@ THEME = {
     "kamakura-enoshima": ("#47687f", "Kamakura"),
     "nokogiri": ("#a4742a", "Nokogiri"),
     "kawagoe": ("#8c5a3e", "Kawagoe"),
+    "nagoya": ("#7a4a78", "Nagoya"),
 }
 
 MODE = {"bike": "E-bike", "taxi": "Taxi", "car": "Stable's car", "train": "Train", "bus": "Bus", "boat": "Boat", "cable": "Cable car", "walk": "Walk", "ticket": "Ticket"}
@@ -78,6 +79,8 @@ LEGS = {
 
 import kichijoji
 kichijoji.apply(TRIPS, STOP, LEGS)
+import nagoya
+nagoya.apply(TRIPS, STOP, LEGS)
 import home_routes
 home_routes.apply(TRIPS, STOP, LEGS)
 home_routes.apply_v2(TRIPS, STOP, LEGS)
@@ -398,7 +401,7 @@ def index():
     hero = IMG["hakone_torii"]
     bydate = {daynum(t)[1] + " " + daynum(t)[2]: t for t in TS}
     days = [("Fri", "Dec", "25"), ("Sat", "Dec", "26"), ("Sun", "Dec", "27"), ("Mon", "Dec", "28"), ("Tue", "Dec", "29"),
-            ("Wed", "Dec", "30"), ("Thu", "Dec", "31"), ("Fri", "Jan", "1"), ("Sat", "Jan", "2"), ("Sun", "Jan", "3")]
+            ("Wed", "Dec", "30"), ("Thu", "Dec", "31"), ("Fri", "Jan", "1"), ("Sat", "Jan", "2"), ("Sun", "Jan", "3"), ("Mon", "Jan", "4")]
     cal = [f'<a class="day trip movie" href="#booked" style="--c:#9a3b2f"><small>Sun</small><b>20</b><span>Movie</span></a>',
            '<div class="day gap" aria-hidden="true"><span>…</span></div>']
     for wd, mo, d in days:
@@ -438,10 +441,10 @@ def index():
     booked.insert(0, f'<li style="--c:#9a3b2f"><a href="{e(mv["map"])}" target="_blank" rel="noopener"><b>{e(mv["title"])} · {e(mv["date"])}</b><span>{e(mv["when"])}, {e(mv["where"])}. {e(mv["seat"])}. {e(mv["how"])}</span></a></li>')
     body = f"""<main class="home">
 <div class="wrap">
-<header class="intro"><p class="eyebrow">Dec 20, 2026 to Jan 3, 2027</p>
-<h1>Seven winter day trips and a shopping day</h1>
-<p class="lede">On a budget, back home every night. Hour-by-hour plans with trains, fares, food and festivals.</p>
-<p class="herostats"><span><b>6</b> trips</span><span><b>1</b> shopping day</span><span><b>~¥68,000</b> in total</span><span><b>1</b> saved for later</span></p></header>
+<header class="intro"><p class="eyebrow">Dec 20, 2026 to Jan 4, 2027</p>
+<h1>Eight winter day trips and a shopping day</h1>
+<p class="lede">Back home every night. Hour-by-hour plans with trains, fares, food and festivals.</p>
+<p class="herostats"><span><b>7</b> trips</span><span><b>1</b> shopping day</span><span><b>~¥107,000</b> in total</span><span><b>1</b> saved for later</span></p></header>
 <figure class="heroimg">{img('hakone_torii', eager=True)}<figcaption>{e(hero['cap'])}. {credit(hero)}</figcaption></figure>
 <section><h2>Your break at a glance</h2><div class="cal">{''.join(cal)}</div>
 <p class="note">Free days double as backup dates if the weather turns.</p></section>
@@ -459,8 +462,8 @@ def index():
 </dl></section>
 </div>
 </main>"""
-    return page("Seven winter day trips from Tokyo", body,
-                "Hour-by-hour winter day trips from Tokyo: Hakone, Manazuru and Hakone-Yumoto, Nikko, Ashikaga, Kamakura and Enoshima, Nokogiriyama, Kawagoe.",
+    return page("Eight winter day trips from Tokyo", body,
+                "Hour-by-hour winter day trips from Tokyo: Hakone, Manazuru and Hakone-Yumoto, Nikko, Ashikaga, Kamakura and Enoshima, Nokogiriyama, Kawagoe, Nagoya.",
                 "home", ACCENT, hero["src"])
 
 
@@ -890,7 +893,7 @@ open(os.path.join(OUT, "credits.html"), "w").write(credits())
 open(os.path.join(OUT, "roll.html"), "w").write(roll_page())
 open(os.path.join(OUT, "style.css"), "w").write(CSS.strip() + "\n" + ROLL_CSS.strip() + "\n" + rides.CSS.strip() + "\n")
 open(os.path.join(OUT, "README.md"), "w").write(
-    "# Winter day trips from Tokyo\n\nStatic site: seven hour-by-hour winter day trips (Dec 25, 2026 to Jan 3, 2027). "
+    "# Winter day trips from Tokyo\n\nStatic site: eight hour-by-hour winter day trips (Dec 25, 2026 to Jan 4, 2027). "
     "Plain HTML and CSS, no build step on Vercel.\n\nTo regenerate: `python3 build/gen.py .`\n\n"
     "Photos are hotlinked from Wikimedia Commons; credits are on credits.html.\n")
 import ja
