@@ -12,6 +12,7 @@ LINES.setdefault("SK", ("sq", "#0072ba", "新", "Tokaido Shinkansen"))
 LINES.setdefault("NH", ("sq", "#c8102e", "NH", "Meitetsu Nagoya Line"))
 LINES.setdefault("NM", ("ring", "#8d6bb0", "M", "Meijo Line"))
 LINES.setdefault("NT", ("ring", "#0089c4", "T", "Tsurumai Line"))
+LINES.setdefault("NBUS", ("bus", "#c8102e", "", "Meitetsu Bus and Mie Kotsu"))
 LINES.setdefault("NHI", ("ring", "#e0a800", "H", "Higashiyama Line"))
 
 # file: (author, licence, width). Read from the Commons API on Dec 30 2026.
@@ -27,15 +28,14 @@ stops.LIC.update({
     "Hitsumabushi_(22669421028).jpg": ("Jun Seita", "CC BY 2.0", 2447),
     "Hitsumabushi1.jpg": ("Kanesue", "CC BY 2.0", 4032),
     "Hitsumabushi_2.JPG": ("Banku", "CC BY-SA 3.0", 2048),
-    "Ōsu_Kannon_(Naka-ku,_Nagoya)_VLux5_hdsr_102.jpg": ("Hyppolyte de Saint-Rambert", "CC BY 4.0", 4251),
     "Ōsu_Kannon_(Naka-ku,_Nagoya)_VLux5_hdsr_d03.jpg": ("Hyppolyte de Saint-Rambert", "CC BY 4.0", 4864),
     "Ōsu_Kannon_(Naka-ku,_Nagoya)_VLux5_hdsr_p04.jpg": ("Hyppolyte de Saint-Rambert", "CC BY 4.0", 4864),
-    "大須商店街IMG_20220316_161800_03.jpg": ("経済特区", "CC BY-SA 4.0", 3840),
+    "大須商店街のアーケードの一部_20200920_01.jpg": ("経済特区", "CC BY-SA 4.0", 1280),
     "大須商店街の門松IMG_20220107_HDR_01.jpg": ("経済特区", "CC BY-SA 4.0", 2160),
     "大須_万松寺通り_(52208005883).jpg": ("m-louis .®", "CC BY-SA 2.0", 8017),
     "Mitarashi_dango_001.jpg": ("Ocdp", "CC0", 4288),
     "CodazziUiro1.jpg": ("小太刀", "CC BY-SA 3.0", 650),
-    "Tenmusu_Senju_Kita_20161107.jpg": ("円周率３パーセント", "CC BY-SA 4.0", 5472),
+    "Tenmusu_by_m-louis_in_Aichi.jpg": ("m-louis", "CC BY-SA 2.0", 2272),
     "Nabana_no_Sato_Illumination.jpg": ("Hustvedt", "CC BY-SA 3.0", 3008),
     "Nabana_no_Sato_Chapel_Illumination.jpg": ("Hustvedt", "CC BY-SA 3.0", 3008),
     "Nabana_no_Sato_Island_Fuji_Illumination.jpg": ("Hustvedt", "CC BY-SA 3.0", 1769),
@@ -59,15 +59,14 @@ PH.update({k: _entry(f, c) for k, (f, c) in {
     "ng_hitsu": ("Hitsumabushi_(22669421028).jpg", "Hitsumabushi, November 2015"),
     "ng_hitsu2": ("Hitsumabushi1.jpg", "Hitsumabushi, October 2020"),
     "ng_hitsu3": ("Hitsumabushi_2.JPG", "Hitsumabushi, May 2010"),
-    "ng_osu": ("Ōsu_Kannon_(Naka-ku,_Nagoya)_VLux5_hdsr_102.jpg", "Osu Kannon, May 2025"),
-    "ng_osu2": ("Ōsu_Kannon_(Naka-ku,_Nagoya)_VLux5_hdsr_d03.jpg", "Osu Kannon, April 2025"),
-    "ng_osu3": ("Ōsu_Kannon_(Naka-ku,_Nagoya)_VLux5_hdsr_p04.jpg", "Osu Kannon, April 2025"),
-    "ng_arcade": ("大須商店街IMG_20220316_161800_03.jpg", "Osu shopping street, March 2022"),
+    "ng_osu2": ("Ōsu_Kannon_(Naka-ku,_Nagoya)_VLux5_hdsr_d03.jpg", "The gate at Osu Kannon, April 2025"),
+    "ng_osu3": ("Ōsu_Kannon_(Naka-ku,_Nagoya)_VLux5_hdsr_p04.jpg", "Pigeons on the temple roof, April 2025"),
+    "ng_arcade": ("大須商店街のアーケードの一部_20200920_01.jpg", "An Osu arcade, September 2020"),
     "ng_arcade_ny": ("大須商店街の門松IMG_20220107_HDR_01.jpg", "New Year pine decorations in the Osu arcade, January 7, 2022"),
     "ng_banshoji": ("大須_万松寺通り_(52208005883).jpg", "Banshoji-dori in the evening, March 2022"),
     "ng_dango": ("Mitarashi_dango_001.jpg", "Mitarashi dango"),
     "ng_uiro": ("CodazziUiro1.jpg", "Uiro, Nagoya's steamed rice cake"),
-    "ng_tenmusu": ("Tenmusu_Senju_Kita_20161107.jpg", "Tenmusu, rice balls with a prawn tempura inside, November 2016"),
+    "ng_tenmusu": ("Tenmusu_by_m-louis_in_Aichi.jpg", "Tenmusu, rice balls with a prawn tempura inside"),
     "ng_lights": ("Nabana_no_Sato_Illumination.jpg", "Nabana no Sato's lights in an earlier season"),
     "ng_chapel": ("Nabana_no_Sato_Chapel_Illumination.jpg", "The chapel and its lit trees in an earlier season"),
     "ng_fuji": ("Nabana_no_Sato_Island_Fuji_Illumination.jpg", "The Island Fuji viewing ride at night, in an earlier season"),
@@ -142,8 +141,8 @@ RIDES.update({
         ride("NT", "14:43", OSK, FUS, "14:44", ("Kami-Otai-bound", "上小田井行"), "Platform 2", "", "One stop. Then 8 min to change."),
         ride("NHI", "14:52", FUS, NGO, "14:55", ("Takabata-bound", "高畑行"), "Platform 2"),
     ],
-    (S, "15:20"): [mp(ride("BUS", "15:20", BC, NAB, "15:55", ("Nabana no Sato, Nagashima Onsen", "なばなの里・長島温泉方面"), "4F, stop 22", "", "No bookings and no standing. Tap Suica when you board.", "Meitetsu Bus and Mie Kotsu"), MBC, "なばなの里")],
-    (S, "18:35"): [mp(ride("BUS", "18:35", NAB, BC, "19:15", ("Nagoya, Meitetsu Bus Center", "名古屋 名鉄バスセンター行"), "Stop 1", "", "", "Meitetsu Bus and Mie Kotsu"), "なばなの里", MBC)],
+    (S, "15:20"): [mp(ride("NBUS", "15:20", BC, NAB, "15:55", ("Nabana no Sato, Nagashima Onsen", "なばなの里・長島温泉方面"), "4F, stop 22", "", "No bookings and no standing. Tap Suica when you board.", "Meitetsu Bus and Mie Kotsu"), MBC, "なばなの里")],
+    (S, "18:35"): [mp(ride("NBUS", "18:35", NAB, BC, "19:15", ("Nagoya, Meitetsu Bus Center", "名古屋 名鉄バスセンター行"), "Stop 1", "", "", "Meitetsu Bus and Mie Kotsu"), "なばなの里", MBC)],
     (S, "20:33"): [ride("SK", "20:33", NGO, TYO, "22:09", ("Tokyo-bound", "東京行"), "Platform 15", "", "Arrives on platform 18.", "Nozomi 494 のぞみ494号")],
     (S, "22:21"): [ride("M", "22:21", TYO, MYO, "22:33", ("Ikebukuro-bound", "池袋行"), "Platform 2", "17", "Six stops.")],
 })
@@ -208,15 +207,14 @@ POINTS.update({(S, k): v for k, v in {
     "22:21": ["You have 12 minutes to change."],
 }.items()})
 SHOTS = {
-    "08:21": ["ng_shinkansen"],
     "10:35": ["ng_atsuta", "ng_atsuta_dec", "ng_atsuta_jan", "ng_atsuta2", "ng_atsuta_dec2"],
     "11:15": ["ng_kishimen"],
     "11:50": ["ng_hitsu2", "ng_hitsu", "ng_hitsu3"],
-    "13:10": ["ng_arcade", "ng_banshoji", "ng_arcade_ny"],
+    "13:10": ["ng_banshoji", "ng_arcade", "ng_arcade_ny"],
     "14:05": ["ng_dango", "ng_uiro", "ng_tenmusu"],
-    "14:20": ["ng_osu", "ng_osu2", "ng_osu3"],
+    "14:20": ["ng_osu2", "ng_osu3"],
     "16:00": ["ng_bath"],
-    "17:00": ["ng_lights", "ng_tunnel", "ng_chapel", "ng_reflect", "ng_park", "ng_begonia", "ng_fuji"],
+    "17:00": ["ng_tunnel", "ng_lights", "ng_chapel", "ng_reflect", "ng_park", "ng_begonia", "ng_fuji"],
     "19:25": ["ng_ebi", "ng_ebi2"],
 }
 TIPS = {
@@ -235,7 +233,7 @@ BOOK[S] = [
 def apply(trips, stop_map, legs):
     for key, f, cap in (("ng_hero", "Nabana_no_Sato_(Winter_Illumination),_Kuwana,_Mie,_Japan,_HDR,_panorama,_night_shoot_-_panoramio.jpg", "Nabana no Sato's winter lights in an earlier season, March 2013"),
                         ("ng_atsutabig", "Atsuta_Shrine.jpg", "Atsuta Shrine, April 2019"),
-                        ("ng_osubig", "Ōsu_Kannon_(Naka-ku,_Nagoya)_VLux5_hdsr_102.jpg", "Osu Kannon, May 2025")):
+                        ("ng_trainbig", "Shinkansen_N700S_series_photographed_at_Higashi-Tagonoura_with_Mount_Fuji_in_the_background,_10_April_2023.jpg", "An N700S Shinkansen passing Mt. Fuji, April 2023")):
         big = _entry(f, cap)
         big["src"] = big["src"].replace("/500px-", "/960px-")
         IMG[key] = big
@@ -246,7 +244,7 @@ def apply(trips, stop_map, legs):
     trips.append(dict(
         slug=S, order=7.5, name="Nagoya", ja="名古屋", date="Mon Jan 4", backup="", kind="Day trip",
         tagline="Shinkansen out, New Year at Atsuta Shrine, Nagoya's eel, old arcades, then an onsen and a park full of lights.",
-        hero="ng_hero", gallery=["ng_atsutabig", "ng_osubig"], shots=SHOTS, phototips=TIPS, timeline=STEPS,
+        hero="ng_hero", gallery=["ng_atsutabig", "ng_trainbig"], shots=SHOTS, phototips=TIPS, timeline=STEPS,
         highlights=["Atsuta Shrine and eel lunch", "Osu arcades", "Onsen, then the winter lights"],
         budget="about ¥38,500", leave="7:50 from Myogadani", home="22:33 at Myogadani",
         checked="Dec 30, 2026",
