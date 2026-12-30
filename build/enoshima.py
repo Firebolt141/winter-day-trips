@@ -109,8 +109,8 @@ PTS = {
     "12:00": [("Show", "Wave, about 15 minutes, at the Dolphin Show Stadium."),
               ("Seats", "Be there 10 to 15 minutes early for a good seat. The front rows can get splashed."),
               ("Other times", "13:30 and 14:45. There's also one at 10:30, too early for you.")],
-    "12:45": [("Fish time", "About 10 minutes at the Sagami Bay tank, with the aquarium's divers."),
-              ("Then", "Penguins, sea turtles and the touch pools at your own pace. Leave about 13:15.")],
+    "12:45": [("Fish time", "About 10 minutes at the Sagami Bay tank, with the aquarium's staff."),
+              ("Then", "Penguins and sea turtles at your own pace. Leave about 13:15.")],
     "13:15": ["Along the beach road and over Enoshima Benten Bridge to the island.", "Windy on the bridge, so zip up."],
     "13:35": [("Eat", "Shirasu-don, a rice bowl of baby sardines. Boiled kama-age shirasu is the warm one."),
               ("Cost", "About ¥1,500 a head on average."),
@@ -166,7 +166,7 @@ def apply(trips, stop_map, legs):
     order = t["order"]
     t.clear()
     t.update(dict(
-        slug=S, order=order, name="Enoshima Aquarium", ja="新江ノ島水族館", date="Thu Dec 31", backup="None", kind="Aquarium day",
+        slug=S, order=order, name="Enoshima Aquarium", ja="新江ノ島水族館", date="Thu Dec 31", backup="None", kind="Day by the sea",
         tagline="Jellyfish, a diving show and the noon dolphin show, then shirasu on Enoshima and home by 17:20.",
         hero="eno_hero", gallery=["eno_jelly_big", "eno_tank_big"], shots=SHOTS, timeline=STEPS,
         highlights=["Jellyfish projection", "Noon dolphin show", "Shirasu lunch on Enoshima"],
