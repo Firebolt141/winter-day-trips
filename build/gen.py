@@ -428,7 +428,7 @@ def trip_page(t, prev, nxt):
                          f'<p class="optstatus">{e(o["status"])}</p>{extra}<ol class="tl">{ost}</ol></details>')
     pb = ""
     for b in (t.get("plans") or ([t["plan_b"]] if t.get("plan_b") else [])):
-        rows = "".join(f'<li class="stop see"><time>{e(a)}</time><div class="stopcard"><div class="stbody"><h3>{e(c)}</h3>' + (f'<p>{e(dd)}</p>' if dd else '') + '</div></div></li>' for a, c, dd in b["steps"])
+        rows = "".join(f'<li class="stop see"><time>{e(a)}</time><div class="stopcard"><div class="stbody"><h3>{e(c)}</h3>' + (f'<p>{e(dd)}</p>' if dd else '') + (f'<p><a href="{e(ml[0])}" target="_blank" rel="noopener">Map</a></p>' if ml else '') + '</div></div></li>' for a, c, dd, *ml in b["steps"])
         pb += f'<details class="planb"><summary>{e(b["title"])}</summary><ol class="tl">{rows}</ol></details>'
     events = "".join(f"<li>{e(x)}</li>" for x in t["events"])
     watch = "".join(f"<li>{e(x)}</li>" for x in t["watch"])
