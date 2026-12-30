@@ -79,7 +79,10 @@ def points_html(slug, tm, text):
         ps = split_points(text)
     if not ps:
         return ""
-    li = "".join(f"<li><b>{e(p[0])}</b> {e(p[1])}</li>" if isinstance(p, tuple) else f"<li>{e(p)}</li>" for p in ps)
+    # A point is a string, (label, text), or (label, text, map link).
+    def pin(p):
+        return f' <a href="{e(p[2])}" target="_blank" rel="noopener">Map</a>' if len(p) > 2 else ""
+    li = "".join(f"<li><b>{e(p[0])}</b> {e(p[1])}{pin(p)}</li>" if isinstance(p, tuple) else f"<li>{e(p)}</li>" for p in ps)
     return f'<ul class="pts">{li}</ul>'
 
 
