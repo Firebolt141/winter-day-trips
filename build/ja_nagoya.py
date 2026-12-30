@@ -369,6 +369,9 @@ T = {
  "Nagoya forecast": "名古屋の予報",
  "Kuwana forecast": "桑名の予報",
  # Dec 31: castle in the morning, shrine together
+ "Shows": "大道芸",
+ "¥33,700 to ¥38,700": "¥33,700〜¥38,700",
+ "¥1,000 to ¥6,000": "¥1,000〜¥6,000",
  "13:20, for the 13:29 subway.": "13:29の地下鉄に乗るため、13:20まで。",
  "17:15 at the bath entrance, with dry hair and a warm hat.": "17:15にお風呂の入口で。髪を乾かして、暖かい帽子を。",
  "18:50 gets in at 19:30, and 19:05 at 19:45. Both give you more lights and still leave time for dinner.": "18:50発は19:30着、19:05発は19:45着。イルミネーションを長く楽しめて、夕食の時間もあります。",
@@ -486,7 +489,7 @@ T = {
  "Split up here": "ここで別行動",
  "Stand southeast of the palace to get its roof and the green-roofed keep in one frame.": "本丸御殿の南東側に立つと、御殿の屋根と緑の屋根の天守が一枚に収まります。",
  "Steel Dragon 2000 and the other big coasters. The after-15:00 pass is ¥4,200 at the counter, and last entry is 16:00. It's cold up there, and coasters stop in strong wind.": "スチールドラゴン2000など大型コースターがそろっています。15:00以降のパスポートは窓口で¥4,200、最終入場は16:00。上は寒く、強風だと止まります。",
- "Street performers in the Nishinomaru area, 10:00 to 16:00.": "西之丸エリアの大道芸、10:00〜16:00。",
+ "Street performers in the Nishinomaru area, 10:00 to 16:00.": "西之丸エリアで10:00〜16:00。",
  "Subway from Nagoya to Fushimi, 2 minutes, ¥210, then 5 minutes on foot": "地下鉄で名古屋から伏見まで2分、¥210。そこから徒歩5分",
  "Sunny": "晴れ",
  "Suzunami, Maguro-goya and Bincho are in the Esca mall under the Shinkansen side. Maruha is inside the JR station, by the Hirokoji exit (広小路口).": "鈴波、鮪小屋、備長は新幹線口側の地下街「エスカ」。まるは食堂はJR名古屋駅の広小路口のそば。",

@@ -191,7 +191,7 @@ POINTS.update({(S, k): v for k, v in {
               ("Missed it?", "Trains run every few minutes, and any one going this way works.")],
     "11:50": [("Cost", "¥1,000 to get in. Open 9:00 to 16:30."),
               ("Play", "Shuriken throwing, archery, ball toss, spinning tops and other New Year games, 9:00 to 16:30. Bring some cash."),
-              ("Watch", "Street performers in the Nishinomaru area, 10:00 to 16:00."),
+              ("Shows", "Street performers in the Nishinomaru area, 10:00 to 16:00."),
               ("See", "Honmaru Palace and its gold painted rooms, and the southwest turret (西南隅櫓), which only opens on special days like this. Last entry 16:00 to 16:15."),
               ("Closed", "The main keep. You see it from outside.")],
     "12:30": [("Shachi Shokudo 鯱食堂", "The festival's own stall: rice cake soup (お雑煮), grilled mochi and sweet amazake. 9:00 to 16:30.", CASTLE_L),
