@@ -496,7 +496,7 @@ def index():
 </dl></section>
 </div>
 </main>"""
-    return page("Eight winter day trips from Tokyo", body,
+    return page("Winter day trips from Tokyo", body,
                 "Hour-by-hour winter day trips from Tokyo: Hakone, Manazuru and Hakone-Yumoto, Nikko, Ashikaga, Kamakura and Enoshima, Nokogiriyama, Kawagoe, Nagoya.",
                 "home", ACCENT, hero["src"])
 
