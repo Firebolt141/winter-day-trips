@@ -204,8 +204,10 @@ TIPS = {
     "17:00": "Be at the pond by the chapel just before the lights come on, for the blue sky and the reflections. In the tunnel, hold the camera low. Tripods aren't allowed when it's crowded.",
 }
 BOOK[S] = [
-    ("Shinkansen seats, both ways", "advisable",
-     "¥11,500 each way for an ordinary reserved seat. On Dec 30 at 9:12, JR's seat page showed plenty on Nozomi 139 at 9:39 and Nozomi 494 at 20:33. Of the trains back from 20:05 to 20:50, only the 20:05 was running low."),
+    ("Main plan: reserved Nozomi, both ways", "advisable",
+     "¥11,500 each way per person, ¥23,000 for the round trip. Out: Nozomi 139, Tokyo 9:39 to Nagoya 11:15. Back: Nozomi 494, Nagoya 20:33 to Tokyo 22:09, home at 22:33. On Dec 30 at 9:12, JR's seat page showed plenty of seats on both."),
+    ("Other option: unreserved Hikari, both ways", "optional",
+     "¥10,560 each way per person, ¥21,120 for the round trip, so ¥1,880 less. Out: Hikari 637, Tokyo 9:36 to Nagoya 11:19. Back: Hikari 664, Nagoya 20:31 to Tokyo 22:18, home by about 22:45. No booking: buy the ticket on the day and queue early, because you might stand."),
     ("Dinner at Maruha Shokudo (optional)", "optional",
      "Only if you pick Maruha. The JR Nagoya Station shop takes weekday bookings by phone from 17:00. Without one, you queue."),
     ("Onsen, lights and buses", "none",
@@ -246,7 +248,6 @@ def apply(trips, stop_map, legs):
             ("", "Lunch is quick", "Take the 14:40 bus and see the Begonia Garden before your soak."),
             ("", "Rain", "The lights stay on in the rain, and the Begonia Garden and the onsen are indoors. Island Fuji stops in bad weather."),
             ("", "Home earlier", "Skip the sit-down dinner, buy tenmusu at the station and take the 20:09 or 20:20, which reach Tokyo at 21:45 and 21:57."),
-            ("", "A cheaper Shinkansen", "Hikari has unreserved cars, ¥10,560 each way instead of ¥11,500. Out: Hikari 637, Tokyo 9:36 to Nagoya 11:19. Back: Hikari 664, Nagoya 20:31 to Tokyo 22:18. You may have to stand."),
             ("", "Bus or local trains", "The 9:30 bus from Tokyo Station reaches Nagoya at 14:45, about ¥5,000 to ¥5,800 each way. Local trains are ¥6,490 and arrive at 15:43. Both cost you the shrine and lunch."),
             ("", "A bigger onsen", "Yuami no Shima (湯あみの島) at Nagashima has far more baths, 9:30 to 23:00 on Jan 4, ¥1,900 from 15:00. It's a separate site, so it costs you most of the lights."),
         ])],
