@@ -392,18 +392,20 @@ def soakbox(t):
         facts = "".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in c["facts"])
         cards += f"""<article class="food soak"><div class="fimg">{img(c["photo"])}</div><div class="fbody"><p class="verdict"><span class="sn">{n}</span><em>{e(c["verdict"])}</em></p><h3>{e(c["name"])}</h3><span class="ja">{e(c["ja"])}</span>
 <dl>{facts}</dl>{mapbtn(c["map"], "Photos on Google Maps")}<p class="phcredit">{e(i["cap"])}. {credit(i)}</p></div></article>"""
+    legend = "".join(f'<li><span class="sn{" g" if not p[0].isdigit() else ""}">{p[0]}</span><b>{e(p[1])}</b></li>' for p in s["pins"])
     data = json.dumps(s["pins"], ensure_ascii=False, separators=(",", ":"))
-    return f"""<section id="onsen"><style>.soak dl{{margin:.6rem 0 .8rem;font-size:.86rem}}.soak dl div{{padding:.4rem 0;border-top:1px solid var(--line)}}.soak dt{{font-size:.74rem;color:var(--mute)}}.soak dd{{margin:.05rem 0 0;line-height:1.4}}.soak .verdict{{display:flex;align-items:center;gap:.45rem;margin:0 0 .4rem;font-size:.8rem;font-weight:500;color:var(--c)}}.soak .verdict em{{font-style:normal}}.soak .sn{{flex:none;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--c);color:#fff;font-size:12px;font-weight:600}}.soak .mapbtn{{margin-top:auto;align-self:flex-start}}</style>
+    return f"""<section id="onsen"><style>.soak dl{{margin:.6rem 0 .8rem;font-size:.86rem}}.soak dl div{{padding:.4rem 0;border-top:1px solid var(--line)}}.soak dt{{font-size:.74rem;color:var(--mute)}}.soak dd{{margin:.05rem 0 0;line-height:1.4}}.soak .verdict{{display:flex;align-items:center;gap:.45rem;margin:0 0 .4rem;font-size:.8rem;font-weight:500;color:var(--c)}}.soak .verdict em{{font-style:normal}}.maplegend{{list-style:none;margin:-.3rem 0 1.1rem;padding:0;display:flex;flex-wrap:wrap;gap:.45rem .9rem;font-size:.84rem}}.maplegend li{{display:flex;align-items:center;gap:.35rem}}.maplegend b{{font-weight:500}}.sn.g{{background:#5c5a54!important}}.sn{{flex:none;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--c);color:#fff;font-size:12px;font-weight:600}}.soak .mapbtn{{margin-top:auto;align-self:flex-start}}</style>
 <h2>{e(s["title"])}</h2><p class="note">{e(s["note"])}</p>
 <div id="soakmap" class="routemap" role="img" aria-label="{e(s["maplabel"])}"></div>
+<ul class="maplegend">{legend}</ul>
 <div class="foods">{cards}</div>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>(function(){{var d={data};if(!window.L)return;
 var m=L.map('soakmap',{{scrollWheelZoom:false,zoomControl:false}});L.control.zoom({{position:'topright'}}).addTo(m);
 L.tileLayer('https://tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png',{{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}}).addTo(m);
-var all=[];d.forEach(function(p){{var g=isNaN(p[0]);L.marker([p[2],p[3]],{{icon:L.divIcon({{className:'rpin',html:'<span'+(g?' style="background:#5c5a54"':'')+'>'+p[0]+'</span>',iconSize:[26,26],iconAnchor:[13,13]}})}}).bindTooltip(p[1],{{permanent:true,direction:p[4],offset:[p[4]=='left'?-12:p[4]=='right'?12:0,p[4]=='top'?-12:p[4]=='bottom'?12:0]}}).addTo(m);all.push([p[2],p[3]]);}});
-m.fitBounds(all,{{padding:[46,46]}});}})();</script></section>"""
+var all=[];d.forEach(function(p){{var g=isNaN(p[0]);L.marker([p[2],p[3]],{{icon:L.divIcon({{className:'rpin',html:'<span'+(g?' style="background:#5c5a54"':'')+'>'+p[0]+'</span>',iconSize:[26,26],iconAnchor:[13,13]}})}}).bindTooltip(p[1]).addTo(m);all.push([p[2],p[3]]);}});
+m.fitBounds(all,{{padding:[18,18]}});}})();</script></section>"""
 
 
 def trip_page(t, prev, nxt):

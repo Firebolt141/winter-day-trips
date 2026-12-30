@@ -275,10 +275,10 @@ SOAKS = dict(
             ("Getting there", "Kintetsu Nagoya 15:07 → Kintetsu Kanie 15:14, ¥300, then about 7 minutes by taxi"),
             ("Your day", "No lights and no Nabana ticket. Dinner and the 20:33 train are easy")]),
     ],
-    pins=[["1", "Sato no Yu + lights", 35.0806813, 136.7043514, "right"], ["2", "Urban Quar", 35.1518106, 136.9083408, "left"],
-          ["3", "Crown Hotel", 35.1664931, 136.8939695, "right"], ["4", "Yuami no Shima", 35.0264693, 136.7279166, "right"],
-          ["5", "Owari Onsen", 35.1336109, 136.7769908, "bottom"], ["N", "Nagoya Station", 35.170694, 136.881637, "left"],
-          ["A", "Atsuta Shrine", 35.1266916, 136.9086904, "left"]],
+    pins=[["1", "Sato no Yu + lights", 35.0806813, 136.7043514], ["2", "Urban Quar", 35.1518106, 136.9083408],
+          ["3", "Crown Hotel", 35.1664931, 136.8939695], ["4", "Yuami no Shima", 35.0264693, 136.7279166],
+          ["5", "Owari Onsen", 35.1336109, 136.7769908], ["N", "Nagoya Station", 35.170694, 136.881637],
+          ["A", "Atsuta Shrine", 35.1266916, 136.9086904]],
 )
 WEATHER = dict(
     title="Weather on Jan 4",
