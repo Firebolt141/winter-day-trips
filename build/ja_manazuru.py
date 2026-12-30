@@ -23,6 +23,7 @@ T = {
  "Kichijoji": "吉祥寺",
  "Dec 31": "12/31",
  "Kamakura": "鎌倉",
+ "Enoshima": "江の島水族館",
  "Jan 1": "1/1",
  "Nokogiri": "鋸山",
  "Jan 3": "1/3", "Jan 4": "1/4",

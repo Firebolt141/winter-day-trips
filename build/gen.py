@@ -29,7 +29,7 @@ THEME = {
     "nikko": ("#a9503a", "Nikko"),
     "ashikaga": ("#7a5876", "Ashikaga"),
     "kichijoji": ("#8a6a2f", "Kichijoji"),
-    "kamakura-enoshima": ("#47687f", "Kamakura"),
+    "kamakura-enoshima": ("#47687f", "Enoshima"),
     "nokogiri": ("#a4742a", "Nokogiri"),
     "kawagoe": ("#8c5a3e", "Kawagoe"),
     "nagoya": ("#7a4a78", "Nagoya"),
@@ -95,6 +95,8 @@ TS = sorted(TRIPS, key=lambda t: t["order"])
 import rides
 from rides import RIDES, SLUGS, rides_html, points_html
 import ride_data
+import enoshima
+enoshima.apply(TRIPS, STOP, LEGS)
 
 ICON_MAP = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>')
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
@@ -529,7 +531,7 @@ def index():
 <a class="rollcta" href="/roll.html"><span class="minidie" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
 <span><b>Feeling spontaneous?</b><br>Roll the dice for a day trip or overnight idea that fits what's on any date or week of the year.</span></a>
 <section><h2>For every trip</h2><dl class="essentials">
-<div><dt>Paying</dt><dd>A Suica or PASMO card covers every train and most buses. Day passes (Hakone, Enoshima-Kamakura, Nikko bus) are bought separately.</dd></div>
+<div><dt>Paying</dt><dd>A Suica or PASMO card covers every train and most buses. Day passes (Hakone, Nikko bus) are bought separately.</dd></div>
 <div><dt>New Year</dt><dd>From about Dec 30 to Jan 3 many lines run holiday timetables, and some shops close or shorten hours.</dd></div>
 <div><dt>Weather</dt><dd>Late December looks mild, with near-normal or above-normal rain. Sunset is about 16:30 to 16:40.</dd></div>
 <div><dt>Packing</dt><dd>Warm layers, gloves, hat, hand warmers, a small towel, a power bank and shoes with grip (Nikko can be icy, and Nokogiriyama is all stone steps).</dd></div>
@@ -538,7 +540,7 @@ def index():
 </div>
 </main>"""
     return page("Winter day trips from Tokyo", body,
-                "Hour-by-hour winter day trips from Tokyo: Hakone, Manazuru and Hakone-Yumoto, Nikko, Ashikaga, Kamakura and Enoshima, Nokogiriyama, Kawagoe, Nagoya.",
+                "Hour-by-hour winter day trips from Tokyo: Hakone, Manazuru and Hakone-Yumoto, Nikko, Ashikaga, Enoshima Aquarium, Nokogiriyama, Kawagoe, Nagoya.",
                 "home", ACCENT, hero["src"])
 
 
