@@ -41,6 +41,10 @@ stops.LIC.update({
     "Begonia_Garden,_Nabana-no-sato,_Nagoya,_Japan,_June_2025.jpg": ("Leongyy02", "CC BY-SA 4.0", 3264),
     "Reflection_at_nabana_no_sato_2008_(3059665505).jpg": ("Emran Kassim", "CC BY 2.0", 2448),
     "Nabana_no_Sato_(Winter_Illumination),_Kuwana,_Mie,_Japan,_HDR,_panorama,_night_shoot_-_panoramio.jpg": ("carloshonda", "CC BY 3.0", 2048),
+    "Kanayama_Station_south_entrance_2020-10_ac_(2).jpg": ("Asturio Cantabrio", "CC BY-SA 4.0", 5658),
+    "Nagoya_Misono_street.JPG": ("Razgrad", "CC BY-SA 4.0", 6016),
+    "Nagashima_Resort_Yuaminosato.jpg": ("Tokumeigakarinoaoshima", "CC BY-SA 4.0", 2560),
+    "蟹江尾張温泉.jpg": ("秘密結社水曜日", "CC BY-SA 4.0", 2592),
     "Ebi_Fry_003.jpg": ("Ocdp", "CC0", 4288),
     "Fried_Shrimp_Kurofunetei.jpg": ("さえぼー", "CC BY-SA 4.0", 4032),
 })
@@ -72,6 +76,10 @@ PH.update({k: _entry(f, c) for k, (f, c) in {
     "ng_begonia": ("Begonia_Garden,_Nabana-no-sato,_Nagoya,_Japan,_June_2025.jpg", "The Begonia Garden, June 2025"),
     "ng_reflect": ("Reflection_at_nabana_no_sato_2008_(3059665505).jpg", "Lights mirrored in the water, November 2008"),
     "ng_bath": ("Yakushi-yu_open-air_bath_01.jpg", "An outdoor rock bath in another onsen town. Not a photo of Sato no Yu"),
+    "ng_kanayama": ("Kanayama_Station_south_entrance_2020-10_ac_(2).jpg", "Kanayama station, where the free shuttle leaves, October 2020. Not a photo of the baths"),
+    "ng_fushimi": ("Nagoya_Misono_street.JPG", "Misono street in Fushimi, the hotel's area, April 2016. Not a photo of the hotel"),
+    "ng_yuami": ("Nagashima_Resort_Yuaminosato.jpg", "The Nagashima resort, with its onsen building, November 2023"),
+    "ng_owari": ("蟹江尾張温泉.jpg", "The Owari Onsen gate in Kanie, November 2018"),
     "ng_ebi": ("Ebi_Fry_003.jpg", "Ebi fry, breaded fried prawns"),
     "ng_ebi2": ("Fried_Shrimp_Kurofunetei.jpg", "Fried prawns with tartar sauce, August 2023"),
 }.items()})
@@ -175,6 +183,7 @@ POINTS.update({(S, k): v for k, v in {
               ("Cost", "¥1,300. Use the ¥1,000 coupon that comes with your park ticket and pay ¥300."),
               ("Bring", "Nothing. Face and bath towels are included."),
               ("Tattoos", "Not allowed, even covered."),
+              ("Want another onsen?", "Four more are under Onsen options, below this timeline. Urban Quar keeps the lights."),
               ("Why now", "It can close its doors early when it gets busy after dark."),
               ("Be out by", "16:55, with dry hair and a warm hat.")],
     "17:00": [("Lights on", "About 17:10, when the chapel bell rings. That's last season's early-January time, and sunset is 16:54."),
@@ -215,6 +224,77 @@ BOOK[S] = [
 ]
 
 
+URBAN, CROWN = "35.1518106,136.9083408", "35.1664931,136.8939695"
+YUAMI, OWARI = "35.0264693,136.7279166", "35.1336109,136.7769908"
+SATO_L = place(SATO, "ChIJ-3atO_maA2ARA8TUvClfW3g")
+# Jan 4 hours, prices and rules read on each place's own site on Dec 30 2026.
+SOAKS = dict(
+    title="Onsen options",
+    note="All five use real onsen water. Sato no Yu is in the plan because it's right beside the lights. Urban Quar is the best swap, and it keeps the lights and dinner too. One soak is enough, so pick one.",
+    maplabel="Map of the five onsen, Nagoya Station and Atsuta Shrine",
+    cards=[
+        dict(name="Sato no Yu", ja="なばなの里 里の湯", verdict="In the plan. Nothing changes", photo="ng_bath", map=SATO_L, facts=[
+            ("Water", "Real onsen from Nagashima, with outdoor rock baths"),
+            ("Jan 4", "Open from 11:00, last entry about 21:30"),
+            ("Price", "¥1,300, or ¥300 with the coupon in your Nabana ticket"),
+            ("Towels", "Face and bath towels included"),
+            ("Tattoos", "Not allowed, even covered"),
+            ("Getting there", "Inside Nabana no Sato, off the 15:20 bus"),
+            ("Your day", "Soak at 16:00, lights at 17:00, dinner and the 20:33 train as planned")]),
+        dict(name="Urban Quar", ja="天然温泉アーバンクア", verdict="Best swap. Keeps the lights", photo="ng_kanayama", map=place(URBAN, "ChIJ7xAGT7FwA2ARg6qfjO7YVag"), facts=[
+            ("Water", "Real onsen from 800 m down, in the city"),
+            ("Jan 4", "6:00 to 1:30, confirmed on its New Year notice"),
+            ("Price", "¥1,400 for three hours"),
+            ("Towels", "Included, with room wear"),
+            ("Tattoos", "Not allowed"),
+            ("Getting there", "Skip the mochi. Jingu-mae 14:01 → Kanayama 14:04, Meitetsu, ¥180. Then the free shuttle at 14:20 from subway exit 6"),
+            ("Your day", "Soak until 15:25, shuttle 15:30, Kanayama 15:46 → Meitetsu Nagoya 15:50, bus 16:20. You reach Nabana at about 16:55, just before the lights. Dinner and the 20:33 train stay"),
+            ("Watch", "Leave lunch by 13:45 for the 14:01 train. The next shuttle is 14:40")]),
+        dict(name="Nagoya Crown Hotel", ja="三蔵の湯", verdict="Keeps the mochi and the lights, but tight", photo="ng_fushimi", map=place(CROWN, "ChIJ298XSWJ3A2ARmYFv6RwNb2E"), facts=[
+            ("Water", "Real onsen from the hotel's own spring, 630 m down"),
+            ("Jan 4", "Usually 15:00 to 20:00 for day visitors. New Year not confirmed, so call first"),
+            ("Price", "¥1,500, New Year price not confirmed"),
+            ("Towels", "Face and bath towels included"),
+            ("Tattoos", "Not allowed"),
+            ("Getting there", "Subway Nagoya 15:02 → Fushimi 15:04, ¥210, then 5 minutes on foot"),
+            ("Your day", "About 40 minutes in the water, then the 16:20 bus. Lights, dinner and the 20:33 train stay, with little slack")]),
+        dict(name="Yuami no Shima", ja="湯あみの島", verdict="The biggest. Costs you most of the lights", photo="ng_yuami", map=place(YUAMI, "ChIJUZsCz4uEA2ARZk1qMwedM7U"), facts=[
+            ("Water", "Real onsen, with 17 baths"),
+            ("Jan 4", "9:30 to 23:00, last entry 22:00"),
+            ("Price", "¥1,900 from 15:00"),
+            ("Towels", "Included. A yukata is ¥300 extra after 15:00"),
+            ("Tattoos", "Not allowed, stickers included"),
+            ("Getting there", "Direct bus from Meitetsu Bus Center, 4F stop 22, about 50 minutes"),
+            ("Your day", "You lose most or all of the lights. Dinner and the 20:33 train need an early bus back, and I couldn't confirm those times")]),
+        dict(name="Owari Onsen Tokai Center", ja="尾張温泉東海センター", verdict="Cheapest. Replaces the lights", photo="ng_owari", map=place(OWARI, "ChIJiZRICkicA2ARdNO7-axHeaE"), facts=[
+            ("Water", "Real onsen, straight from the spring all the time"),
+            ("Jan 4", "Listed as 13:00 to 23:00 all year, with no New Year notice"),
+            ("Price", "¥750, or ¥900 if the holiday price applies"),
+            ("Towels", "Extra, about ¥270 for a bath towel. Bring your own"),
+            ("Tattoos", "No rule posted, so ask"),
+            ("Getting there", "Kintetsu Nagoya 15:07 → Kintetsu Kanie 15:14, ¥300, then about 7 minutes by taxi"),
+            ("Your day", "No lights and no Nabana ticket. Dinner and the 20:33 train are easy")]),
+    ],
+    pins=[["1", "Sato no Yu + lights", 35.0806813, 136.7043514, "right"], ["2", "Urban Quar", 35.1518106, 136.9083408, "left"],
+          ["3", "Crown Hotel", 35.1664931, 136.8939695, "right"], ["4", "Yuami no Shima", 35.0264693, 136.7279166, "right"],
+          ["5", "Owari Onsen", 35.1336109, 136.7769908, "bottom"], ["N", "Nagoya Station", 35.170694, 136.881637, "left"],
+          ["A", "Atsuta Shrine", 35.1266916, 136.9086904, "left"]],
+)
+WEATHER = dict(
+    title="Weather on Jan 4",
+    lead="Dry, calm and cold, so nothing in the plan changes. Little wind is good for the reflections at the lights.",
+    cols=["Nagoya", "Nabana no Sato (Kuwana)"],
+    rows=[("Sky", "Sunny with some cloud", "Sunny with some cloud, clear evening"),
+          ("High / low", "8°C / −1°C", "10°C / 0°C"),
+          ("Rain", "20% in the morning, 10% after noon", "20% in the morning, 10% after noon"),
+          ("Wind", "Light, 1 m/s", "Light, 2 m/s from the west"),
+          ("After dark", "Sunset 16:53", "About 6°C at 18:00, down to 3°C by midnight")],
+    wear_title="Wear:", wear="a warm coat, gloves and warm socks. You stand outside for about 90 minutes after a hot bath, so dry your hair and put on a hat.",
+    source="Forecast by tenki.jp, issued Dec 30 at 10:00. It's five days out, so look again on Jan 3.",
+    links=[("Nagoya forecast", "https://tenki.jp/forecast/5/26/5110/23100/10days.html"), ("Kuwana forecast", "https://tenki.jp/forecast/5/27/5310/24205/10days.html")],
+)
+
+
 def apply(trips, stop_map, legs):
     for key, f, cap in (("ng_hero", "Nabana_no_Sato_(Winter_Illumination),_Kuwana,_Mie,_Japan,_HDR,_panorama,_night_shoot_-_panoramio.jpg", "Nabana no Sato's winter lights in an earlier season, March 2013"),
                         ("ng_atsutabig", "Atsuta_Shrine.jpg", "Atsuta Shrine, April 2019"),
@@ -227,7 +307,7 @@ def apply(trips, stop_map, legs):
     stop_map[S] = {k: v[0] for k, v in SHOTS.items()}
     FOOD[S] = ["ng_sashimi", "ng_soba", "ng_hitsu2", "ng_fish", "ng_tuna", "ng_ebi", "ng_kiyome", "ng_tenmusu"]
     trips.append(dict(
-        slug=S, order=7.5, name="Nagoya", ja="名古屋", date="Mon Jan 4", backup="", kind="Day trip",
+        slug=S, soaks=SOAKS, weatherbox=WEATHER, order=7.5, name="Nagoya", ja="名古屋", date="Mon Jan 4", backup="", kind="Day trip",
         tagline="A 9 AM start, New Year at Atsuta Shrine, soba, seafood or eel, then an onsen and a park full of lights.",
         hero="ng_hero", gallery=["ng_atsutabig", "ng_trainbig"], shots=SHOTS, phototips=TIPS, timeline=STEPS,
         highlights=["Atsuta Shrine", "Onsen, then the winter lights", "Six places to eat, to pick on the day"],
@@ -249,7 +329,7 @@ def apply(trips, stop_map, legs):
             ("", "Rain", "The lights stay on in the rain, and the Begonia Garden and the onsen are indoors. Island Fuji stops in bad weather."),
             ("", "Home earlier", "Skip the sit-down dinner, buy tenmusu at the station and take the 20:09 or 20:20, which reach Tokyo at 21:45 and 21:57."),
             ("", "Bus or local trains", "The 9:30 bus from Tokyo Station reaches Nagoya at 14:45, about ¥5,000 to ¥5,800 each way. Local trains are ¥6,490 and arrive at 15:43. Both cost you the shrine and lunch."),
-            ("", "A bigger onsen", "Yuami no Shima (湯あみの島) at Nagashima has far more baths, 9:30 to 23:00 on Jan 4, ¥1,900 from 15:00. It's a separate site, so it costs you most of the lights."),
+            ("", "A different onsen", "See Onsen options below. Urban Quar in the city keeps the lights, and Yuami no Shima is the biggest but costs you most of them."),
         ])],
         budget_lines=[
             ("Shinkansen, both ways", "¥23,000"),
@@ -285,5 +365,5 @@ def apply(trips, stop_map, legs):
             "Sato no Yu doesn't allow tattoos.",
             "Carry some cash. Naoto doesn't take cards, and Island Fuji is cash only.",
         ],
-        weather="Forecast read Dec 30 for Nagoya: sunny with some cloud, 0 to 8°C, 20% chance of rain. Nabana is open ground and cold after dark, so bring gloves and a hat for after the bath.",
+        weather="Sunny with some cloud and dry, 8°C at most, and about 6°C at the lights. The full forecast is at the top of the page. Nabana is open ground and cold after dark, so bring gloves and a hat for after the bath.",
     ))

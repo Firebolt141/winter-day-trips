@@ -367,6 +367,45 @@ d.pts.forEach(function(p){{L.marker([p[2],p[3]],{{icon:L.divIcon({{className:'rp
 m.fitBounds(all,{{padding:[18,18]}});}})();</script></section>"""
 
 
+def weatherbox(t):
+    # Forecast table near the top. t["weatherbox"]: title, cols, rows, lead, wear, source, links.
+    w = t.get("weatherbox")
+    if not w:
+        return ""
+    head = "".join(f'<th scope="col">{e(c)}</th>' for c in w["cols"])
+    rows = "".join(f'<tr><th scope="row">{e(r[0])}</th>' + "".join(f"<td>{e(c)}</td>" for c in r[1:]) + "</tr>" for r in w["rows"])
+    links = " · ".join(f'<a href="{u}" target="_blank" rel="noopener">{e(n)}</a>' for n, u in w["links"])
+    return f"""<section id="weather" class="wx"><style>.wx{{margin:1.4rem 0 0;border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:1rem 1.1rem}}.wx h2{{margin:0 0 .3rem;font-size:1.15rem}}.wx p{{margin:.45rem 0 0}}.wx table{{width:100%;border-collapse:collapse;margin:.7rem 0 .2rem;font-size:.88rem}}.wx th,.wx td{{text-align:left;vertical-align:top;padding:.45rem .5rem .45rem 0;border-top:1px solid var(--line);line-height:1.35}}.wx thead th{{border-top:0;font-size:.78rem;color:var(--mute);font-weight:500}}.wx tbody th{{font-weight:500;color:var(--mute);font-size:.8rem;width:24%}}.wx .src{{font-size:.76rem;color:var(--mute)}}</style>
+<h2>{e(w["title"])}</h2><p>{e(w["lead"])}</p>
+<table><thead><tr><th scope="col"></th>{head}</tr></thead><tbody>{rows}</tbody></table>
+<p><b>{e(w["wear_title"])}</b> {e(w["wear"])}</p><p class="src">{e(w["source"])} {links}</p></section>"""
+
+
+def soakbox(t):
+    # Onsen options as cards plus a numbered map. t["soaks"]: title, note, cards, pins.
+    s = t.get("soaks")
+    if not s:
+        return ""
+    cards = ""
+    for n, c in enumerate(s["cards"], 1):
+        i = ph(c["photo"])
+        facts = "".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in c["facts"])
+        cards += f"""<article class="food soak"><div class="fimg">{img(c["photo"])}</div><div class="fbody"><p class="verdict"><span class="sn">{n}</span><em>{e(c["verdict"])}</em></p><h3>{e(c["name"])}</h3><span class="ja">{e(c["ja"])}</span>
+<dl>{facts}</dl>{mapbtn(c["map"], "Photos on Google Maps")}<p class="phcredit">{e(i["cap"])}. {credit(i)}</p></div></article>"""
+    data = json.dumps(s["pins"], ensure_ascii=False, separators=(",", ":"))
+    return f"""<section id="onsen"><style>.soak dl{{margin:.6rem 0 .8rem;font-size:.86rem}}.soak dl div{{padding:.4rem 0;border-top:1px solid var(--line)}}.soak dt{{font-size:.74rem;color:var(--mute)}}.soak dd{{margin:.05rem 0 0;line-height:1.4}}.soak .verdict{{display:flex;align-items:center;gap:.45rem;margin:0 0 .4rem;font-size:.8rem;font-weight:500;color:var(--c)}}.soak .verdict em{{font-style:normal}}.soak .sn{{flex:none;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--c);color:#fff;font-size:12px;font-weight:600}}.soak .mapbtn{{margin-top:auto;align-self:flex-start}}</style>
+<h2>{e(s["title"])}</h2><p class="note">{e(s["note"])}</p>
+<div id="soakmap" class="routemap" role="img" aria-label="{e(s["maplabel"])}"></div>
+<div class="foods">{cards}</div>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>(function(){{var d={data};if(!window.L)return;
+var m=L.map('soakmap',{{scrollWheelZoom:false,zoomControl:false}});L.control.zoom({{position:'topright'}}).addTo(m);
+L.tileLayer('https://tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png',{{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}}).addTo(m);
+var all=[];d.forEach(function(p){{var g=isNaN(p[0]);L.marker([p[2],p[3]],{{icon:L.divIcon({{className:'rpin',html:'<span'+(g?' style="background:#5c5a54"':'')+'>'+p[0]+'</span>',iconSize:[26,26],iconAnchor:[13,13]}})}}).bindTooltip(p[1],{{permanent:true,direction:p[4],offset:[p[4]=='left'?-12:p[4]=='right'?12:0,p[4]=='top'?-12:p[4]=='bottom'?12:0]}}).addTo(m);all.push([p[2],p[3]]);}});
+m.fitBounds(all,{{padding:[46,46]}});}})();</script></section>"""
+
+
 def trip_page(t, prev, nxt):
     col, short = THEME[t["slug"]]
     pagehero = t.get("page_hero", t["hero"])
@@ -410,13 +449,13 @@ def trip_page(t, prev, nxt):
 {f"<div><dt>Budget</dt><dd>{e(t['budget'])}</dd></div>" if t["backup"] else f'<div class="wide"><dt>Budget</dt><dd>{e(t["budget"])}</dd></div>'}{f"""
 <div><dt>Backup day</dt><dd>{e(t['backup'])}</dd></div>""" if t["backup"] else ""}
 </dl>
-{bookbox(t)}
-<nav class="jump"><a href="#plan">Plan</a>{'<a href="#route">Route</a>' if t["slug"] in ROUTES else ""}<a href="#events">Events</a><a href="#food">Food</a><a href="#costs">Costs</a><a href="#tips">Tips</a></nav>
+{weatherbox(t)}{bookbox(t)}
+<nav class="jump"><a href="#plan">Plan</a>{'<a href="#route">Route</a>' if t["slug"] in ROUTES else ""}{'<a href="#onsen">Onsen</a>' if t.get("soaks") else ""}{'<a href="#weather">Weather</a>' if t.get("weatherbox") else ""}<a href="#events">Events</a><a href="#food">Food</a><a href="#costs">Costs</a><a href="#tips">Tips</a></nav>
 <aside class="callout why"><b>{e(t.get("why_title", "Why this date"))}</b><p>{e(t['why'])}</p></aside>
 <section id="events"><h2>Festivals &amp; events</h2><ul class="eventlist">{events}</ul></section>
 <section id="plan"><h2>{"Options for the day" if t.get("options") else "Hour by hour"}</h2><p class="note">{e(t.get("plan_note", "Times are typical unless they say exact. Check the next departure on the day."))}</p>
 {optshtml if optshtml else '<ol class="tl">' + steps + '</ol>'}{pb}</section>
-{routebox(t)}
+{routebox(t)}{soakbox(t)}
 <section class="gallery" aria-label="More photos">{gallery}</section>
 <section id="food"><h2>Where to eat</h2><p class="note">Where no free photo of a restaurant exists, the card shows its dish or area instead.</p><div class="foods">{food}</div></section>
 <section id="costs"><h2>Hours &amp; fees</h2><ul class="fees">{sights}</ul>
@@ -508,7 +547,7 @@ def used_stop_photos():
             if k in PH and k not in keys:
                 keys.append(k)
     for t in TS:
-        for k in [k for v in t.get("shots", {}).values() for k in v]:
+        for k in [k for v in t.get("shots", {}).values() for k in v] + [c["photo"] for c in (t.get("soaks") or {}).get("cards", [])]:
             if k in PH and k not in keys:
                 keys.append(k)
     return keys

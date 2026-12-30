@@ -6,6 +6,10 @@ import ja_manazuru, ja_nagoya
 # slug: the page's Japanese text, keyed by its English text
 PAGES = {"manazuru": ja_manazuru.T, "nagoya": ja_nagoya.T}
 
+# labels inside page scripts (map pins)
+MAPKEYS = {"manazuru": ("Manazuru station", "Unisei (lunch)", "Ohayashi forest", "Cape Manazuru", "Mitsuishi rocks"),
+           "nagoya": ("Sato no Yu + lights", "Urban Quar", "Crown Hotel", "Yuami no Shima", "Owari Onsen", "Nagoya Station", "Atsuta Shrine")}
+
 SW_CSS = ('<style>.langsw{display:inline-flex;float:right;margin:.1rem 0 .4rem .6rem;border:1px solid var(--line);border-radius:999px;overflow:hidden;font-size:.82rem}'
           '.langsw a{padding:.3rem .8rem;color:var(--ink);text-decoration:none;line-height:1.2}.langsw a.on{background:var(--ink);color:var(--bg)}'
           'html[lang=ja] span.ja{display:none}html[lang=ja] body{line-break:strict}</style>')
@@ -45,7 +49,7 @@ def run_page(out, slug, T):
     ja_parts = []
     for part in parts:
         if part.startswith("<script") or part.startswith("<style"):
-            for k in ("Manazuru station", "Unisei (lunch)", "Ohayashi forest", "Cape Manazuru", "Mitsuishi rocks"):
+            for k in MAPKEYS.get(slug, ()):
                 part = part.replace(f'"{k}"', f'"{T[k]}"')
             ja_parts.append(part)
             continue
