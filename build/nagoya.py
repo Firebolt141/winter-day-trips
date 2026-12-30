@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-# Mon Jan 4 2027: Nagoya by Shinkansen. Atsuta Shrine, eel lunch, Osu, then Nabana no Sato for its onsen and lights.
+# Mon Jan 4 2027: Nagoya by Shinkansen, leaving after 9:00. Atsuta Shrine, eel lunch, then Nabana no Sato for its onsen and lights.
+# No noodles and no arcades.
 # Trains read for this date on Yahoo! Transit on Dec 30 2026 (JST). Buses from Meitetsu Bus and Mie Kotsu.
 from data import IMG
 import stops
@@ -10,10 +11,7 @@ from book import BOOK
 S = "nagoya"
 LINES.setdefault("SK", ("sq", "#0072ba", "新", "Tokaido Shinkansen"))
 LINES.setdefault("NH", ("sq", "#c8102e", "NH", "Meitetsu Nagoya Line"))
-LINES.setdefault("NM", ("ring", "#8d6bb0", "M", "Meijo Line"))
-LINES.setdefault("NT", ("ring", "#0089c4", "T", "Tsurumai Line"))
 LINES.setdefault("NBUS", ("bus", "#c8102e", "", "Meitetsu Bus and Mie Kotsu"))
-LINES.setdefault("NHI", ("ring", "#e0a800", "H", "Higashiyama Line"))
 
 # file: (author, licence, width). Read from the Commons API on Dec 30 2026.
 stops.LIC.update({
@@ -24,17 +22,12 @@ stops.LIC.update({
     "熱田神宮_-_panoramio_(1).jpg": ("Roman SUZUKI", "CC BY 3.0", 2592),
     "熱田神宮_-_panoramio_(3).jpg": ("くろふね", "CC BY 3.0", 5184),
     "熱田神宮_-_panoramio_(5).jpg": ("くろふね", "CC BY 3.0", 5184),
-    "Miya_kishimen_by_inazakira.jpg": ("inazakira", "CC BY-SA 2.0", 2592),
     "Hitsumabushi_(22669421028).jpg": ("Jun Seita", "CC BY 2.0", 2447),
     "Hitsumabushi1.jpg": ("Kanesue", "CC BY 2.0", 4032),
     "Hitsumabushi_2.JPG": ("Banku", "CC BY-SA 3.0", 2048),
-    "Ōsu_Kannon_(Naka-ku,_Nagoya)_VLux5_hdsr_d03.jpg": ("Hyppolyte de Saint-Rambert", "CC BY 4.0", 4864),
-    "Ōsu_Kannon_(Naka-ku,_Nagoya)_VLux5_hdsr_p04.jpg": ("Hyppolyte de Saint-Rambert", "CC BY 4.0", 4864),
-    "大須商店街のアーケードの一部_20200920_01.jpg": ("経済特区", "CC BY-SA 4.0", 1280),
-    "大須商店街の門松IMG_20220107_HDR_01.jpg": ("経済特区", "CC BY-SA 4.0", 2160),
-    "大須_万松寺通り_(52208005883).jpg": ("m-louis .®", "CC BY-SA 2.0", 8017),
-    "Mitarashi_dango_001.jpg": ("Ocdp", "CC0", 4288),
-    "CodazziUiro1.jpg": ("小太刀", "CC BY-SA 3.0", 650),
+    "きよめ餅.jpg": ("Kyu3a", "CC BY-SA 4.0", 3293),
+    "紅白きよめ餅_20250104_1455-1.jpg": ("円周率3パーセント", "CC BY-SA 4.0", 5472),
+    "Kiyomemochi_Sohonke_Ekimae_Shop_ac_(1).jpg": ("Asturio Cantabrio", "CC BY-SA 4.0", 5848),
     "Tenmusu_by_m-louis_in_Aichi.jpg": ("m-louis", "CC BY-SA 2.0", 2272),
     "Nabana_no_Sato_Illumination.jpg": ("Hustvedt", "CC BY-SA 3.0", 3008),
     "Nabana_no_Sato_Chapel_Illumination.jpg": ("Hustvedt", "CC BY-SA 3.0", 3008),
@@ -47,6 +40,7 @@ stops.LIC.update({
     "Ebi_Fry_003.jpg": ("Ocdp", "CC0", 4288),
     "Fried_Shrimp_Kurofunetei.jpg": ("さえぼー", "CC BY-SA 4.0", 4032),
 })
+PLACE.add("ng_kiyome_shop")
 PH.update({k: _entry(f, c) for k, (f, c) in {
     "ng_shinkansen": ("Shinkansen_N700S_series_photographed_at_Higashi-Tagonoura_with_Mount_Fuji_in_the_background,_10_April_2023.jpg", "An N700S Shinkansen passing Mt. Fuji, April 2023"),
     "ng_atsuta": ("Atsuta_Shrine.jpg", "Atsuta Shrine, April 2019"),
@@ -55,17 +49,12 @@ PH.update({k: _entry(f, c) for k, (f, c) in {
     "ng_atsuta_jan2": ("熱田神宮_-_panoramio_(1).jpg", "Atsuta Shrine, January 2010"),
     "ng_atsuta_dec": ("熱田神宮_-_panoramio_(3).jpg", "Atsuta Shrine, December 29, 2012"),
     "ng_atsuta_dec2": ("熱田神宮_-_panoramio_(5).jpg", "Atsuta Shrine, December 29, 2012"),
-    "ng_kishimen": ("Miya_kishimen_by_inazakira.jpg", "Miya kishimen, January 2011"),
     "ng_hitsu": ("Hitsumabushi_(22669421028).jpg", "Hitsumabushi, November 2015"),
     "ng_hitsu2": ("Hitsumabushi1.jpg", "Hitsumabushi, October 2020"),
     "ng_hitsu3": ("Hitsumabushi_2.JPG", "Hitsumabushi, May 2010"),
-    "ng_osu2": ("Ōsu_Kannon_(Naka-ku,_Nagoya)_VLux5_hdsr_d03.jpg", "The gate at Osu Kannon, April 2025"),
-    "ng_osu3": ("Ōsu_Kannon_(Naka-ku,_Nagoya)_VLux5_hdsr_p04.jpg", "Pigeons on the temple roof, April 2025"),
-    "ng_arcade": ("大須商店街のアーケードの一部_20200920_01.jpg", "An Osu arcade, September 2020"),
-    "ng_arcade_ny": ("大須商店街の門松IMG_20220107_HDR_01.jpg", "New Year pine decorations in the Osu arcade, January 7, 2022"),
-    "ng_banshoji": ("大須_万松寺通り_(52208005883).jpg", "Banshoji-dori in the evening, March 2022"),
-    "ng_dango": ("Mitarashi_dango_001.jpg", "Mitarashi dango"),
-    "ng_uiro": ("CodazziUiro1.jpg", "Uiro, Nagoya's steamed rice cake"),
+    "ng_kiyome": ("きよめ餅.jpg", "Kiyome mochi, November 2023"),
+    "ng_kiyome_ny": ("紅白きよめ餅_20250104_1455-1.jpg", "The red and white New Year kiyome mochi, January 4, 2025"),
+    "ng_kiyome_shop": ("Kiyomemochi_Sohonke_Ekimae_Shop_ac_(1).jpg", "The shop by Jingu-mae station, January 2023"),
     "ng_tenmusu": ("Tenmusu_by_m-louis_in_Aichi.jpg", "Tenmusu, rice balls with a prawn tempura inside"),
     "ng_lights": ("Nabana_no_Sato_Illumination.jpg", "Nabana no Sato's lights in an earlier season"),
     "ng_chapel": ("Nabana_no_Sato_Chapel_Illumination.jpg", "The chapel and its lit trees in an earlier season"),
@@ -78,7 +67,6 @@ PH.update({k: _entry(f, c) for k, (f, c) in {
     "ng_ebi": ("Ebi_Fry_003.jpg", "Ebi fry, breaded fried prawns"),
     "ng_ebi2": ("Fried_Shrimp_Kurofunetei.jpg", "Fried prawns with tartar sauce, August 2023"),
 }.items()})
-PLACE.update({"ng_kishimen_area"})
 
 
 def place(q, pid):
@@ -89,25 +77,22 @@ def go(a, b, mode="walking"):
     return f"https://www.google.com/maps/dir/?api=1&origin={a}&destination={b}&travelmode={mode}"
 
 
-HORAI, HONGU, KISHI = "35.12227,136.9085645", "35.1266916,136.9086904", "35.1246599,136.908491"
-UIRO, DANGO, SATO, MARU, MBC = "35.1590243,136.9003089", "35.158633,136.901357", "35.0806813,136.7043514", "35.1694466,136.8829714", "35.1683722,136.8843556"
+HORAI, HONGU, KIYO = "35.12227,136.9085645", "35.1266916,136.9086904", "35.1264325,136.9111846"
+SATO, MARU, MBC = "35.0806813,136.7043514", "35.1694466,136.8829714", "35.1683722,136.8843556"
 HORAI_L = place(HORAI, "ChIJAQBwxBh6A2ARcxKia4ZEwwI")
+KIYO_L = place(KIYO, "ChIJUQfmIBp6A2ARpN-FSkIfTvs")
 
 STEPS = [
-    ("07:50", "Myogadani 7:50 → Tokyo 8:03", "茗荷谷→東京", "", "東京駅", "go"),
-    ("08:21", "Tokyo 8:21 → Nagoya 9:56", "東京→名古屋", "", "名古屋駅", "go"),
-    ("10:10", "Meitetsu Nagoya 10:10 → Jingu-mae 10:17", "名鉄名古屋→神宮前", "", "神宮前駅", "go"),
-    ("10:17", "Jingu-mae 10:17 → Atsuta Horaiken 10:25", "神宮前駅→あつた蓬莱軒 神宮店", "", go("神宮前駅", HORAI), "go"),
-    ("10:25", "Put your name down for lunch", "あつた蓬莱軒 神宮店", "", HORAI_L, "tip"),
-    ("10:35", "Atsuta Shrine", "熱田神宮", "", place(HONGU, "ChIJh1WR02B7A2ARLkpep5s6axw"), "see"),
-    ("11:15", "Share a bowl of kishimen in the shrine", "宮きしめん 神宮店", "", place(KISHI, "ChIJ-c22cxl6A2ARx4gE5g3fNxI"), "eat"),
-    ("11:50", "Hitsumabushi at Atsuta Horaiken", "ひつまぶし あつた蓬莱軒 神宮店", "", HORAI_L, "eat"),
-    ("12:45", "Horaiken 12:45 → Atsuta Jingu Temma-cho station 12:52", "あつた蓬莱軒→熱田神宮伝馬町駅", "", go(HORAI, "熱田神宮伝馬町駅"), "go"),
-    ("12:55", "Atsuta Jingu Temma-cho 12:55 → Kamimaezu 13:04", "熱田神宮伝馬町→上前津", "", "上前津駅", "go"),
-    ("13:10", "Osu arcades and the puppet clock", "大須商店街・万松寺", "", "大須商店街 名古屋", "see"),
-    ("14:05", "Osu snacks, one or two", "新雀本店・大須ういろ", "", place(DANGO, "ChIJq_E2bzN3A2ARjVVmwTeMh5E"), "eat"),
-    ("14:20", "Osu Kannon", "大須観音", "", "大須観音 名古屋", "see"),
-    ("14:43", "Osu Kannon 14:43 → Nagoya 14:55", "大須観音→伏見→名古屋", "", "名古屋駅", "go"),
+    ("09:06", "Myogadani 9:06 → Tokyo 9:19", "茗荷谷→東京", "", "東京駅", "go"),
+    ("09:39", "Tokyo 9:39 → Nagoya 11:15", "東京→名古屋", "", "名古屋駅", "go"),
+    ("11:30", "Meitetsu Nagoya 11:30 → Jingu-mae 11:37", "名鉄名古屋→神宮前", "", "神宮前駅", "go"),
+    ("11:37", "Jingu-mae 11:37 → Atsuta Horaiken 11:45", "神宮前駅→あつた蓬莱軒 神宮店", "", go("神宮前駅", HORAI), "go"),
+    ("11:45", "Put your name down for lunch", "あつた蓬莱軒 神宮店", "", HORAI_L, "tip"),
+    ("11:55", "Atsuta Shrine while you wait", "熱田神宮", "", place(HONGU, "ChIJh1WR02B7A2ARLkpep5s6axw"), "see"),
+    ("13:00", "Hitsumabushi at Atsuta Horaiken", "ひつまぶし あつた蓬莱軒 神宮店", "", HORAI_L, "eat"),
+    ("13:55", "Horaiken 13:55 → Kiyome Saryo 14:03", "あつた蓬莱軒→喜与女茶寮", "", go(HORAI, KIYO), "go"),
+    ("14:05", "Kiyome mochi and matcha", "きよめ餅 喜与女茶寮", "", KIYO_L, "eat"),
+    ("14:42", "Jingu-mae 14:42 → Meitetsu Nagoya 14:51", "神宮前→名鉄名古屋", "", "名鉄名古屋駅", "go"),
     ("15:20", "Meitetsu Bus Center 15:20 → Nabana no Sato 15:55", "名鉄バスセンター→なばなの里", "", "なばなの里", "go"),
     ("16:00", "Soak at Sato no Yu", "なばなの里 里の湯", "", place(SATO, "ChIJ-3atO_maA2ARA8TUvClfW3g"), "see"),
     ("17:00", "Nabana no Sato lights", "なばなの里 イルミネーション", "", "なばなの里", "see"),
@@ -116,13 +101,13 @@ STEPS = [
     ("20:33", "Nagoya 20:33 → Tokyo 22:09", "名古屋→東京", "", "東京駅", "go"),
     ("22:21", "Tokyo 22:21 → Myogadani 22:33", "東京→茗荷谷", "", "茗荷谷駅", "go"),
 ]
-L = {"07:50": ("train", "13 min, no change", "¥178"), "08:21": ("train", "1h35", "¥11,500 reserved"), "10:10": ("train", "7 min, no change", "¥250"),
-     "10:17": ("walk", "about 8 min", "Free"), "12:45": ("walk", "about 7 min", "Free"), "12:55": ("train", "9 min, no change", "¥240"),
-     "14:43": ("train", "12 min, one change", "¥210"), "15:20": ("bus", "35 min", "¥1,300"), "18:35": ("bus", "about 40 min", "¥1,300"),
+L = {"09:06": ("train", "13 min, no change", "¥178"), "09:39": ("train", "1h36", "¥11,500 reserved"), "11:30": ("train", "7 min, no change", "¥250"),
+     "11:37": ("walk", "about 8 min", "Free"), "13:55": ("walk", "about 8 min", "Free"), "14:42": ("train", "9 min, no change", "¥250"),
+     "15:20": ("bus", "35 min", "¥1,300"), "18:35": ("bus", "about 40 min", "¥1,300"),
      "20:33": ("train", "1h36", "¥11,500 reserved"), "22:21": ("train", "12 min, no change", "¥178")}
 
 MYO, TYO, NGO = ("Myogadani", "茗荷谷"), ("Tokyo", "東京"), ("Nagoya", "名古屋")
-OSK, FUS = ("Osu Kannon", "大須観音"), ("Fushimi", "伏見")
+MNG, JGM = ("Meitetsu Nagoya", "名鉄名古屋"), ("Jingu-mae", "神宮前")
 BC, NAB = ("Meitetsu Bus Center", "名鉄バスセンター"), ("Nabana no Sato", "なばなの里")
 
 
@@ -133,55 +118,44 @@ def mp(r, o, d):
 
 SLUGS.add(S)
 RIDES.update({
-    (S, "07:50"): [ride("M", "7:50", MYO, TYO, "8:03", ("Honancho-bound", "方南町行"), "Platform 1", "23", "Six stops.")],
-    (S, "08:21"): [ride("SK", "8:21", TYO, NGO, "9:56", ("Hakata-bound", "博多行"), "Platform 19", "", "Arrives on platform 17.", "Nozomi 127 のぞみ127号")],
-    (S, "10:10"): [ride("NH", "10:10", ("Meitetsu Nagoya", "名鉄名古屋"), ("Jingu-mae", "神宮前"), "10:17", ("Kowa-bound", "河和行"), "Platform 4", "", "Limited express (特急). Arrives on platform 3.")],
-    (S, "12:55"): [ride("NM", "12:55", ("Atsuta Jingu Temma-cho", "熱田神宮伝馬町"), ("Kamimaezu", "上前津"), "13:04", ("Clockwise, for Kanayama and Sakae", "右回り 金山・栄方面"), "Platform 2", "", "Five stops.")],
-    (S, "14:43"): [
-        ride("NT", "14:43", OSK, FUS, "14:44", ("Kami-Otai-bound", "上小田井行"), "Platform 2", "", "One stop. Then 8 min to change."),
-        ride("NHI", "14:52", FUS, NGO, "14:55", ("Takabata-bound", "高畑行"), "Platform 2"),
-    ],
+    (S, "09:06"): [ride("M", "9:06", MYO, TYO, "9:19", ("Ogikubo-bound", "荻窪行"), "Platform 1", "23", "Six stops.")],
+    (S, "09:39"): [ride("SK", "9:39", TYO, NGO, "11:15", ("Hakata-bound", "博多行"), "Platform 17", "", "Arrives on platform 16.", "Nozomi 139 のぞみ139号")],
+    (S, "11:30"): [ride("NH", "11:30", MNG, JGM, "11:37", ("Central Japan Airport-bound", "中部国際空港行"), "Platform 4", "", "Limited express (特急). Arrives on platform 3.")],
+    (S, "14:42"): [ride("NH", "14:42", JGM, MNG, "14:51", ("Yatomi-bound", "弥富行"), "Platform 1", "", "Three stops.")],
     (S, "15:20"): [mp(ride("NBUS", "15:20", BC, NAB, "15:55", ("Nabana no Sato, Nagashima Onsen", "なばなの里・長島温泉方面"), "4F, stop 22", "", "No bookings and no standing. Tap Suica when you board.", "Meitetsu Bus and Mie Kotsu"), MBC, "なばなの里")],
     (S, "18:35"): [mp(ride("NBUS", "18:35", NAB, BC, "19:15", ("Nagoya, Meitetsu Bus Center", "名古屋 名鉄バスセンター行"), "Stop 1", "", "", "Meitetsu Bus and Mie Kotsu"), "なばなの里", MBC)],
     (S, "20:33"): [ride("SK", "20:33", NGO, TYO, "22:09", ("Tokyo-bound", "東京行"), "Platform 15", "", "Arrives on platform 18.", "Nozomi 494 のぞみ494号")],
     (S, "22:21"): [ride("M", "22:21", TYO, MYO, "22:33", ("Ikebukuro-bound", "池袋行"), "Platform 2", "17", "Six stops.")],
 })
 POINTS.update({(S, k): v for k, v in {
-    "07:50": ["Gives you 18 minutes at Tokyo to reach the Shinkansen and buy a coffee.",
-              ("Meeting up", "By the Shinkansen gates at Tokyo at 8:10, or in your seats.")],
-    "08:21": ["Mt. Fuji is on the right, about 45 minutes in. Seats D and E are on that side.",
+    "09:06": ["Gives you 20 minutes at Tokyo to reach the Shinkansen and buy a coffee.",
+              ("Meeting up", "By the Shinkansen gates at Tokyo at 9:25, or in your seats.")],
+    "09:39": ["Mt. Fuji is on the right, about 45 minutes in. Seats D and E are on that side.",
               ("Reserved only", "Every Nozomi is all-reserved until Jan 5, so you need seats before you board."),
-              ("Nearby trains", "8:12 gets in at 9:48, and 8:30 at 10:09.")],
-    "10:10": ["Follow the signs for Meitetsu (名鉄). It's a separate station next door, about 8 minutes on foot.",
+              ("Nearby trains", "9:30 gets in at 11:09, 9:45 at 11:23, and 9:48 at 11:25.")],
+    "11:30": ["Follow the signs for Meitetsu (名鉄). It's a separate station next door, about 8 minutes on foot.",
               "Trains run every few minutes, so any one that stops at Jingu-mae is fine."],
-    "10:17": ["Head south beside the shrine to the south gate (南門)."],
-    "10:25": [("Do", "Give your name and group size at the counter, and ask how long the wait is."),
-              ("Why now", "It's the famous one and takes no bookings for this dish. Your wait is then spent in the shrine across the road."),
-              ("Counter not open yet?", "Doors open at 11:00 and names are taken some time before. Queue for a few minutes, or come back by 10:45."),
-              ("Open", "11:00 to 19:00 last order on Jan 4, from its own New Year calendar.")],
-    "10:35": [("Free", "The grounds are open all day."),
+    "11:37": ["Head south beside the shrine to the south gate (南門)."],
+    "11:45": [("Do", "Give your name and group size at the counter, and ask how long the wait is."),
+              ("Why first", "It's the famous one and takes no bookings for this dish. Your wait is then spent in the shrine across the road."),
+              ("Open", "11:00 to 19:00 last order on Jan 4, from its own New Year calendar."),
+              ("Wait too long?", "If they say more than two hours, see the shrine and have miso katsu at Yabaton in Nagoya Station's Esca mall instead.")],
+    "11:55": [("Free", "The grounds are open all day."),
               ("See", "The main hall at the end of the forest path, the 1,000-year-old camphor tree (大楠), and Nobunaga's wall (信長塀)."),
               ("New Year", "Still first-visit season, so expect people. Food stalls usually stay until about Jan 5, but this year's dates aren't confirmed."),
-              ("Extra", "Kusanagi Hall of swords (草薙館), ¥500, 9:00 to 16:30.")],
-    "11:15": [("Eat", "Flat, wide Nagoya noodles in a clear bonito broth, eaten outside among the trees."),
-              ("Cost", "About ¥850 for the plain hot bowl. Share one, because lunch is big."),
-              ("Open", "9:00 to 17:30 on Jan 4, with a short menu and cash only."),
-              ("Skip it", "If your table comes up early.")],
-    "11:50": [("Eat", "Charcoal-grilled eel over rice, eaten three ways: plain, with wasabi and spring onion, then with broth poured over."),
+              ("Long wait?", "Kusanagi Hall of swords (草薙館), ¥500, 9:00 to 16:30.")],
+    "13:00": [("Eat", "Charcoal-grilled eel over rice, eaten three ways: plain, with wasabi and spring onion, then with broth poured over."),
               ("Cost", "¥4,950. The 1.5 size is ¥6,600."),
-              ("Time", "This is a guess. You sit down when they call you."),
-              ("Not into eel?", "Tempura set from ¥3,100 and sashimi set from ¥3,600."),
-              ("Wait too long?", "If they say more than 90 minutes, have a full kishimen in the shrine and go to Osu early.")],
-    "12:55": ["No change. Get off at Kamimaezu, a few minutes from the Osu arcades."],
-    "13:10": [("See", "Covered arcades with old shops, used clothes, games and street food."),
-              ("At 14:00", "Banshoji temple's mechanical Nobunaga puppets perform. Free, and it can be cancelled in bad weather."),
-              ("Open", "Each shop sets its own days. Many are back to normal hours by Jan 4.")],
-    "14:05": [("Shinsuzume", "Mitarashi and kinako dango, about ¥100 a stick, from 12:00. Cash only. Jan 4 not confirmed."),
-              ("Osu Uiro", "Bite-size uiro, five for ¥550 plus tax. Open 10:00 to 18:00 on Jan 4, confirmed."),
-              ("Senju", "Tenmusu, five for about ¥970, until 18:00. Jan 4 not confirmed.")],
-    "14:20": [("Free", "The big red temple at the west end of the arcades."), "The subway entrance is right beside it."],
-    "14:43": ["You then have 25 minutes to find the bus.",
-              ("Running early", "The 14:40 bus gives you 40 more minutes at Nabana. Leave Osu by 14:05.")],
+              ("Time", "This is a guess. You sit down when they call you, and waits of 1 to 2 hours are normal."),
+              ("Not into eel?", "Tempura set from ¥3,100 and sashimi set from ¥3,600.")],
+    "14:05": [("Eat", "The shrine's own sweet: soft rice cake around smooth red bean paste, with a bowl of matcha."),
+              ("Where", "One minute from Jingu-mae station. There's a takeaway counter too."),
+              ("Open", "9:00 to 18:00, last order 17:30, closed Wednesdays. New Year hours aren't posted."),
+              ("Cost", "Not listed online, so allow about ¥800."),
+              ("Lunch ran late?", "Skip the sit-down and buy a few to take with you.")],
+    "14:42": ["You then have 29 minutes to buy the Nabana tickets and find the bus.",
+              ("Running early", "The 14:09 gets in at 14:17, for the 14:40 bus. That's 40 more minutes at Nabana."),
+              ("Running late", "Trains run every few minutes, and the next buses are at 15:50 and 16:20.")],
     "15:20": ["The bus center is on the 4th floor of the Meitetsu building, by Meitetsu Nagoya station.",
               ("If it's full", "The next ones leave at 15:50 and 16:20."),
               ("Tickets", "Buy the Nabana ticket at a 7-Eleven or FamilyMart on the way: ¥3,000 instead of ¥3,200 at the gate.")],
@@ -194,7 +168,6 @@ POINTS.update({(S, k): v for k, v in {
     "17:00": [("Lights on", "About 17:10, when the chapel bell rings. That's last season's early-January time, and sunset is 16:54."),
               ("See", "The 200 m tunnel of light, the river of light, and this year's big show, Wild Paradise (野生の楽園), about 10 minutes long."),
               ("Warm up", "The Begonia Garden greenhouse is in your ticket."),
-              ("Soba", "Bashoan (芭蕉庵) does prawn kakiage soba for ¥1,900 if you're hungry. Its Jan 4 hours aren't confirmed."),
               ("Optional", "Island Fuji lifts you 45 m above the lights, ¥800, cash only. January hours not posted.")],
     "18:35": ["Be at the stop 10 minutes early, because nobody may stand.",
               ("Next buses", "18:50 gets in at 19:30, and 19:05 at 19:45. Both still leave time for dinner.")],
@@ -207,12 +180,9 @@ POINTS.update({(S, k): v for k, v in {
     "22:21": ["You have 12 minutes to change."],
 }.items()})
 SHOTS = {
-    "10:35": ["ng_atsuta", "ng_atsuta_dec", "ng_atsuta_jan", "ng_atsuta2", "ng_atsuta_dec2"],
-    "11:15": ["ng_kishimen"],
-    "11:50": ["ng_hitsu2", "ng_hitsu", "ng_hitsu3"],
-    "13:10": ["ng_banshoji", "ng_arcade", "ng_arcade_ny"],
-    "14:05": ["ng_dango", "ng_uiro", "ng_tenmusu"],
-    "14:20": ["ng_osu2", "ng_osu3"],
+    "11:55": ["ng_atsuta", "ng_atsuta_dec", "ng_atsuta_jan", "ng_atsuta2", "ng_atsuta_dec2"],
+    "13:00": ["ng_hitsu2", "ng_hitsu", "ng_hitsu3"],
+    "14:05": ["ng_kiyome", "ng_kiyome_ny", "ng_kiyome_shop"],
     "16:00": ["ng_bath"],
     "17:00": ["ng_tunnel", "ng_lights", "ng_chapel", "ng_reflect", "ng_park", "ng_begonia", "ng_fuji"],
     "19:25": ["ng_ebi", "ng_ebi2"],
@@ -222,11 +192,11 @@ TIPS = {
 }
 BOOK[S] = [
     ("Shinkansen seats, both ways", "advisable",
-     "¥11,500 each way for an ordinary reserved seat. JR Central's Dec 24 table showed seats on every morning train out, while some evening trains back were starting to fill. Aim for Nozomi 127 at 8:21 and Nozomi 494 at 20:33."),
+     "¥11,500 each way for an ordinary reserved seat. On Dec 30 at 9:12, JR's seat page showed plenty on Nozomi 139 at 9:39 and Nozomi 494 at 20:33. Of the trains back from 20:05 to 20:50, only the 20:05 was running low."),
     ("Dinner at Maruha Shokudo (optional)", "optional",
      "The JR Nagoya Station shop takes weekday bookings by phone from 17:00. Without one, you queue."),
     ("Eel lunch, onsen, lights and buses", "none",
-     "None of these can be booked. Give your name at Horaiken at 10:25, buy the Nabana ticket at a convenience store for ¥3,000, and tap Suica on the bus."),
+     "None of these can be booked. Give your name at Horaiken at 11:45, buy the Nabana ticket at a convenience store for ¥3,000, and tap Suica on the bus."),
 ]
 
 
@@ -240,63 +210,60 @@ def apply(trips, stop_map, legs):
     for k, v in L.items():
         legs[(S, k)] = v
     stop_map[S] = {k: v[0] for k, v in SHOTS.items()}
-    FOOD[S] = ["ng_hitsu2", "ng_kishimen", "ng_dango", "ng_ebi"]
+    FOOD[S] = ["ng_hitsu2", "ng_kiyome", "ng_tenmusu", "ng_ebi"]
     trips.append(dict(
         slug=S, order=7.5, name="Nagoya", ja="名古屋", date="Mon Jan 4", backup="", kind="Day trip",
-        tagline="Shinkansen out, New Year at Atsuta Shrine, Nagoya's eel, old arcades, then an onsen and a park full of lights.",
+        tagline="A 9 AM start, New Year at Atsuta Shrine, Nagoya's eel, then an onsen and a park full of lights.",
         hero="ng_hero", gallery=["ng_atsutabig", "ng_trainbig"], shots=SHOTS, phototips=TIPS, timeline=STEPS,
-        highlights=["Atsuta Shrine and eel lunch", "Osu arcades", "Onsen, then the winter lights"],
-        budget="about ¥38,500", leave="7:50 from Myogadani", home="22:33 at Myogadani",
+        highlights=["Atsuta Shrine and eel lunch", "Onsen, then the winter lights", "Giant fried prawns"],
+        budget="about ¥38,000", leave="9:06 from Myogadani", home="22:33 at Myogadani",
         checked="Dec 30, 2026",
         foot_note="Trains, opening days and prices were checked on Dec 30, 2026, for Jan 4. Check your train app and each place's own page on the day.",
         plan_note="Trains are for Mon Jan 4, read on Yahoo! Transit on Dec 30. The Nabana bus runs its holiday timetable that day. Walking times are estimates.",
         why_title="How the day works",
-        why=("It runs in one line with no doubling back: south to the shrine, up through Osu, back to Nagoya Station, then out to Nabana and home. "
-             "The shrine, the arcades and Osu Kannon are free. There is one soak, and a later bus or train behind every tight spot."),
+        why=("Two main stops and no rush: south to the shrine and lunch, back through Nagoya Station, then out to Nabana. "
+             "The eel wait is spent in the shrine, which is free. There is one soak, and a later bus or train behind every tight spot."),
         events=[
             "Atsuta Shrine is still in its New Year season. Hatsu-Ebisu (初えびす), the luck-in-business festival, starts there at midnight that night.",
             "Nabana no Sato's lights run until May 31, 2027. It closes on Jan 6 and 7, so Jan 4 is safe.",
             "Nagoya Castle's winter festival runs Jan 2 to 11.",
         ],
         plans=[dict(title="If you want to change the day", steps=[
-            ("", "Lunch runs late", "Skip the snacks, or take the 15:50 bus. You then reach Nabana at 16:25 and can soak after the lights instead."),
-            ("", "Swap Osu for Nagoya Castle", "Open 9:00 to 16:30 on Jan 4, ¥1,000. Osu is free and closer to the route, so it's the pick."),
-            ("", "Rain", "The arcades are covered, and the lights stay on in the rain. Island Fuji stops in bad weather."),
-            ("", "Home earlier", "Skip the sit-down dinner, buy tenmusu at the station and take the 20:05 or 20:20, which reach Tokyo at 21:42 and 21:57."),
+            ("", "Lunch runs late", "Skip the mochi stop, or take the 15:50 bus. You then reach Nabana at 16:25 and can soak after the lights instead."),
+            ("", "Lunch is quick", "Take the 14:40 bus and see the Begonia Garden before your soak."),
+            ("", "Rain", "The lights stay on in the rain, and the Begonia Garden and the onsen are indoors. Island Fuji stops in bad weather."),
+            ("", "Home earlier", "Skip the sit-down dinner, buy tenmusu at the station and take the 20:09 or 20:20, which reach Tokyo at 21:45 and 21:57."),
             ("", "A bigger onsen", "Yuami no Shima (湯あみの島) at Nagashima has far more baths, 9:30 to 23:00 on Jan 4, ¥1,900 from 15:00. It's a separate site, so it costs you most of the lights."),
         ])],
         budget_lines=[
             ("Shinkansen, both ways", "¥23,000"),
-            ("Trains in Tokyo and Nagoya", "¥1,056"),
+            ("Trains in Tokyo and Nagoya", "¥856"),
             ("Bus to Nabana and back", "¥2,600"),
             ("Nabana ticket, with a ¥1,000 coupon", "¥3,000"),
             ("Onsen, after the coupon", "¥300"),
             ("Eel lunch", "¥4,950"),
-            ("Kishimen, half a bowl each", "about ¥430"),
-            ("Osu snacks", "about ¥700"),
+            ("Kiyome mochi and matcha", "about ¥800, not confirmed"),
             ("Dinner", "about ¥2,300"),
         ],
         sights=[
             ("Atsuta Shrine", "Open all day", "Free"),
             ("Kusanagi Hall (optional)", "9:00 to 16:30", "¥500"),
-            ("Osu arcades and Banshoji", "Puppets at 14:00", "Free"),
-            ("Osu Kannon", "Listed as 6:00 to 19:00", "Free"),
             ("Nabana no Sato", "10:00 to 22:00 on Jan 4", "¥3,000 in advance, ¥3,200 at the gate"),
             ("Sato no Yu onsen", "From 11:00, last entry about 21:30", "¥1,300"),
             ("Closed that day", "Higashiyama Zoo, Tokugawa Art Museum, Toyota museum", "Not in the plan"),
         ],
         food=[
             ("Atsuta Horaiken, Jingu branch", "あつた蓬莱軒 神宮店", "Outside the shrine's south gate", "Hitsumabushi, eel over rice eaten three ways, ¥4,950.", "11:00 to 19:00 last order on Jan 4", HORAI_L),
-            ("Miya Kishimen", "宮きしめん 神宮店", "Inside Atsuta Shrine", "Flat Nagoya noodles in clear broth, about ¥850.", "9:00 to 17:30 on Jan 4, cash only", place(KISHI, "ChIJ-c22cxl6A2ARx4gE5g3fNxI")),
-            ("Shinsuzume and Osu Uiro", "新雀本店・大須ういろ 本店", "Osu arcades", "Dango at about ¥100 a stick, and bite-size uiro.", "Shinsuzume 12:00 to 19:00, not confirmed. Osu Uiro 10:00 to 18:00 on Jan 4", place(UIRO, "ChIJJ-0iCDN3A2ARlo-bQA5PRcE")),
+            ("Kiyome Saryo", "喜与女茶寮（きよめ餅総本家）", "By Jingu-mae station", "Kiyome mochi with matcha, the shrine's own rice cake.", "9:00 to 18:00, last order 17:30. New Year hours not posted", KIYO_L),
+            ("Senju tenmusu, for the train", "天むす 千寿 エスカ", "Esca mall, Nagoya Station", "Small rice balls with a prawn tempura inside, if you skip the sit-down dinner.", "Listed as 10:00 to 20:30", "天むす 千寿 エスカ 名古屋"),
             ("Maruha Shokudo, JR Nagoya Station", "まるは食堂 JR名古屋駅店", "Umaimon-dori, Hirokoji exit", "Jumbo fried prawns and sashimi, about ¥2,000 to ¥2,300 a set. Backup: Yabaton for miso katsu in the Esca mall, listed as 11:00 to 22:00.", "Last order 20:30", place(MARU, "ChIJAanjZOd2A2ARGVmLD2Rf8j0")),
         ],
         watch=[
             "You can't sit on a Nozomi without a reservation that day. An unreserved ticket only lets you stand by the doors.",
             "The Nabana bus takes no standing passengers. If it's full, you wait for the next one.",
-            "Horaiken can stop taking names early when the wait gets long, so go there before the shrine.",
+            "Horaiken is busiest around noon and can stop taking names early, so go there before the shrine.",
             "Sato no Yu doesn't allow tattoos.",
-            "Carry some cash: Miya Kishimen, the dango stall and Island Fuji take nothing else.",
+            "Carry some cash. Island Fuji takes nothing else.",
         ],
         weather="Forecast read Dec 30 for Nagoya: sunny with some cloud, 0 to 8°C, 20% chance of rain. Nabana is open ground and cold after dark, so bring gloves and a hat for after the bath.",
     ))
