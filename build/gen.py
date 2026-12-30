@@ -122,6 +122,36 @@ def mapbtn(q, label="Map"):
 NODATE = "Date not set"  # a plan kept for later: no calendar day, listed last
 
 
+import datetime as _dt
+TODAY = (_dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(hours=9)).date().isoformat()  # Japan date at build time
+_MON = {"Dec": ("2026", "12"), "Jan": ("2027", "01")}
+
+
+def iso(t):
+    # "Fri Dec 25" -> "2026-12-25"; None for a plan with no date
+    if t["date"] == NODATE:
+        return None
+    _, mo, d = t["date"].split()
+    y, m = _MON[mo]
+    return f"{y}-{m}-{int(d):02d}"
+
+
+def dattr(d):
+    # data-d attribute plus a "past" class if the day is over in Japan; the page script re-checks each visit
+    if not d:
+        return ""
+    return f' data-d="{d}"' + (' data-past="1"' if d < TODAY else "")
+
+
+# Moves finished days out of view: any element with data-d earlier than today's date in Japan gets data-past.
+PAST_JS = ("<script>(function(){var t=new Date(Date.now()+324e5).toISOString().slice(0,10),n={up:0,old:0};"
+           "document.querySelectorAll('[data-d]').forEach(function(e){var p=e.getAttribute('data-d')<t;"
+           "if(p)e.setAttribute('data-past','1');else e.removeAttribute('data-past');"
+           "if(e.hasAttribute('data-count'))n[p?'old':'up']++;});"
+           "document.querySelectorAll('[data-n]').forEach(function(e){e.textContent=n[e.getAttribute('data-n')];});"
+           "var z=document.getElementById('oldnone');if(z)z.hidden=n.old>0;})();</script>")
+
+
 def daynum(t):
     # "Fri Dec 25" -> ("Fri", "Dec", "25")
     return t["date"].split()
@@ -145,12 +175,14 @@ def daynav(cur):
         wd, mo, d = daynum(t)
         col, short = THEME[t["slug"]]
         on = ' aria-current="page" class="on"' if cur == t["slug"] else ""
-        chips.append(f'<a href="/{t["slug"]}.html" style="--c:{col}"{on}><b>{"Saved" if t["date"] == NODATE else f"{mo} {d}"}</b><span>{short}</span></a>')
+        chips.append(f'<a href="/{t["slug"]}.html" style="--c:{col}"{on}{dattr(iso(t))}><b>{"Saved" if t["date"] == NODATE else f"{mo} {d}"}</b><span>{short}</span></a>')
     home = ' aria-current="page" class="on"' if cur == "home" else ""
     roll = ' aria-current="page" class="on"' if cur == "roll" else ""
+    old = ' aria-current="page" class="on"' if cur == "old" else ""
     return (f'<nav class="daynav" aria-label="Trips"><a href="/"{home} style="--c:#2b2a27">'
             f'<b>All</b><span>Overview</span></a>'
-            f'<a href="/roll.html"{roll} style="--c:{ACCENT}"><b>Roll</b><span>Ideas</span></a>{"".join(chips)}</nav>')
+            f'<a href="/roll.html"{roll} style="--c:{ACCENT}"><b>Roll</b><span>Ideas</span></a>'
+            f'<a href="/old.html"{old} style="--c:#6b6a65"><b>Old</b><span>Done trips</span></a>{"".join(chips)}</nav>')
 
 
 def page(title, body, desc, cur, color=ACCENT, preload=None, checked=CHECKED):
@@ -174,6 +206,7 @@ def page(title, body, desc, cur, color=ACCENT, preload=None, checked=CHECKED):
 <p>{e(checked)}</p>
 <p>Photos from Wikimedia Commons under their own licenses. <a href="/credits.html">Photo credits</a></p>
 </footer>
+{PAST_JS}
 </body>
 </html>
 """
@@ -402,21 +435,22 @@ def index():
     bydate = {daynum(t)[1] + " " + daynum(t)[2]: t for t in TS}
     days = [("Fri", "Dec", "25"), ("Sat", "Dec", "26"), ("Sun", "Dec", "27"), ("Mon", "Dec", "28"), ("Tue", "Dec", "29"),
             ("Wed", "Dec", "30"), ("Thu", "Dec", "31"), ("Fri", "Jan", "1"), ("Sat", "Jan", "2"), ("Sun", "Jan", "3"), ("Mon", "Jan", "4")]
-    cal = [f'<a class="day trip movie" href="#booked" style="--c:#9a3b2f"><small>Sun</small><b>20</b><span>Movie</span></a>',
-           '<div class="day gap" aria-hidden="true"><span>…</span></div>']
+    cal = [f'<a class="day trip movie" href="#booked" style="--c:#9a3b2f"{dattr("2026-12-20")}><small>Sun</small><b>20</b><span>Movie</span></a>',
+           f'<div class="day gap" aria-hidden="true"{dattr("2026-12-21")}><span>…</span></div>']
     for wd, mo, d in days:
         t = bydate.get(f"{mo} {d}")
+        da = dattr(f"{_MON[mo][0]}-{_MON[mo][1]}-{int(d):02d}")
         if t:
             col, short = THEME[t["slug"]]
-            cal.append(f'<a class="day trip" href="/{t["slug"]}.html" style="--c:{col}"><small>{wd}</small><b>{d}</b><span>{short}</span></a>')
+            cal.append(f'<a class="day trip" href="/{t["slug"]}.html" style="--c:{col}"{da}><small>{wd}</small><b>{d}</b><span>{short}</span></a>')
         else:
-            cal.append(f'<div class="day free"><small>{wd}</small><b>{d}</b><span>Free</span></div>')
+            cal.append(f'<div class="day free"{da}><small>{wd}</small><b>{d}</b><span>Free</span></div>')
     cards = []
     for t in TS:
         i = IMG[t.get("page_hero", t["hero"])]
         col, short = THEME[t["slug"]]
         hl = "".join(f"<li>{e(h)}</li>" for h in highlights(t))
-        cards.append(f"""<a class="tcard" href="/{t['slug']}.html" style="--c:{col}">
+        cards.append(f"""<a class="tcard" href="/{t['slug']}.html" style="--c:{col}"{dattr(iso(t))}{' data-count="1"' if iso(t) else ""}>
 <div class="tcimg">{img(t.get('page_hero', t['hero']))}</div>
 <div class="tcbody"><p class="eyebrow">{e(t['date'])} · {e(t['budget'])}</p><h2>{e(t['name'])} <span class="ja">{e(t['ja'])}</span></h2><p>{e(t['tagline'])}</p>
 <ul class="hl">{hl}</ul>
@@ -427,24 +461,24 @@ def index():
         for what, lv, note in BOOK.get(t["slug"], []):
             if lv == "advisable":
                 col, _ = THEME[t["slug"]]
-                tobook.append(f'<li style="--c:{col}"><a href="/{t["slug"]}.html#book"><b>{e(t["name"])} · {e(t["date"])}</b><span>{e(what)}. {e(note.split(". ")[0])}.</span></a></li>')
+                tobook.append(f'<li style="--c:{col}"{dattr(iso(t))}><a href="/{t["slug"]}.html#book"><b>{e(t["name"])} · {e(t["date"])}</b><span>{e(what)}. {e(note.split(". ")[0])}.</span></a></li>')
     booked = []
     for t in TS:
         for what, lv, note in BOOK.get(t["slug"], []):
             if lv == "booked":
                 col, _ = THEME[t["slug"]]
                 if t["slug"] != "nikko":
-                    booked.append(f'<li style="--c:{col}"><a href="/{t["slug"]}.html#book"><b>{e(t["name"])} · {e(t["date"])}</b><span>{e(what)}: {e(note)}</span></a></li>')
+                    booked.append(f'<li style="--c:{col}"{dattr(iso(t))}><a href="/{t["slug"]}.html#book"><b>{e(t["name"])} · {e(t["date"])}</b><span>{e(what)}: {e(note)}</span></a></li>')
                     continue
-                booked.append(f'<li style="--c:{col}"><a href="/{t["slug"]}.html#book"><b>{e(t["name"])} · {e(t["date"])}</b><span>Revaty Kegon 1 at 6:30 from Asakusa, Revaty Kegon 46 at 17:22 back, car 1, seat 9A (Asakusa 19:15). Show Tobu’s confirmation mail to board, plus a regular fare ticket.</span></a></li>')
+                booked.append(f'<li style="--c:{col}"{dattr(iso(t))}><a href="/{t["slug"]}.html#book"><b>{e(t["name"])} · {e(t["date"])}</b><span>Revaty Kegon 1 at 6:30 from Asakusa, Revaty Kegon 46 at 17:22 back, car 1, seat 9A (Asakusa 19:15). Show Tobu’s confirmation mail to board, plus a regular fare ticket.</span></a></li>')
     mv = MOVIE
-    booked.insert(0, f'<li style="--c:#9a3b2f"><a href="{e(mv["map"])}" target="_blank" rel="noopener"><b>{e(mv["title"])} · {e(mv["date"])}</b><span>{e(mv["when"])}, {e(mv["where"])}. {e(mv["seat"])}. {e(mv["how"])}</span></a></li>')
+    booked.insert(0, f'<li style="--c:#9a3b2f"{dattr("2026-12-20")}><a href="{e(mv["map"])}" target="_blank" rel="noopener"><b>{e(mv["title"])} · {e(mv["date"])}</b><span>{e(mv["when"])}, {e(mv["where"])}. {e(mv["seat"])}. {e(mv["how"])}</span></a></li>')
     body = f"""<main class="home">
 <div class="wrap">
 <header class="intro"><p class="eyebrow">Dec 20, 2026 to Jan 4, 2027</p>
-<h1>Eight winter day trips and a shopping day</h1>
-<p class="lede">Back home every night. Hour-by-hour plans with trains, fares, food and festivals.</p>
-<p class="herostats"><span><b>7</b> trips</span><span><b>1</b> shopping day</span><span><b>~¥107,000</b> in total</span><span><b>1</b> saved for later</span></p></header>
+<h1>Your winter break, what's next</h1>
+<p class="lede">Back home every night. Hour-by-hour plans with trains, fares, food and festivals. Only today's and coming days show here; finished trips move to the Old tab by themselves.</p>
+<p class="herostats"><span><b data-n="up">{sum(1 for t in TS if iso(t) and iso(t) >= TODAY)}</b> coming up</span><span><b>1</b> saved for later</span><a href="/old.html"><b data-n="old">{sum(1 for t in TS if iso(t) and iso(t) < TODAY)}</b> done, in Old</a></p></header>
 <figure class="heroimg">{img('hakone_torii', eager=True)}<figcaption>{e(hero['cap'])}. {credit(hero)}</figcaption></figure>
 <section><h2>Your break at a glance</h2><div class="cal">{''.join(cal)}</div>
 <p class="note">Free days double as backup dates if the weather turns.</p></section>
@@ -570,6 +604,28 @@ document.querySelectorAll('[data-len]').forEach(function(b){b.onclick=function()
 $('when').value=tokyoToday();$('when').onchange=build;$('rollbtn').onclick=roll;face(5);build();
 })();
 """
+
+
+def old_page():
+    cards = []
+    for t in sorted([t for t in TS if iso(t)], key=iso, reverse=True):
+        i = IMG[t.get("page_hero", t["hero"])]
+        col, short = THEME[t["slug"]]
+        ja = ' <a class="oldja" href="/manazuru-ja.html" lang="ja">日本語</a>' if t["slug"] == "manazuru" else ""
+        cards.append(f"""<div class="tcard oldcard" style="--c:{col}"{dattr(iso(t))} data-count="1">
+<a class="tcimg" href="/{t['slug']}.html">{img(t.get('page_hero', t['hero']))}</a>
+<div class="tcbody"><p class="eyebrow">{e(t['date'])}</p><h2><a href="/{t['slug']}.html">{e(t['name'])}</a> <span class="ja">{e(t['ja'])}</span></h2><p>{e(t['tagline'])}</p>
+<p class="meta"><a href="/{t['slug']}.html">Open the plan</a>{ja}</p>
+<p class="credit">Photo: {e(i['author'])}, {e(i['lic'])}</p></div></div>""")
+    body = f"""<main class="home oldpage">
+<div class="wrap">
+<header class="intro"><p class="eyebrow">Old</p><h1>Finished trips</h1>
+<p class="lede">Trips whose day has passed, newest first. Each plan is kept as it was on the day.</p></header>
+<p class="note" id="oldnone" hidden>No finished trips yet.</p>
+<section class="cards">{''.join(cards)}</section>
+</div>
+</main>"""
+    return page("Old trips · finished winter day trips", body, "Finished winter day trips, kept for reference.", "old", "#6b6a65")
 
 
 def roll_page():
@@ -716,7 +772,11 @@ background:rgba(250,249,245,.92);backdrop-filter:blur(12px);-webkit-backdrop-fil
 .plain{padding-top:2rem}
 .intro{padding:2.4rem 0 1.4rem}
 .herostats{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin:1rem 0 0;font-size:.9rem;color:var(--mute)}
-.herostats b{color:var(--ink);font-weight:600}
+.herostats b{color:var(--ink);font-weight:600}.herostats a{color:inherit}
+.daynav a[data-past]:not(.on){display:none}
+.home:not(.oldpage) [data-past]{display:none}
+.oldpage .tcard:not([data-past]){display:none}
+.oldcard{text-decoration:none}.oldcard h2 a{color:inherit;text-decoration:none}.oldcard .meta a{color:var(--c);font-weight:500}.oldja{margin-left:.8rem}
 .heroimg{margin:0;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--soft)}
 .heroimg img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
 .heroimg figcaption{font-size:.7rem;color:var(--mute);padding:.5rem .85rem;background:var(--card)}
@@ -891,6 +951,7 @@ for t in TS:
 open(os.path.join(OUT, "index.html"), "w").write(index())
 open(os.path.join(OUT, "credits.html"), "w").write(credits())
 open(os.path.join(OUT, "roll.html"), "w").write(roll_page())
+open(os.path.join(OUT, "old.html"), "w").write(old_page())
 open(os.path.join(OUT, "style.css"), "w").write(CSS.strip() + "\n" + ROLL_CSS.strip() + "\n" + rides.CSS.strip() + "\n")
 open(os.path.join(OUT, "README.md"), "w").write(
     "# Winter day trips from Tokyo\n\nStatic site: eight hour-by-hour winter day trips (Dec 25, 2026 to Jan 4, 2027). "

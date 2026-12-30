@@ -1,5 +1,7 @@
 # Japanese text for the Sat Dec 26 page (manazuru-ja.html), keyed by the English text on manazuru.html.
 T = {
+ "Old": "過去",
+ "Done trips": "終わった旅",
  "Manazuru + Hakone-Yumoto day trip · Sat Dec 26": "真鶴＋箱根湯本 日帰り旅 · 12月26日（土）",
  "Cape Manazuru's rocky shore and forest in the morning, sea urchin by the harbour, a horse ride, then one riverside soak and dinner at Tenzan.": "朝は真鶴岬の磯と森、昼は港でウニ、乗馬のあとは天山で川沿いの温泉と夕食。",
  "Winter Day Trips": "冬の日帰り旅",

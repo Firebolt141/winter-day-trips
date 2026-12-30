@@ -28,7 +28,11 @@ background:rgba(250,249,245,.92);backdrop-filter:blur(12px);-webkit-backdrop-fil
 .plain{padding-top:2rem}
 .intro{padding:2.4rem 0 1.4rem}
 .herostats{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin:1rem 0 0;font-size:.9rem;color:var(--mute)}
-.herostats b{color:var(--ink);font-weight:600}
+.herostats b{color:var(--ink);font-weight:600}.herostats a{color:inherit}
+.daynav a[data-past]:not(.on){display:none}
+.home:not(.oldpage) [data-past]{display:none}
+.oldpage .tcard:not([data-past]){display:none}
+.oldcard{text-decoration:none}.oldcard h2 a{color:inherit;text-decoration:none}.oldcard .meta a{color:var(--c);font-weight:500}.oldja{margin-left:.8rem}
 .heroimg{margin:0;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--soft)}
 .heroimg img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
 .heroimg figcaption{font-size:.7rem;color:var(--mute);padding:.5rem .85rem;background:var(--card)}
