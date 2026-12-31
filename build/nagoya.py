@@ -16,6 +16,8 @@ LINES.setdefault("HG", ("ring", "#e8a400", "H", "Subway Higashiyama Line"))
 LINES.setdefault("MJ", ("ring", "#8a5fa8", "M", "Subway Meijo Line"))
 LINES.setdefault("ME", ("ring", "#8a5fa8", "E", "Subway Meiko Line"))
 LINES.setdefault("CA", ("sq", "#f77321", "CA", "JR Tokaido Line"))
+LINES.setdefault("SD", ("ring", "#c8102e", "S", "Subway Sakura-dori Line"))
+LINES.setdefault("AN", ("sq", "#0068b7", "AN", "Aonami Line"))
 LINES.setdefault("NBUS", ("bus", "#c8102e", "", "Meitetsu Bus and Mie Kotsu"))
 
 # file: (author, licence, width). Read from the Commons API on Dec 30 2026.
@@ -64,6 +66,14 @@ stops.LIC.update({
     "Geministar_III_at_Cosmo_Planetarium_Shibuya.jpg": ("Syced", "CC0", 4080),
     "Ebi_Fry_003.jpg": ("Ocdp", "CC0", 4288),
     "Fried_Shrimp_Kurofunetei.jpg": ("さえぼー", "CC BY-SA 4.0", 4032),
+    "Old_Fuji_Icebreaker_-_Nagoya_Port_-_Japan_(15676645000).jpg": ("Cesar I. Martins", "CC BY 2.0", 5184),
+    "Main_cabin_Fuji_Icebreaker_-_Nagoya_Port_-_Japan_(15838197216).jpg": ("Cesar I. Martins", "CC BY 2.0", 5184),
+    "Take_a_sleep_into_the_Fuji_Icebreaker_-_Nagoya_Port_-_Japan_(15241707624).jpg": ("Cesar I. Martins", "CC BY 2.0", 5184),
+    "Its_raining_cats_and_cats_(8294831941).jpg": ("Takashi Hososhima", "CC BY-SA 2.0", 4928),
+    "Munchkin_Scottish_fold_cat_perching_at_cat_cafe_in_Shibuya.jpg": ("Grendelkhan", "CC BY-SA 4.0", 4048),
+    "Fergus_McCreadie_Trio_Oslo_Jazzfestival_2023_(181344).jpg": ("Tore Sætre", "CC BY-SA 4.0", 6720),
+    "Entrance_of_Legoland_Japan_-_3.jpg": ("KKPCW", "CC BY-SA 4.0", 1800),
+    "Pirate_ship_-_flickr_32708076264_c070a4e0ac_o.jpg": ("S.Brickman", "CC BY-SA 2.0", 6000),
 })
 PLACE.add("ng_kiyome_shop")
 PH.update({k: _entry(f, c) for k, (f, c) in {
@@ -109,6 +119,14 @@ PH.update({k: _entry(f, c) for k, (f, c) in {
     "ng_projector": ("Geministar_III_at_Cosmo_Planetarium_Shibuya.jpg", "A planetarium projector in Tokyo, April 2023. Not a photo of this one"),
     "ng_steel": ("Steel_Dragon_2000.JPG", "Steel Dragon 2000 at Nagashima Spa Land, August 2015"),
     "ng_ebi": ("Ebi_Fry_003.jpg", "Ebi fry, breaded fried prawns"),
+    "ng_fuji": ("Old_Fuji_Icebreaker_-_Nagoya_Port_-_Japan_(15676645000).jpg", "The icebreaker Fuji at the port, July 2014"),
+    "ng_fuji2": ("Main_cabin_Fuji_Icebreaker_-_Nagoya_Port_-_Japan_(15838197216).jpg", "On the bridge of the Fuji, July 2014"),
+    "ng_fuji3": ("Take_a_sleep_into_the_Fuji_Icebreaker_-_Nagoya_Port_-_Japan_(15241707624).jpg", "The crew's bunks on the Fuji, July 2014"),
+    "ng_cats": ("Its_raining_cats_and_cats_(8294831941).jpg", "A cat café in Tokyo, December 2012. Not a photo of MOCHA Sakae"),
+    "ng_cats2": ("Munchkin_Scottish_fold_cat_perching_at_cat_cafe_in_Shibuya.jpg", "A cat café in Shibuya, April 2018. Not a photo of MOCHA Sakae"),
+    "ng_jazz": ("Fergus_McCreadie_Trio_Oslo_Jazzfestival_2023_(181344).jpg", "A jazz trio in Oslo, August 2023. Not a photo of Swing"),
+    "ng_lego": ("Entrance_of_Legoland_Japan_-_3.jpg", "The entrance of Legoland Japan, April 2017"),
+    "ng_lego2": ("Pirate_ship_-_flickr_32708076264_c070a4e0ac_o.jpg", "The pirate ship at Legoland Japan, March 2017"),
     "ng_ebi2": ("Fried_Shrimp_Kurofunetei.jpg", "Fried prawns with tartar sauce, August 2023"),
 }.items()})
 
@@ -140,6 +158,10 @@ MATSU_L = place("35.1203017,136.9092333", "ChIJWbmdbiJ6A2ARhqiLti9TL3E")
 NAO_L = place("35.1229618,136.9109921", "ChIJ0zsOahh6A2ARoIBod3qB3cg")
 SUZU_L = place("35.1696795,136.8803048", "ChIJGbVJGuZ2A2ARTstde4lrLYE")
 MAGU_L = place("35.1693976,136.8804263", "ChIJGbVJGuZ2A2AR5h-lnsgfGMk")
+FUJI_L = place("35.0906823,136.8805725", "ChIJGxcnYAp5A2AR817TMEMoYZs")
+MOCHA_L = place("35.1627829,136.9075118", "ChIJsZjgKsxwA2ARaKFZfcMjU00")
+SWING_L = place("35.1698368,136.9185085", "ChIJhf4_ttxwA2ARJBZZSrGdhaE")
+LEGO_L = place("35.0506065,136.8438293", "ChIJzd5Pasd4A2ARRQZrV29qbmc")
 MARU_L = place(MARU, "ChIJAanjZOd2A2ARGVmLD2Rf8j0")
 
 # Before you meet: the same in every plan.
@@ -157,6 +179,8 @@ MYO, TYO, NGO = ("Myogadani", "茗荷谷"), ("Tokyo", "東京"), ("Nagoya", "名
 SKE, NJO, KNY = ("Sakae", "栄"), ("Nagoyajo", "名古屋城"), ("Kanayama", "金山")
 JGM, NKO, MIN, KAM = ("Jingu-mae", "神宮前"), ("Nagoyako", "名古屋港"), ("Minatokuyakusho", "港区役所"), ("Kamejima", "亀島")
 BC, SPA = ("Meitetsu Bus Center", "名鉄バスセンター"), ("Nagashima Onsen", "長島温泉")
+HSY = ("Hisaya-odori", "久屋大通")
+YAB, SHS, KJF = ("Yabacho", "矢場町"), ("Shinsakae-machi", "新栄町"), ("Kinjo-futo", "金城ふ頭")
 CCW = ("Counterclockwise, for Sakae and Kanayama", "左回り 栄・金山方面")
 NORTH = ("For Kanayama, Sakae and Ozone", "金山・栄・大曽根方面")
 THRU = "Subway Meijo and Meiko Lines"
@@ -369,6 +393,109 @@ AFTER = [
              "18:30": DINNER_P},
          shots={"13:55": ["ng_nana"], "15:05": ["ng_steel"], "18:30": DINNER_SH}, tips={}),
 ]
+# Cat Cafe MOCHA Sakae: 10:00 to 20:00, last entry 19:30, no New Year change posted (its own page, read Dec 31).
+CAT_P = [("What", "A big room of cats to play with or just sit beside. Free drinks are included, and cat treats are ¥550."),
+         ("Cost", "¥1,100 for the first 30 minutes, or ¥1,400 on busy days, then ¥220 for every 10 more. An hour is about ¥1,760 to ¥2,060."),
+         ("No booking", "You walk in, and there can be a wait. Open 10:00 to 20:00, no New Year change posted."),
+         ("Where", "2nd floor, about 1 minute from Yabacho station.")]
+
+
+def cats(tm):
+    return (tm, "Cat Cafe MOCHA, Sakae", "猫カフェMOCHA 名古屋栄店", "", MOCHA_L, "see")
+
+
+AFTER += [
+    dict(key="fuji", title="Orca, an icebreaker and a cat café", photo="ng_fuji",
+         what="The port, a real Antarctic ship, then an hour with cats.", meet="14:00, Nagoyako station", cost="About ¥5,200 each, plus dinner",
+         steps=PORT_STEPS + [
+             ("15:55", "The icebreaker Fuji", "南極観測船ふじ", "", FUJI_L, "see"),
+             ("16:44", "Nagoyako 16:44 → Yabacho 17:02", "名古屋港→矢場町", "", MOCHA_L, "go"),
+             cats("17:05"),
+             ("18:12", "Yabacho 18:12 → Nagoya 18:21", "矢場町→名古屋", "", "名古屋駅", "go"),
+             dinner("18:35")] + HOME,
+         legs=dict(PORT_L, **{"16:44": ("train", "18 min, no change", "¥270"), "18:12": ("train", "9 min, 1 change", "¥240")}),
+         rides=dict(PORT_R, **{
+             "16:44": [ride("ME", "16:44", NKO, YAB, "17:02", NORTH, "Platform 1 or 2", "", "The train starts here.", THRU)],
+             "18:12": [ride("MJ", "18:12", YAB, SKE, "18:13", ("Clockwise, for Sakae and Ozone", "右回り 栄・大曽根方面"), "Platform 2", "", "One stop."),
+                       ride("HG", "18:16", SKE, NGO, "18:21", ("Takabata-bound", "高畑行"), "Platform 2", "", "Two stops.")]}),
+         points=dict(PORT_P, **{
+             "15:55": [("What", "The ship that took Japan's Antarctic teams south from 1965 to 1983. You walk through the engine room, the cabins and the bridge."),
+                       ("Cost", "¥300. Open 9:30 to 17:00 on Jan 4, last entry 16:30."),
+                       ("Find", "The statues of Taro and Jiro, the two sled dogs who survived a year alone in Antarctica."),
+                       ("Where", "Moored beside the aquarium, a few minutes on foot. Leave by 16:35.")],
+             "16:44": [("Missed it?", "Trains leave every few minutes, and you just lose a little cat time.")],
+             "17:05": CAT_P + [("Leave by", "18:05.")],
+             "18:12": [("Missed it?", "Both lines run every few minutes.")],
+             "18:35": DINNER_P}),
+         shots=dict(PORT_SH, **{"15:55": ["ng_fuji", "ng_fuji2", "ng_fuji3"], "17:05": ["ng_cats", "ng_cats2"], "18:35": DINNER_SH}), tips=PORT_T),
+    dict(key="jazz", title="Shrine, cats and live jazz", photo="ng_jazz",
+         what="A night out. Home about 15 minutes later than the others.", meet="14:00, Jingu-mae station", cost="About ¥7,500 each, plus dinner and drinks",
+         steps=AFTER[0]["steps"][:4] + [
+             ("15:06", "Jingu-mae 15:06 → Yabacho 15:21", "神宮前→矢場町", "", MOCHA_L, "go"),
+             cats("15:30"),
+             ("16:41", "Yabacho 16:41 → Nagoya 16:51", "矢場町→名古屋", "", "名古屋駅", "go"),
+             dinner("17:00"),
+             ("18:25", "Nagoya 18:25 → Shinsakae-machi 18:32", "名古屋→新栄町", "", SWING_L, "go"),
+             ("19:00", "Live jazz at Swing, first set", "Jazz Spot Swing", "", SWING_L, "see"),
+             ("20:21", "Shinsakae-machi 20:21 → Nagoya 20:28", "新栄町→名古屋", "", "名古屋駅", "go"),
+             ("20:50", "Nagoya 20:50 → Tokyo 22:24", "名古屋→東京", "", "東京駅", "go"),
+             ("22:37", "Tokyo 22:37 → Myogadani 22:48", "東京→茗荷谷", "", "茗荷谷駅", "go")],
+         legs={"13:29": AFTER[0]["legs"]["13:29"], "15:06": ("train", "15 min, 1 change", "¥390"), "16:41": ("train", "10 min, 1 change", "¥240"),
+               "18:25": ("train", "7 min, no change", "¥240"), "20:21": ("train", "7 min, no change", "¥240"),
+               "20:50": ("train", "1h34", "¥11,500 reserved"), "22:37": ("train", "11 min, no change", "¥178")},
+         rides={
+             "13:29": AFTER[0]["rides"]["13:29"],
+             "15:06": [AFTER[0]["rides"]["15:06"][0],
+                       ride("MJ", "15:16", KNY, YAB, "15:21", ("Clockwise, for Sakae and Ozone", "右回り 栄・大曽根方面"), "Platform 3", "", "")],
+             "16:41": [ride("MJ", "16:41", YAB, SKE, "16:42", ("Clockwise, for Sakae and Ozone", "右回り 栄・大曽根方面"), "Platform 2", "", "One stop."),
+                       ride("HG", "16:46", SKE, NGO, "16:51", ("Takabata-bound", "高畑行"), "Platform 2", "", "Two stops.")],
+             "18:25": [ride("HG", "18:25", NGO, SHS, "18:32", ("Fujigaoka-bound", "藤が丘行"), "Platform 1", "", "Leave by exit 1, then 2 minutes on foot.")],
+             "20:21": [ride("HG", "20:21", SHS, NGO, "20:28", ("Takabata-bound", "高畑行"), "Platform 2", "", "")],
+             "20:50": [ride("SK", "20:50", NGO, TYO, "22:24", ("Tokyo-bound", "東京行"), "Platform 14", "", "Arrives on platform 18.", "Nozomi 196 のぞみ196号")],
+             "22:37": [ride("M", "22:37", TYO, MYO, "22:48", ("Ikebukuro-bound", "池袋行"), "Platform 2", "17", "Six stops.")]},
+         points=dict({k: AFTER[0]["points"][k] for k in ("13:29", "14:00", "14:05", "14:55")}, **{
+             "15:06": [("Missed it?", "Both lines run every few minutes.")],
+             "15:30": CAT_P + [("Leave by", "16:35.")],
+             "16:41": [("Shorter cat time?", "Leave earlier and you get a longer dinner.")],
+             "17:00": [p for p in DINNER_P if p[0] != "Leave by"] + [("Early dinner", "Suzunami serves from 16:30. The live comes after, so be out by 18:15.")],
+             "18:25": [("Missed it?", "Trains run every few minutes, and doors open well before the first set.")],
+             "19:00": [("Who", "Yuko Kawabata (川鰭祐子) on vocals, with a trio."),
+                       ("Cost", "¥3,850 for the music. Food and drinks are extra."),
+                       ("Confirm first", "A jazz listings site has this show on Jan 4, but I couldn't find it on Swing's own site, and Swing was closed on Jan 4 last season. Call before you count on it."),
+                       ("If it's closed", "Jazz inn LOVELY has a 19:30 show listed that night."),
+                       ("Leave by", "20:12, after the first set. The second starts at 20:30.")],
+             "20:21": [("Running late?", "The 21:06 Nozomi reaches Tokyo at 22:42.")],
+             "20:50": [("Different train", "This plan needs seats on Nozomi 196, not Nozomi 494.")],
+             "22:37": ["You have 13 minutes to change."]}),
+         shots={"14:05": ["ng_atsuta", "ng_atsuta_dec"], "14:55": ["ng_kiyome", "ng_kiyome_ny"], "15:30": ["ng_cats2", "ng_cats"], "17:00": DINNER_SH, "19:00": ["ng_jazz"]}, tips={}),
+    dict(key="lego", title="Legoland Japan", photo="ng_lego",
+         what="Lego rides and mini cities. The priciest, for about 2 hours 20 minutes.", meet="13:50, Aonami Line gate at Nagoya Station", cost="About ¥8,000 to ¥8,700 each, plus dinner",
+         steps=[
+             ("13:29", "Solo: Nagoyajo 13:29 → Nagoya 13:42", "名古屋城→名古屋", "", "あおなみ線 名古屋駅", "go"),
+             ("13:50", "Meet at the Aonami Line gate, Nagoya Station", "あおなみ線 名古屋駅 改札で待ち合わせ", "", "あおなみ線 名古屋駅", "tip"),
+             ("14:00", "Nagoya 14:00 → Kinjo-futo 14:24", "名古屋→金城ふ頭", "", LEGO_L, "go"),
+             ("14:40", "Legoland until 17:00", "レゴランド・ジャパン", "", LEGO_L, "see"),
+             ("17:21", "Kinjo-futo 17:21 → Nagoya 17:44", "金城ふ頭→名古屋", "", "名古屋駅", "go"),
+             dinner("18:00")] + HOME,
+         legs={"13:29": ("train", "13 min, 1 change", "¥240"), "14:00": ("train", "24 min, no change", "¥360"), "17:21": ("train", "23 min, no change", "¥360")},
+         rides={
+             "13:29": [ride("MJ", "13:29", NJO, HSY, "13:31", CCW, "Platform 1", "", "One stop."),
+                       ride("SD", "13:37", HSY, NGO, "13:42", ("Taiko-dori-bound", "太閤通行"), "Platform 4", "", "Then follow the あおなみ線 signs.")],
+             "14:00": [ride("AN", "14:00", NGO, KJF, "14:24", ("Kinjo-futo-bound", "金城ふ頭行"), "Platform 1 or 2", "", "The train starts here, so you get seats. Ride to the last stop.")],
+             "17:21": [ride("AN", "17:21", KJF, NGO, "17:44", ("Nagoya-bound", "名古屋行"), "Platform 1 or 2", "", "The train starts here.")]},
+         points={
+             "13:29": [("Tight?", "Leave the castle by 13:10. If you miss it, the next Aonami train still leaves you most of the afternoon.")],
+             "13:50": [("Where", "The Aonami Line has its own gate inside Nagoya Station. Follow the あおなみ線 signs.")],
+             "14:00": [("Missed it?", "Take the next one from the same platforms.")],
+             "14:40": [("Cost", "About ¥7,000 online by the day before, or up to about ¥7,700 on the day. I found no cheaper afternoon ticket. Tickets can't be refunded."),
+                       ("Hours", "10:00 to 17:00 on Jan 4."),
+                       ("Who it suits", "It's built for families with younger kids, so the rides are gentle. Go for the Lego, not the thrills."),
+                       ("See", "Miniland, with Japanese cities built from Lego bricks, and the submarine ride."),
+                       ("Before you go", "Rides can close for checks. Look at the park's own closure page that morning.")],
+             "17:21": [("Missed it?", "Take the next one. You have plenty of time before dinner.")],
+             "18:00": DINNER_P},
+         shots={"14:40": ["ng_lego", "ng_lego2"], "18:00": DINNER_SH}, tips={}),
+]
 for o in AFTER:
     k = S + "-" + o["key"]
     SLUGS.add(k)
@@ -382,9 +509,13 @@ BOOK[S] = [
      "¥10,560 each way per person, ¥21,120 for the round trip, so ¥1,880 less. Out: Hikari 637, Tokyo 9:36 to Nagoya 11:19. Back: Hikari 664, Nagoya 20:31 to Tokyo 22:18, home by about 22:45. No booking: buy the ticket on the day and queue early, because you might stand."),
     ("Planetarium, 17:20 show (Options 1 and 3)", "optional",
      "¥1,600 each online, or ¥1,800 at the window if seats are left. It was on sale when I checked on Dec 31."),
+    ("Live jazz at Swing (Option 6)", "advisable",
+     "¥3,850 each, plus food and drinks. Call Swing to confirm the Jan 4 show and keep two seats. This plan also needs Nozomi 196 at 20:50 instead of Nozomi 494."),
+    ("Legoland (Option 7)", "optional",
+     "About ¥7,000 each online by the day before, or up to about ¥7,700 on the day. No refunds."),
     ("Dinner at Maruha Shokudo (optional)", "optional",
      "Only if you pick Maruha. The JR Nagoya Station shop takes weekday bookings by phone from 17:00. Without one, you queue."),
-    ("Castle, aquarium, capybaras, coasters and buses", "none",
+    ("Castle, aquarium, icebreaker, animals, cats, coasters and buses", "none",
      "Pay at the door, and tap Suica on trains and buses."),
 ]
 
@@ -421,16 +552,16 @@ def apply(trips, stop_map, legs):
     FOOD[S] = ["ng_zoni", "ng_kishimen", "ng_kiyome", "ng_fish", "ng_tuna", "ng_ebi", "ng_hitsu2", "ng_tenmusu", "ng_sashimi", "ng_soba", "ng_hitsu"]
     trips.append(dict(
         slug=S, after=AFTER, weatherbox=WEATHER, order=7.5, name="Nagoya", ja="名古屋", date="Mon Jan 4", backup="", kind="Day trip",
-        tagline="A 9 AM start, New Year games at Nagoya Castle on your own, then four plans to choose from once you meet: orcas, capybaras, stars or roller coasters.",
+        tagline="A 9 AM start, New Year games at Nagoya Castle on your own, then seven plans to choose from once you meet: orcas, capybaras, stars, coasters, an icebreaker, cats, jazz or Legoland.",
         hero="ng_hero", gallery=["ng_castlebig", "ng_atsutabig", "ng_dolphinbig", "ng_trainbig"], shots=SHOTS, phototips=TIPS, timeline=STEPS,
-        highlights=["Solo morning at Nagoya Castle's winter festival", "Four afternoons to choose from: orca, capybaras, stars or coasters", "Four dinners to pick from, eel included"],
-        budget="¥31,000 to ¥39,000", leave="9:06 from Myogadani", home="22:33 at Myogadani",
+        highlights=["Solo morning at Nagoya Castle's winter festival", "Seven afternoons to choose from: orca, capybaras, stars, coasters, cats, jazz or Legoland", "Four dinners to pick from, eel included"],
+        budget="¥31,000 to ¥40,000", leave="9:06 from Myogadani", home="22:33 at Myogadani",
         checked="Dec 31, 2026",
         foot_note="Trains, opening days and prices were checked on Dec 30 and 31, 2026, for Jan 4. Check your train app and each place's own page on the day.",
         plan_note="Trains are for Mon Jan 4, read on Yahoo! Transit on Dec 30 and 31. Walking times are estimates.",
         why_title="How the day works",
         why=("You ride out together, split up at Nagoya Station at 11:15, and meet again at about 14:00. "
-             "Where you meet depends on the plan you pick, so choose before you split. Every plan ends with dinner at Nagoya Station and the same train home."),
+             "Where you meet depends on the plan you pick, so choose before you split. Every plan includes dinner at Nagoya Station, and all but the jazz night take the same train home."),
         after_title="After you meet: pick one", after_note="Tap a plan to open it. Each one runs from the meeting place to the train home.",
         events=[
             "Nagoya Castle's winter festival runs Jan 2 to 11, with New Year games, street performers and festival food.",
@@ -444,7 +575,7 @@ def apply(trips, stop_map, legs):
                 ("", "SCMaglev and Railway Park", "Real Shinkansen and a maglev to walk around, ¥1,200, open 10:00 to 17:30. Aonami Line, Nagoya 11:30 → Kinjo-futo 11:54, back 13:14 → 13:37, ¥360 each way. Ekiben for lunch. You get about 75 minutes, most people want three hours, and you're back at Nagoya Station at 13:37. That suits Option 4, or Option 1 just after 14:00.", RAIL_L),
             ]),
             dict(title="If you want to change the day", steps=[
-                ("", "Rain", "Honmaru Palace, the capybaras, the planetarium and most of the aquarium are indoors. Coasters can stop, so pick another plan."),
+                ("", "Rain", "Honmaru Palace, the capybaras, the cats, the jazz, the planetarium and most of the aquarium are indoors. Coasters can stop, so pick another plan."),
                 ("", "Home earlier", "Skip the sit-down dinner, buy tenmusu at the station and take the 20:09 or 20:20, which reach Tokyo at 21:45 and 21:57."),
                 ("", "Bus or local trains", "The 9:30 bus from Tokyo Station reaches Nagoya at 14:45, about ¥5,000 to ¥5,800 each way. Local trains are ¥6,490 and arrive at 15:43. Both cost you the castle and most of the afternoon."),
             ]),
@@ -454,7 +585,7 @@ def apply(trips, stop_map, legs):
             ("Tokyo subway and the subway to the castle", "¥596"),
             ("Nagoya Castle", "¥1,000"),
             ("Light lunch at the castle", "about ¥1,000, prices not posted"),
-            ("Your plan after you meet, trains included", "about ¥4,200 to ¥7,400"),
+            ("Your plan after you meet, trains included", "about ¥4,200 to ¥8,700"),
             ("Dinner", "¥1,000 to ¥6,000"),
         ],
         sights=[
@@ -463,6 +594,10 @@ def apply(trips, stop_map, legs):
             ("Port of Nagoya Public Aquarium", "9:30 to 17:00 on Jan 4, last entry 16:00", "¥2,030"),
             ("AniTouch Minato Aquls", "Normally 10:00 to 19:00. Jan 4 not posted", "¥1,200 to ¥1,500"),
             ("Planetarium Manten", "Shows at 17:20, 18:20 and 19:20 on Jan 4", "¥1,600 online, ¥1,800 at the window"),
+            ("Icebreaker Fuji", "9:30 to 17:00 on Jan 4, last entry 16:30", "¥300"),
+            ("Cat Cafe MOCHA, Sakae", "10:00 to 20:00, last entry 19:30", "About ¥1,760 to ¥2,060 an hour"),
+            ("Jazz at Swing", "First set 19:00, second 20:30. Confirm Jan 4", "¥3,850, plus drinks"),
+            ("Legoland Japan", "10:00 to 17:00 on Jan 4", "About ¥7,000 to ¥7,700"),
             ("Nagashima Spa Land", "9:30 to 17:00, last entry 16:00", "¥4,200 after 15:00, ¥6,000 before"),
             ("SCMaglev and Railway Park (other idea)", "10:00 to 17:30", "¥1,200"),
             ("Closed that day", "Higashiyama Zoo, Tokugawa Art Museum, Toyota museum", "Not in the plan"),
@@ -484,6 +619,7 @@ def apply(trips, stop_map, legs):
             "You can't sit on a Nozomi without a reservation that day. An unreserved ticket only lets you stand by the doors.",
             "For the orca, the 13:32 from Nagoya Station is the last comfortable train. Miss it and you only see the dolphins.",
             "AniTouch hasn't posted its Jan 4 hours. Check its page that morning before you pick Option 1 or 2.",
+            "The jazz show isn't confirmed on Swing's own site. Call before you pick Option 6.",
             "Jingu-mae station can hold people back when the shrine is busy. Leave the shrine by 14:55.",
             "The coaster bus takes no standing passengers. If it's full, you wait for the next one.",
             "The castle's main keep is closed to visitors. The palace, the turret and the festival are what you go for.",
