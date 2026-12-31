@@ -68,10 +68,6 @@ LEGS = {
     ("manazuru", "15:58"): ("train", "about 35 min with a change", "≈ ¥560 (estimate)"),
     ("manazuru", "17:50"): ("walk", "about 15 min", "Free"),
     ("manazuru", "21:14"): ("train", "1h53 with a change", "¥1,955"),
-    ("nokogiri", "07:00"): ("train", "about 45 min", "Part of ≈ ¥2,090"),
-    ("nokogiri", "07:50"): ("train", "1h20 with a change", "Part of ≈ ¥2,090"),
-    ("nokogiri", "09:15"): ("walk", "8 min", "Free"),
-    ("nokogiri", "15:08"): ("train", "about 2h20", "≈ ¥2,090"),
     ("kawagoe", "08:00"): ("train", "30 min", "≈ ¥490"),
     ("kawagoe", "08:40"): ("bus", "Walk 20 min", ""),
     ("kawagoe", "16:00"): ("train", "", "≈ ¥490"),
@@ -97,6 +93,9 @@ from rides import RIDES, SLUGS, rides_html, points_html
 import ride_data
 import enoshima
 enoshima.apply(TRIPS, STOP, LEGS)
+import nokogiri_jan2
+nokogiri_jan2.apply(TRIPS, STOP, LEGS)
+SLOW = nokogiri_jan2.SLOW
 
 ICON_MAP = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>')
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
@@ -551,7 +550,8 @@ def index():
             col, short = THEME[t["slug"]]
             cal.append(f'<a class="day trip" href="/{t["slug"]}.html" style="--c:{col}"{da}><small>{wd}</small><b>{d}</b><span>{short}</span></a>')
         else:
-            cal.append(f'<div class="day free"{da}><small>{wd}</small><b>{d}</b><span>Free</span></div>')
+            lab = SLOW.get(f"{mo} {d}", "Free")
+            cal.append(f'<div class="day free"{da}><small>{wd}</small><b>{d}</b><span>{lab}</span></div>')
     cards = []
     for t in TS:
         i = IMG[t.get("page_hero", t["hero"])]
