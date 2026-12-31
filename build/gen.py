@@ -438,7 +438,7 @@ def trip_page(t, prev, nxt):
         def drop(o, cls, inner):
             meet = f'<span><i>Meet at</i> <em>{e(o["meet"])}</em></span>' if o.get("meet") else ""
             return (f'<details class="planb after{cls}" id="{o["key"]}"><summary>{img(o["photo"])}<span class="ab"><span class="an">{"Plan" if "branches" not in o else "Start"} {o["no"]}</span><b>{e(o["title"])}</b>'
-                    f'<span class="aw">{e(o["what"])}</span></span><span class="am">{meet}<span><i>After you meet</i> <em>{e(o["cost"])}</em></span></span></summary>{inner}</details>')
+                    f'<span class="aw">{e(o["what"])}</span></span><span class="am">{meet}<span><i>{"After you meet" if o.get("meet") else "In total"}</i> <em>{e(o["cost"])}</em></span></span></summary>{inner}</details>')
         for o in t["after"]:
             sub = "".join(drop(b, " branch", tl(b)) for b in o.get("branches", []))
             aft += drop(o, "", tl(o) + (f'<div class="branches"><h3>{e(o["next"])}</h3>{sub}</div>' if sub else ""))

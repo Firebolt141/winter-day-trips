@@ -347,7 +347,7 @@ def athome(tm):
 
 AFTER = [
     dict(key="port", no="1", title="Start at the port: orca and dolphins", photo="ng_orca",
-         what="The orca, belugas and dolphins together, then four ways to go on.", meet="14:00, Nagoyako station", cost="About ¥3,200 to ¥5,200 each, plus dinner",
+         what="Then capybaras, the planetarium, a ship and cats, or a dinner you catch.", meet="14:00, Nagoyako station", cost="About ¥3,200 to ¥5,200 each, plus dinner",
          steps=PORT_STEPS, legs=PORT_L, rides=PORT_R, points=PORT_P, shots=PORT_SH, tips=PORT_T,
          next="After the dolphins, pick one",
          branches=[
@@ -396,7 +396,7 @@ AFTER = [
                   shots={"17:05": ZAUO_SH}),
          ]),
     dict(key="shrine", no="2", title="Start at Atsuta Shrine", photo="ng_atsuta",
-         what="A calm walk and the shrine's own sweet, then three ways to go on.", meet="14:00, Jingu-mae station", cost="About ¥4,700 to ¥7,500 each, plus dinner",
+         what="A calm walk and a sweet. Then capybaras and stars, cats and jazz, or Samoyeds and a dinner you catch.", meet="14:00, Jingu-mae station", cost="About ¥4,700 to ¥7,500 each, plus dinner",
          steps=[
              ("13:29", "Solo: Nagoyajo 13:29 → Jingu-mae 13:49", "名古屋城→神宮前", "", KIYO_L, "go"),
              ("14:00", "Meet at Jingu-mae station, west exit", "神宮前駅 西口で待ち合わせ", "", KIYO_L, "tip"),
