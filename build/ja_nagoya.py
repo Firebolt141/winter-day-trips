@@ -723,7 +723,7 @@ T = {
  "Train · 31 min, 1 change · ¥310": "電車 · 31分・乗り換え1回 · ¥310",
  "Train · about 15 min, 1 change · ¥240": "電車 · 約15分・乗り換え1回 · ¥240",
  "Trains are for Mon Jan 4, read on Yahoo! Transit on Dec 30 and 31. Walking times are estimates.": "電車は1月4日（月）の時刻（Yahoo!乗換案内、12月30日・31日確認）。徒歩の時間は目安です。",
- "Two hours of big rides. Cold, loud and the priciest.": "大型コースターを2時間。寒くてにぎやかで、いちばん高め。",
+ "Two hours of big rides. Cold, loud and not cheap.": "大型コースターを2時間。寒くてにぎやかで、少し高め。",
  "Use a fast shutter, 1/1000 s or quicker, and burst mode for the jumps.": "ジャンプはシャッター速度1/1000秒以上と連写で。",
  "Walk back to Nagoya Station": "名古屋駅まで歩く",
  "Walk · about 12 min · Free": "徒歩 · 約12分 · 無料",
@@ -741,6 +741,8 @@ T = {
  "¥31,000 to ¥39,000": "¥31,000〜¥39,000",
  "¥1,200 to ¥1,500": "¥1,200〜¥1,500",
  # Dec 31, second batch: icebreaker, cats, jazz, Legoland
+ "16:35.": "16:35まで。", "18:05.": "18:05まで。",
+ "10:00 to 17:30": "10:00〜17:30",
  "10:00 to 17:00 on Jan 4": "1月4日は10:00〜17:00",
  "10:00 to 17:00 on Jan 4.": "1月4日は10:00〜17:00。",
  "10:00 to 20:00, last entry 19:30": "10:00〜20:00（最終入店19:30）",

@@ -367,7 +367,7 @@ AFTER = [
              "17:20": SHOW_P, "18:20": DINNER_P}),
          shots=dict(PORT_SH, **{"17:20": ["ng_noritake", "ng_projector"], "18:20": DINNER_SH}), tips=PORT_T),
     dict(key="coasters", title="Roller coasters at Nagashima Spa Land", photo="ng_steel",
-         what="Two hours of big rides. Cold, loud and the priciest.", meet="13:55, Nana-chan at Nagoya Station", cost="About ¥7,400 each, plus dinner",
+         what="Two hours of big rides. Cold, loud and not cheap.", meet="13:55, Nana-chan at Nagoya Station", cost="About ¥7,400 each, plus dinner",
          steps=[
              ("13:29", "Solo: Nagoyajo 13:29 → Nagoya Station", "名古屋城→名古屋", "", NANA_L, "go"),
              ("13:55", "Meet at Nana-chan, Nagoya Station", "ナナちゃん人形で待ち合わせ", "", NANA_L, "tip"),
