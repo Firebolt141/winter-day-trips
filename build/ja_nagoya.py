@@ -1041,6 +1041,20 @@ T = {
  "¥31,000 to ¥40,000 for the day, trains included": "1日¥31,000〜¥40,000（交通費込み）",
  "Reserved trains, the orca's last train and hours to confirm": "指定席の新幹線、シャチに間に合う電車、確認したい営業時間",
  "Cold and dry. Bring gloves and a hat": "寒くて乾燥。手袋と帽子を",
+ "Together to Nagoya": "一緒に名古屋へ",
+ "9:06 from Myogadani, 9:39 Nozomi, in Nagoya at 11:15": "茗荷谷9:06、のぞみ9:39、名古屋11:15着",
+ "Solo at Nagoya Castle, before you meet again": "合流まで、一人で名古屋城へ",
+ "11:32 subway, castle games and lunch, leave by 13:10": "地下鉄11:32、正月遊びと昼食、13:10までに出発",
+ "Solo": "一人",
+ "Leave for your meeting place": "待ち合わせ場所へ",
+ "Split up at Nagoya": "名古屋駅で別行動",
+ "Start 1, the port": "スタート1（名古屋港）",
+ "Nagoyajo 13:24 → Nagoyako 13:48.": "名古屋城13:24 → 名古屋港13:48。",
+ "Start 2, the shrine": "スタート2（熱田神宮）",
+ "Nagoyajo 13:29 → Jingu-mae 13:49.": "名古屋城13:29 → 神宮前13:49。",
+ "Plan 3, the city": "プラン3（街なか）",
+ "Nagoyajo 13:44 → Kamimaezu 13:51, so you can stay until about 13:30.": "名古屋城13:44 → 上前津13:51。13:30ごろまでいられます。",
+ "Platforms and changes are inside each start below.": "番線と乗り換えは、下の各スタートの中にあります。",
 }
 for _en, _ja in _CAP.items():
     T[_en] = _ja

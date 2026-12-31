@@ -166,6 +166,7 @@ STEPS = [
     ("11:32", "Solo: Nagoya 11:32 → Nagoyajo 11:42", "名古屋→名古屋城", "", CASTLE_L, "go"),
     ("11:50", "Solo: Nagoya Castle winter festival", "名古屋城 冬まつり", "", CASTLE_L, "see"),
     ("12:30", "Solo: a light lunch at the castle", "鯱食堂・麺類食堂", "", CASTLE_L, "eat"),
+    ("13:10", "Leave for your meeting place", "待ち合わせ場所へ", "", "", "tip"),
 ]
 L = {"09:06": ("train", "13 min, no change", "¥178"), "09:39": ("train", "1h36", "¥11,500 reserved"), "11:32": ("train", "10 min, 1 change", "¥240")}
 HOME_L = {"20:33": ("train", "1h36", "¥11,500 reserved"), "22:21": ("train", "12 min, no change", "¥178")}
@@ -202,9 +203,9 @@ POINTS.update({(S, k): v for k, v in {
               ("Meeting up", "By the Shinkansen gates at Tokyo at 9:25, or in your seats.")],
     "09:39": ["Mt. Fuji is on the right, about 45 minutes in. Seats D and E are on that side.",
               ("Reserved only", "Every Nozomi is all-reserved until Jan 5, so you need seats before you board."),
-              ("Nearby trains", "9:30 gets in at 11:09, 9:45 at 11:23, and 9:48 at 11:25.")],
-    "11:32": [("Split up here", "Pick your start before you part, because each one meets in a different place."),
-              "You have 17 minutes to find the subway. Follow the yellow Higashiyama Line signs.",
+              ("Nearby trains", "9:30 gets in at 11:09, 9:45 at 11:23, and 9:48 at 11:25."),
+              ("Split up at Nagoya", "Pick your start before you part, because each one meets in a different place.")],
+    "11:32": ["You have 17 minutes to find the subway. Follow the yellow Higashiyama Line signs.",
               ("Missed it?", "Trains run every few minutes, and any one going this way works.")],
     "11:50": [("Cost", "¥1,000 to get in. Open 9:00 to 16:30."),
               ("Play", "Shuriken throwing, archery, ball toss, spinning tops and other New Year games, 9:00 to 16:30. Bring some cash."),
@@ -213,8 +214,11 @@ POINTS.update({(S, k): v for k, v in {
               ("Closed", "The main keep. You see it from outside.")],
     "12:30": [("Shachi Shokudo 鯱食堂", "The festival's own stall: rice cake soup (お雑煮), grilled mochi and sweet amazake. 9:00 to 16:30.", CASTLE_L),
               ("Noodle hall 麺類食堂", "Kishimen, Nagoya's flat noodles, also inside the castle. Normally 10:00 to 16:00 last order, New Year hours not posted.", CASTLE_L),
-              ("Keep it light", "Dinner is at about 18:20 and the eel is one of the choices."),
-              ("Leave by", "13:10, for the subway to your meeting place.")],
+              ("Keep it light", "Dinner is at about 18:20 and the eel is one of the choices.")],
+    "13:10": [("Start 1, the port", "Nagoyajo 13:24 → Nagoyako 13:48."),
+              ("Start 2, the shrine", "Nagoyajo 13:29 → Jingu-mae 13:49."),
+              ("Plan 3, the city", "Nagoyajo 13:44 → Kamimaezu 13:51, so you can stay until about 13:30."),
+              "Platforms and changes are inside each start below."],
 }.items()})
 SHOTS = {
     "11:50": ["ng_castle", "ng_palace", "ng_palace2", "ng_castle2"],
@@ -575,25 +579,19 @@ FOLD = {
     "book": ("Book ahead", "Nozomi seats for every plan. The rest depends on your pick"),
     "how": (None, "Out together, split at 11:15, meet at about 14:00"),
     "events": ("Festivals & events", "The castle's winter festival, and New Year at the shrine"),
-    "plan": ("The morning, hour by hour", "9:06 from Myogadani, 9:39 Nozomi, castle and lunch from 11:50"),
+    "plan": ("Together to Nagoya", "9:06 from Myogadani, 9:39 Nozomi, in Nagoya at 11:15"),
+    "solo": ("Solo at Nagoya Castle, before you meet again", "11:32 subway, castle games and lunch, leave by 13:10"),
     "end": (None, "Dinner from about 18:15, the 20:33 Nozomi, home at 22:33"),
     "earlier": (None, "Orca, capybaras and stars, all in one"),
-    "solo": (None, "SCMaglev and Railway Park, ¥1,200"),
     "change": (None, "Rain, an earlier train, or a cheaper way there"),
-    "photos": ("More photos", "Castle, shrine, dolphins and Mt. Fuji"),
     "food": ("Where to eat", "Light lunches, dinners, sweets and tenmusu, with maps"),
     "costs": ("Hours & fees", "¥31,000 to ¥40,000 for the day, trains included"),
     "tips": ("Watch out for", "Reserved trains, the orca's last train and hours to confirm"),
-    "packing": ("Weather & packing", "Cold and dry. Bring gloves and a hat"),
 }
 
 
 def apply(trips, stop_map, legs):
-    for key, f, cap in (("ng_hero", "Port_of_Nagoya_Public_Aquarium3.jpg", "The orca training session at the Port of Nagoya Public Aquarium, August 2018"),
-                        ("ng_castlebig", "180330_Tenshu_and_Honmaru_Goten_of_Nagoya_castle.jpg", "Nagoya Castle's keep and Honmaru Palace, March 2018"),
-                        ("ng_dolphinbig", "Port_of_Nagoya_Public_Aquarium_(Minato-ku,_Nagoya)VLux5_hdsr_d34.jpg", "Dolphins jumping at the aquarium, May 2025"),
-                        ("ng_atsutabig", "Atsuta_Shrine.jpg", "Atsuta Shrine, April 2019"),
-                        ("ng_trainbig", "Shinkansen_N700S_series_photographed_at_Higashi-Tagonoura_with_Mount_Fuji_in_the_background,_10_April_2023.jpg", "An N700S Shinkansen passing Mt. Fuji, April 2023")):
+    for key, f, cap in (("ng_hero", "Port_of_Nagoya_Public_Aquarium3.jpg", "The orca training session at the Port of Nagoya Public Aquarium, August 2018"),):
         big = _entry(f, cap)
         big["src"] = big["src"].replace("/500px-", "/960px-")
         IMG[key] = big
@@ -605,9 +603,9 @@ def apply(trips, stop_map, legs):
     stop_map[S] = {k: v[0] for k, v in SHOTS.items()}
     FOOD[S] = ["ng_zoni", "ng_kishimen", "ng_kiyome", "ng_fish", "ng_tuna", "ng_ebi", "ng_hitsu2", "ng_tai", "ng_soda", "ng_tenmusu", "ng_sashimi", "ng_soba", "ng_hitsu"]
     trips.append(dict(
-        fold=FOLD, slug=S, after=AFTER, after_end=END, weatherbox=WEATHER, order=7.5, name="Nagoya", ja="名古屋", date="Mon Jan 4", backup="", kind="Day trip",
+        fold=FOLD, split=2, slug=S, after=AFTER, after_end=END, weatherbox=WEATHER, order=7.5, name="Nagoya", ja="名古屋", date="Mon Jan 4", backup="", kind="Day trip",
         tagline="A 9 AM start, New Year games at Nagoya Castle on your own, then three places to start once you meet: the orca at the port, Atsuta Shrine, or Samoyeds in the city.",
-        hero="ng_hero", gallery=["ng_castlebig", "ng_atsutabig", "ng_dolphinbig", "ng_trainbig"], shots=SHOTS, phototips=TIPS, timeline=STEPS,
+        hero="ng_hero", gallery=[], shots=SHOTS, phototips=TIPS, timeline=STEPS,
         highlights=["Solo morning at Nagoya Castle's winter festival", "Three starts for the afternoon: orca, shrine or Samoyeds", "Four dinners to pick from, eel included, or catch your own"],
         budget="¥31,000 to ¥40,000", leave="9:06 from Myogadani", home="22:33 at Myogadani",
         checked="Dec 31, 2026",
@@ -625,7 +623,7 @@ def apply(trips, stop_map, legs):
             dict(fid="earlier", title="If you can meet earlier", steps=[
                 ("", "Orca, capybaras and stars, all in one", "Be at Nagoyako station by about 13:15. Dolphins at 13:30, the orca at 14:30, AniTouch from about 15:20 to 16:20, then the 16:26 train and the 17:20 show. Leave Nagoya Station by about 12:45, and the castle by 12:40.", AQUA_L),
             ]),
-            dict(fid="solo", title="Another idea for the solo morning", steps=[
+            dict(fid="museum", title="Another idea for the solo morning", steps=[
                 ("", "SCMaglev and Railway Park", "Real Shinkansen and a maglev to walk around, ¥1,200, open 10:00 to 17:30. Aonami Line, Nagoya 11:30 → Kinjo-futo 11:54, back 13:14 → 13:37, ¥360 each way. Ekiben for lunch. You get about 75 minutes, most people want three hours, and you're back at Nagoya Station at 13:37. That suits the shrine start, meeting just after 14:00. It's too late for the orca.", RAIL_L),
             ]),
             dict(fid="change", title="If you want to change the day", steps=[

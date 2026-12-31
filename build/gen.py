@@ -423,20 +423,23 @@ o(location.hash,1);addEventListener('hashchange',function(){o(location.hash,1)})
 document.addEventListener('click',function(v){var a=v.target.closest&&v.target.closest('a[href^="#"]');if(a)o(a.getAttribute('href'))});})();</script>"""
 
 
-def folded(t, body, steps, aft, pb, parts):
+def folded(t, body, aft, pb, parts):
     # Rebuild everything between the stats and the pager as closed sections; the jump links move above them.
     noh = lambda h: re.sub(r'(<section[^>]*?) id="\w+"', r"\1", re.sub(r"<h2>.*?</h2>", "", h, count=1, flags=re.S), count=1)
     nav = body[body.index('<nav class="jump">'):body.index("</nav>") + 6]
     a = body.index("</dl>") + 5
     b = body.index('<p class="pager">')
-    gal = parts["gallery"]
+    tl = lambda ss: '<ol class="tl">' + "".join(leg(t, s) if s[5] == "go" else stop(t, s) for s in ss) + "</ol>"
+    n = t["split"]  # steps before you part; the rest is the solo section
+    nav = nav.replace('<a href="#after">', '<a href="#solo">Solo</a><a href="#after">', 1)
     mid = (nav + '<div class="folds">' + fold(t, "weather", noh(weatherbox(t))) + fold(t, "book", noh(bookbox(t)))
            + fold(t, "how", f"<p>{e(t['why'])}</p>", t.get("why_title")) + fold(t, "events", f'<ul class="eventlist">{parts["events"]}</ul>')
-           + fold(t, "plan", f'<p class="note">{e(t["plan_note"])}</p><ol class="tl">{steps}</ol>') + '</div>'
-           + aft + pb + fold(t, "photos", f'<section class="gallery" aria-label="More photos">{gal}</section>')
+           + fold(t, "plan", f'<p class="note">{e(t["plan_note"])}</p>' + tl(t["timeline"][:n]))
+           + fold(t, "solo", tl(t["timeline"][n:]) + parts["extra"].get("museum", "")) + '</div>'
+           + aft + pb
            + fold(t, "food", f'<p class="note">Where no free photo of a restaurant exists, the card shows its dish or area instead.</p><div class="foods">{parts["food"]}</div>')
            + fold(t, "costs", f'<ul class="fees">{parts["sights"]}</ul><h3 class="fh">Budget</h3><div class="budget"><div class="btotal"><span>Total for the day</span><b>{e(t["budget"])}</b></div><ul>{parts["budget"]}</ul></div>')
-           + fold(t, "tips", f'<ul class="foldlist">{parts["watch"]}</ul>') + fold(t, "packing", f"<p>{e(t['weather'])}</p>") + parts["next"])
+           + fold(t, "tips", f'<ul class="foldlist">{parts["watch"]}</ul>') + parts["next"])
     return body[:a] + mid + body[b:] + FOLD_JS
 
 
@@ -476,14 +479,17 @@ def trip_page(t, prev, nxt):
         aft = (f'<div id="after"><h2>{e(t["after_title"])}</h2><p class="note">{e(t["after_note"])}</p>{aft}</div>'
                + (fold(t, "end", f'<p class="note">{e(z["note"])}</p>{tl(z)}', z["title"]) if t.get("fold") else
                   f'<div id="end"><h2>{e(z["title"])}</h2><p class="note">{e(z["note"])}</p>{tl(z)}</div>'))
-    pb = ""
+    pb, extra = "", {}
     for b in (t.get("plans") or ([t["plan_b"]] if t.get("plan_b") else [])):
         rows = "".join(f'<li class="stop see"><time>{e(a)}</time><div class="stopcard"><div class="stbody"><h3>{e(c)}</h3>' + (f'<p>{e(dd)}</p>' if dd else '') + (f'<p><a href="{e(ml[0])}" target="_blank" rel="noopener">Map</a></p>' if ml else '') + '</div></div></li>' for a, c, dd, *ml in b["steps"])
         fig = f'<figure class="planfig">{img(b["photo"])}<figcaption>{e(IMG[b["photo"]]["cap"])}. {credit(IMG[b["photo"]])}</figcaption></figure>' if b.get("photo") else ""
         lead = f'<p class="planlead">{e(b["lead"])}</p>' if b.get("lead") else ""
         pid = f' id="{b["id"]}"' if b.get("id") else ""
         if t.get("fold"):
-            pb += fold(t, b["fid"], f'{lead}{fig}<ol class="tl">{rows}</ol>', b["title"])
+            if b["fid"] in t["fold"]:
+                pb += fold(t, b["fid"], f'{lead}{fig}<ol class="tl">{rows}</ol>', b["title"])
+            else:  # shown inside another section, see folded()
+                extra[b["fid"]] = f'<h3 class="fh">{e(b["title"])}</h3><ol class="tl">{rows}</ol>'
             continue
         pb += f'<details class="planb{" alt" if b.get("open") else ""}"{pid}{" open" if b.get("open") else ""}><summary>{e(b["title"])}</summary>{lead}{fig}<ol class="tl">{rows}</ol></details>'
     events = "".join(f"<li>{e(x)}</li>" for x in t["events"])
@@ -527,7 +533,7 @@ def trip_page(t, prev, nxt):
 </div>
 </main>"""
     if t.get("fold"):
-        body = folded(t, body, steps, aft, pb, dict(gallery=gallery, events=events, food=food, sights=sights, budget=budget, watch=watch, next=nextcard))
+        body = folded(t, body, aft, pb, dict(extra=extra, events=events, food=food, sights=sights, budget=budget, watch=watch, next=nextcard))
     return page(f"{t['name']} {t.get('kind', 'day trip').lower()} · {t['date']}", body, t["tagline"], t["slug"], col, hero["src"], t.get("foot_note") or CHECKED + ride_data.FOOT.get(t["slug"], ""))
 
 
@@ -986,8 +992,7 @@ background:rgba(250,249,245,.92);backdrop-filter:blur(12px);-webkit-backdrop-fil
 .foldin{padding:1rem 1.1rem 1.1rem}
 .foldin>:first-child{margin-top:0}.foldin>p{margin:.4rem 0 0}
 .foldin .wx{margin:0;border:0;padding:0;background:none}
-.foldin>.gallery{margin-top:0}
-.foldin>.gallery,.foldin>.foods{scroll-padding-left:1.1rem}.foldin>.note{margin-bottom:.9rem}
+.foldin>.foods{scroll-padding-left:1.1rem}.foldin>.note{margin-bottom:.9rem}
 .foldlist{margin:0;padding-left:1.1rem;color:#4a4740}.foldlist li{margin:.4rem 0}
 .fh{margin:1.6rem 0 .7rem}
 .folds{margin-top:1.1rem}
