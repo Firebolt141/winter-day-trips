@@ -1027,6 +1027,20 @@ T = {
  "about ¥3,200 to ¥7,500": "約¥3,200〜¥7,500",
  "Three starts for the afternoon: orca, shrine or Samoyeds": "午後は3つのスタートから：シャチ、熱田神宮、サモエド",
  "Real Shinkansen and a maglev to walk around, ¥1,200, open 10:00 to 17:30. Aonami Line, Nagoya 11:30 → Kinjo-futo 11:54, back 13:14 → 13:37, ¥360 each way. Ekiben for lunch. You get about 75 minutes, most people want three hours, and you're back at Nagoya Station at 13:37. That suits the shrine start, meeting just after 14:00. It's too late for the orca.": "本物の新幹線とリニアを見て回れます。¥1,200、10:00〜17:30。あおなみ線で名古屋11:30 → 金城ふ頭11:54、帰りは13:14 → 13:37、片道¥360。昼は駅弁。見学は約75分で、ふつうは3時間ほしい場所です。名古屋駅に戻るのは13:37。熱田神宮スタートなら14:00すぎに合流できます。シャチには間に合いません。",
+ "Nozomi seats for every plan. The rest depends on your pick": "のぞみの座席はどのプランでも必要。ほかはプラン次第",
+ "Sunny with some cloud, 8°C / 0°C, 20% rain": "晴れ時々くもり、8°C / 0°C、降水確率20%",
+ "Out together, split at 11:15, meet at about 14:00": "一緒に出発、11:15に別行動、14:00ごろ合流",
+ "The castle's winter festival, and New Year at the shrine": "名古屋城の冬まつりと、熱田神宮の初詣",
+ "The morning, hour by hour": "午前の予定",
+ "9:06 from Myogadani, 9:39 Nozomi, castle and lunch from 11:50": "茗荷谷9:06、のぞみ9:39、11:50から名古屋城と昼食",
+ "Dinner from about 18:15, the 20:33 Nozomi, home at 22:33": "夕食は18:15ごろから、20:33ののぞみ、22:33帰着",
+ "SCMaglev and Railway Park, ¥1,200": "リニア・鉄道館、¥1,200",
+ "Rain, an earlier train, or a cheaper way there": "雨の日、早めの帰り、安い行き方",
+ "Castle, shrine, dolphins and Mt. Fuji": "名古屋城、熱田神宮、イルカ、富士山",
+ "Light lunches, dinners, sweets and tenmusu, with maps": "軽い昼食、夕食、甘いもの、天むす。地図つき",
+ "¥31,000 to ¥40,000 for the day, trains included": "1日¥31,000〜¥40,000（交通費込み）",
+ "Reserved trains, the orca's last train and hours to confirm": "指定席の新幹線、シャチに間に合う電車、確認したい営業時間",
+ "Cold and dry. Bring gloves and a hat": "寒くて乾燥。手袋と帽子を",
 }
 for _en, _ja in _CAP.items():
     T[_en] = _ja

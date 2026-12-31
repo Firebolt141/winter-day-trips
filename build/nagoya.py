@@ -569,6 +569,25 @@ WEATHER = dict(
 )
 
 
+# Every section starts closed. id: (title, the short line shown while closed). None means the title comes from the section itself.
+FOLD = {
+    "weather": ("Weather on Jan 4", "Sunny with some cloud, 8°C / 0°C, 20% rain"),
+    "book": ("Book ahead", "Nozomi seats for every plan. The rest depends on your pick"),
+    "how": (None, "Out together, split at 11:15, meet at about 14:00"),
+    "events": ("Festivals & events", "The castle's winter festival, and New Year at the shrine"),
+    "plan": ("The morning, hour by hour", "9:06 from Myogadani, 9:39 Nozomi, castle and lunch from 11:50"),
+    "end": (None, "Dinner from about 18:15, the 20:33 Nozomi, home at 22:33"),
+    "earlier": (None, "Orca, capybaras and stars, all in one"),
+    "solo": (None, "SCMaglev and Railway Park, ¥1,200"),
+    "change": (None, "Rain, an earlier train, or a cheaper way there"),
+    "photos": ("More photos", "Castle, shrine, dolphins and Mt. Fuji"),
+    "food": ("Where to eat", "Light lunches, dinners, sweets and tenmusu, with maps"),
+    "costs": ("Hours & fees", "¥31,000 to ¥40,000 for the day, trains included"),
+    "tips": ("Watch out for", "Reserved trains, the orca's last train and hours to confirm"),
+    "packing": ("Weather & packing", "Cold and dry. Bring gloves and a hat"),
+}
+
+
 def apply(trips, stop_map, legs):
     for key, f, cap in (("ng_hero", "Port_of_Nagoya_Public_Aquarium3.jpg", "The orca training session at the Port of Nagoya Public Aquarium, August 2018"),
                         ("ng_castlebig", "180330_Tenshu_and_Honmaru_Goten_of_Nagoya_castle.jpg", "Nagoya Castle's keep and Honmaru Palace, March 2018"),
@@ -586,7 +605,7 @@ def apply(trips, stop_map, legs):
     stop_map[S] = {k: v[0] for k, v in SHOTS.items()}
     FOOD[S] = ["ng_zoni", "ng_kishimen", "ng_kiyome", "ng_fish", "ng_tuna", "ng_ebi", "ng_hitsu2", "ng_tai", "ng_soda", "ng_tenmusu", "ng_sashimi", "ng_soba", "ng_hitsu"]
     trips.append(dict(
-        slug=S, after=AFTER, after_end=END, weatherbox=WEATHER, order=7.5, name="Nagoya", ja="名古屋", date="Mon Jan 4", backup="", kind="Day trip",
+        fold=FOLD, slug=S, after=AFTER, after_end=END, weatherbox=WEATHER, order=7.5, name="Nagoya", ja="名古屋", date="Mon Jan 4", backup="", kind="Day trip",
         tagline="A 9 AM start, New Year games at Nagoya Castle on your own, then three places to start once you meet: the orca at the port, Atsuta Shrine, or Samoyeds in the city.",
         hero="ng_hero", gallery=["ng_castlebig", "ng_atsutabig", "ng_dolphinbig", "ng_trainbig"], shots=SHOTS, phototips=TIPS, timeline=STEPS,
         highlights=["Solo morning at Nagoya Castle's winter festival", "Three starts for the afternoon: orca, shrine or Samoyeds", "Four dinners to pick from, eel included, or catch your own"],
@@ -603,13 +622,13 @@ def apply(trips, stop_map, legs):
             "Atsuta Shrine is still in its New Year season. Hatsu-Ebisu (初えびす), the luck-in-business festival, starts there at midnight that night.",
         ],
         plans=[
-            dict(title="If you can meet earlier", steps=[
+            dict(fid="earlier", title="If you can meet earlier", steps=[
                 ("", "Orca, capybaras and stars, all in one", "Be at Nagoyako station by about 13:15. Dolphins at 13:30, the orca at 14:30, AniTouch from about 15:20 to 16:20, then the 16:26 train and the 17:20 show. Leave Nagoya Station by about 12:45, and the castle by 12:40.", AQUA_L),
             ]),
-            dict(title="Another idea for the solo morning", steps=[
+            dict(fid="solo", title="Another idea for the solo morning", steps=[
                 ("", "SCMaglev and Railway Park", "Real Shinkansen and a maglev to walk around, ¥1,200, open 10:00 to 17:30. Aonami Line, Nagoya 11:30 → Kinjo-futo 11:54, back 13:14 → 13:37, ¥360 each way. Ekiben for lunch. You get about 75 minutes, most people want three hours, and you're back at Nagoya Station at 13:37. That suits the shrine start, meeting just after 14:00. It's too late for the orca.", RAIL_L),
             ]),
-            dict(title="If you want to change the day", steps=[
+            dict(fid="change", title="If you want to change the day", steps=[
                 ("", "Rain", "Honmaru Palace, the capybaras, the dogs, the cats, the jazz, Zauo, the planetarium and most of the aquarium are indoors. The orca session can stop in bad weather."),
                 ("", "Home earlier", "Skip the sit-down dinner, buy tenmusu at the station and take the 20:09 or 20:20, which reach Tokyo at 21:45 and 21:57."),
                 ("", "Bus or local trains", "The 9:30 bus from Tokyo Station reaches Nagoya at 14:45, about ¥5,000 to ¥5,800 each way. Local trains are ¥6,490 and arrive at 15:43. Both cost you the castle and most of the afternoon."),

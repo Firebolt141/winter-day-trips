@@ -410,6 +410,36 @@ var all=[];d.forEach(function(p){{var g=isNaN(p[0]);L.marker([p[2],p[3]],{{icon:
 m.fitBounds(all,{{padding:[18,18]}});}})();</script></section>"""
 
 
+def fold(t, fid, inner, title=None, cls=""):
+    # One closed section on pages with t["fold"]: {id: (title, hint)}. Links to #id open it (FOLD_JS).
+    a, hint = t["fold"][fid]
+    return (f'<details class="fold{cls}" id="{fid}"><summary><h2>{e(title or a)}</h2><span>{e(hint)}</span></summary>'
+            f'<div class="foldin">{inner}</div></details>')
+
+
+FOLD_JS = """<script>(function(){function o(h,s){var x=h&&h.length>1&&document.getElementById(decodeURIComponent(h.slice(1)));if(!x)return;
+for(var n=x;n;n=n.parentElement)if(n.tagName==='DETAILS')n.open=true;if(s)x.scrollIntoView();}
+o(location.hash,1);addEventListener('hashchange',function(){o(location.hash,1)});
+document.addEventListener('click',function(v){var a=v.target.closest&&v.target.closest('a[href^="#"]');if(a)o(a.getAttribute('href'))});})();</script>"""
+
+
+def folded(t, body, steps, aft, pb, parts):
+    # Rebuild everything between the stats and the pager as closed sections; the jump links move above them.
+    noh = lambda h: re.sub(r'(<section[^>]*?) id="\w+"', r"\1", re.sub(r"<h2>.*?</h2>", "", h, count=1, flags=re.S), count=1)
+    nav = body[body.index('<nav class="jump">'):body.index("</nav>") + 6]
+    a = body.index("</dl>") + 5
+    b = body.index('<p class="pager">')
+    gal = parts["gallery"]
+    mid = (nav + '<div class="folds">' + fold(t, "weather", noh(weatherbox(t))) + fold(t, "book", noh(bookbox(t)))
+           + fold(t, "how", f"<p>{e(t['why'])}</p>", t.get("why_title")) + fold(t, "events", f'<ul class="eventlist">{parts["events"]}</ul>')
+           + fold(t, "plan", f'<p class="note">{e(t["plan_note"])}</p><ol class="tl">{steps}</ol>') + '</div>'
+           + aft + pb + fold(t, "photos", f'<section class="gallery" aria-label="More photos">{gal}</section>')
+           + fold(t, "food", f'<p class="note">Where no free photo of a restaurant exists, the card shows its dish or area instead.</p><div class="foods">{parts["food"]}</div>')
+           + fold(t, "costs", f'<ul class="fees">{parts["sights"]}</ul><h3 class="fh">Budget</h3><div class="budget"><div class="btotal"><span>Total for the day</span><b>{e(t["budget"])}</b></div><ul>{parts["budget"]}</ul></div>')
+           + fold(t, "tips", f'<ul class="foldlist">{parts["watch"]}</ul>') + fold(t, "packing", f"<p>{e(t['weather'])}</p>") + parts["next"])
+    return body[:a] + mid + body[b:] + FOLD_JS
+
+
 def trip_page(t, prev, nxt):
     col, short = THEME[t["slug"]]
     pagehero = t.get("page_hero", t["hero"])
@@ -444,13 +474,17 @@ def trip_page(t, prev, nxt):
             aft += drop(o, "", tl(o) + (f'<div class="branches"><h3>{e(o["next"])}</h3>{sub}</div>' if sub else ""))
         z = t["after_end"]
         aft = (f'<div id="after"><h2>{e(t["after_title"])}</h2><p class="note">{e(t["after_note"])}</p>{aft}</div>'
-               f'<div id="end"><h2>{e(z["title"])}</h2><p class="note">{e(z["note"])}</p>{tl(z)}</div>')
+               + (fold(t, "end", f'<p class="note">{e(z["note"])}</p>{tl(z)}', z["title"]) if t.get("fold") else
+                  f'<div id="end"><h2>{e(z["title"])}</h2><p class="note">{e(z["note"])}</p>{tl(z)}</div>'))
     pb = ""
     for b in (t.get("plans") or ([t["plan_b"]] if t.get("plan_b") else [])):
         rows = "".join(f'<li class="stop see"><time>{e(a)}</time><div class="stopcard"><div class="stbody"><h3>{e(c)}</h3>' + (f'<p>{e(dd)}</p>' if dd else '') + (f'<p><a href="{e(ml[0])}" target="_blank" rel="noopener">Map</a></p>' if ml else '') + '</div></div></li>' for a, c, dd, *ml in b["steps"])
         fig = f'<figure class="planfig">{img(b["photo"])}<figcaption>{e(IMG[b["photo"]]["cap"])}. {credit(IMG[b["photo"]])}</figcaption></figure>' if b.get("photo") else ""
         lead = f'<p class="planlead">{e(b["lead"])}</p>' if b.get("lead") else ""
         pid = f' id="{b["id"]}"' if b.get("id") else ""
+        if t.get("fold"):
+            pb += fold(t, b["fid"], f'{lead}{fig}<ol class="tl">{rows}</ol>', b["title"])
+            continue
         pb += f'<details class="planb{" alt" if b.get("open") else ""}"{pid}{" open" if b.get("open") else ""}><summary>{e(b["title"])}</summary>{lead}{fig}<ol class="tl">{rows}</ol></details>'
     events = "".join(f"<li>{e(x)}</li>" for x in t["events"])
     watch = "".join(f"<li>{e(x)}</li>" for x in t["watch"])
@@ -492,6 +526,8 @@ def trip_page(t, prev, nxt):
 <p class="pager">{prevlink}<a href="/">All trips</a></p>
 </div>
 </main>"""
+    if t.get("fold"):
+        body = folded(t, body, steps, aft, pb, dict(gallery=gallery, events=events, food=food, sights=sights, budget=budget, watch=watch, next=nextcard))
     return page(f"{t['name']} {t.get('kind', 'day trip').lower()} · {t['date']}", body, t["tagline"], t["slug"], col, hero["src"], t.get("foot_note") or CHECKED + ride_data.FOOT.get(t["slug"], ""))
 
 
@@ -916,7 +952,7 @@ background:rgba(250,249,245,.92);backdrop-filter:blur(12px);-webkit-backdrop-fil
 .planb.alt{border:2px solid var(--c);scroll-margin-top:6rem}
 .planb.alt summary{font-family:var(--serif);font-size:1.25rem;font-weight:500}
 #after{margin-top:2.2rem;scroll-margin-top:4rem}
-.after{padding:0;overflow:hidden;scroll-margin-top:4rem}
+.after{padding:0;overflow:hidden;scroll-margin-top:6rem}
 .after[open]{border:2px solid var(--c);overflow:visible}
 .after summary{display:grid;grid-template-columns:6.2rem 1fr 1.2rem;gap:.1rem .85rem;align-items:center;padding:.8rem;list-style:none;font-weight:400}
 .after summary::-webkit-details-marker{display:none}
@@ -939,6 +975,21 @@ background:rgba(250,249,245,.92);backdrop-filter:blur(12px);-webkit-backdrop-fil
 .tohome{display:grid;grid-template-columns:auto 1fr;gap:.1rem .8rem;margin:0 1rem 1rem;padding:.75rem .9rem;border:1px dashed var(--c);border-radius:var(--r);text-decoration:none;color:var(--ink);font-size:.94rem}
 .tohome time{font-weight:600;font-variant-numeric:tabular-nums}.tohome span{grid-column:2;font-size:.8rem;color:var(--c);font-weight:500}
 .branch .tohome{margin:.2rem .7rem .8rem}
+.fold{margin-top:.7rem;border:1px solid var(--line);border-radius:var(--r);background:var(--card);overflow:clip;scroll-margin-top:6rem}
+.fold>summary{display:grid;grid-template-columns:1fr 1.2rem;gap:.1rem .8rem;align-items:center;padding:.85rem 1rem;cursor:pointer;list-style:none}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::after{content:"";width:.55rem;height:.55rem;border-right:2.5px solid var(--c);border-bottom:2.5px solid var(--c);transform:rotate(45deg);grid-column:2;grid-row:1/3;justify-self:center}
+.fold[open]>summary::after{transform:rotate(225deg)}
+.fold>summary h2{margin:0;font-size:1.15rem;line-height:1.25}
+.fold>summary span{font-size:.84rem;color:#5a564d;line-height:1.35}
+.fold[open]>summary{border-bottom:1px solid var(--line)}
+.foldin{padding:1rem 1.1rem 1.1rem}
+.foldin>:first-child{margin-top:0}.foldin>p{margin:.4rem 0 0}
+.foldin .wx{margin:0;border:0;padding:0;background:none}
+.foldin>.gallery{margin-top:0}
+.foldlist{margin:0;padding-left:1.1rem;color:#4a4740}.foldlist li{margin:.4rem 0}
+.fh{margin:1.6rem 0 .7rem}
+.folds{margin-top:1.1rem}
 .planlead{margin:.6rem 0 .8rem;font-size:.94rem}
 .planfig{margin:0}.planfig img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px}.planfig figcaption{font-size:.72rem;color:var(--mute);margin-top:.35rem}
 

@@ -107,7 +107,7 @@ background:rgba(250,249,245,.92);backdrop-filter:blur(12px);-webkit-backdrop-fil
 .planb.alt{border:2px solid var(--c);scroll-margin-top:6rem}
 .planb.alt summary{font-family:var(--serif);font-size:1.25rem;font-weight:500}
 #after{margin-top:2.2rem;scroll-margin-top:4rem}
-.after{padding:0;overflow:hidden;scroll-margin-top:4rem}
+.after{padding:0;overflow:hidden;scroll-margin-top:6rem}
 .after[open]{border:2px solid var(--c);overflow:visible}
 .after summary{display:grid;grid-template-columns:6.2rem 1fr 1.2rem;gap:.1rem .85rem;align-items:center;padding:.8rem;list-style:none;font-weight:400}
 .after summary::-webkit-details-marker{display:none}
@@ -130,6 +130,21 @@ background:rgba(250,249,245,.92);backdrop-filter:blur(12px);-webkit-backdrop-fil
 .tohome{display:grid;grid-template-columns:auto 1fr;gap:.1rem .8rem;margin:0 1rem 1rem;padding:.75rem .9rem;border:1px dashed var(--c);border-radius:var(--r);text-decoration:none;color:var(--ink);font-size:.94rem}
 .tohome time{font-weight:600;font-variant-numeric:tabular-nums}.tohome span{grid-column:2;font-size:.8rem;color:var(--c);font-weight:500}
 .branch .tohome{margin:.2rem .7rem .8rem}
+.fold{margin-top:.7rem;border:1px solid var(--line);border-radius:var(--r);background:var(--card);overflow:clip;scroll-margin-top:6rem}
+.fold>summary{display:grid;grid-template-columns:1fr 1.2rem;gap:.1rem .8rem;align-items:center;padding:.85rem 1rem;cursor:pointer;list-style:none}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::after{content:"";width:.55rem;height:.55rem;border-right:2.5px solid var(--c);border-bottom:2.5px solid var(--c);transform:rotate(45deg);grid-column:2;grid-row:1/3;justify-self:center}
+.fold[open]>summary::after{transform:rotate(225deg)}
+.fold>summary h2{margin:0;font-size:1.15rem;line-height:1.25}
+.fold>summary span{font-size:.84rem;color:#5a564d;line-height:1.35}
+.fold[open]>summary{border-bottom:1px solid var(--line)}
+.foldin{padding:1rem 1.1rem 1.1rem}
+.foldin>:first-child{margin-top:0}.foldin>p{margin:.4rem 0 0}
+.foldin .wx{margin:0;border:0;padding:0;background:none}
+.foldin>.gallery{margin-top:0}
+.foldlist{margin:0;padding-left:1.1rem;color:#4a4740}.foldlist li{margin:.4rem 0}
+.fh{margin:1.6rem 0 .7rem}
+.folds{margin-top:1.1rem}
 .planlead{margin:.6rem 0 .8rem;font-size:.94rem}
 .planfig{margin:0}.planfig img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px}.planfig figcaption{font-size:.72rem;color:var(--mute);margin-top:.35rem}
 
