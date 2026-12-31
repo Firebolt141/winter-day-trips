@@ -168,8 +168,8 @@ STEPS = [
     ("12:30", "Solo: a light lunch at the castle", "鯱食堂・麺類食堂", "", CASTLE_L, "eat"),
     ("13:10", "Leave for your meeting place", "待ち合わせ場所へ", "", "", "tip"),
 ]
-L = {"09:06": ("train", "13 min, no change", "¥178"), "09:39": ("train", "1h36", "¥11,500 reserved"), "11:32": ("train", "10 min, 1 change", "¥240")}
-HOME_L = {"20:33": ("train", "1h36", "¥11,500 reserved"), "22:21": ("train", "12 min, no change", "¥178")}
+L = {"09:06": ("train", "13 min, no change", "¥178"), "09:39": ("train", "1h36", "¥11,500, booked"), "11:32": ("train", "10 min, 1 change", "¥240")}
+HOME_L = {"20:33": ("train", "1h36", "¥11,500, booked"), "22:21": ("train", "12 min, no change", "¥178")}
 
 MYO, TYO, NGO = ("Myogadani", "茗荷谷"), ("Tokyo", "東京"), ("Nagoya", "名古屋")
 SKE, NJO, KNY = ("Sakae", "栄"), ("Nagoyajo", "名古屋城"), ("Kanayama", "金山")
@@ -201,9 +201,8 @@ HOME_R = {
 POINTS.update({(S, k): v for k, v in {
     "09:06": ["Gives you 20 minutes at Tokyo to reach the Shinkansen and buy a coffee.",
               ("Meeting up", "By the Shinkansen gates at Tokyo at 9:25, or in your seats.")],
-    "09:39": ["Mt. Fuji is on the right, about 45 minutes in. Seats D and E are on that side.",
-              ("Reserved only", "Every Nozomi is all-reserved until Jan 5, so you need seats before you board."),
-              ("Nearby trains", "9:30 gets in at 11:09, 9:45 at 11:23, and 9:48 at 11:25."),
+    "09:39": [("Booked", "Two reserved seats, side by side. Have your paper tickets with you."),
+              "Mt. Fuji is on the right, about 45 minutes in.",
               ("Split up at Nagoya", "Pick your start before you part, because each one meets in a different place.")],
     "11:32": ["You have 17 minutes to find the subway. Follow the yellow Higashiyama Line signs.",
               ("Missed it?", "Trains run every few minutes, and any one going this way works.")],
@@ -233,8 +232,8 @@ DINNER_P = [("Suzunami 鈴波", "Grilled fish set meals, marinated in sweet sake
             ("Hitsumabushi Bincho ひつまぶし 備長", "Grilled eel over rice, Nagoya's most famous dish, about ¥3,000 to ¥6,000. Last order about 21:00, Jan 4 hours not confirmed.", BINCHO_L),
             ("Where", "Suzunami, Maguro-goya and Bincho are in the Esca mall under the Shinkansen side. Maruha is inside the JR station, by the Hirokoji exit (広小路口)."),
             ("Leave by", "20:20.")]
-HOME_P = {"20:33": ["If dinner runs late, the 20:50 reaches Tokyo at 22:24 and the 21:06 at 22:42.",
-                    ("No seat?", "Hikari 664 at 20:31 has unreserved cars, ¥10,560, and arrives at 22:18.")],
+HOME_P = {"20:33": [("Booked", "Two reserved seats, side by side. Have your paper tickets with you."),
+                    ("Running late?", "Change your seats before 20:33. The 20:50 reaches Tokyo at 22:24 and the 21:06 at 22:42.")],
           "22:21": ["You have 12 minutes to change."]}
 DINNER_SH = ["ng_fish", "ng_tuna", "ng_ebi", "ng_hitsu2"]
 
@@ -469,7 +468,7 @@ AFTER = [
                                     ("If it's closed", "Jazz inn LOVELY has a 19:30 show listed that night."),
                                     ("Leave by", "20:12, after the first set. The second starts at 20:30.")],
                           "20:21": [("Running late?", "The 21:06 Nozomi reaches Tokyo at 22:42.")],
-                          "20:50": [("Different train", "This plan needs seats on Nozomi 196, not Nozomi 494.")],
+                          "20:50": [("Not your booked train", "Your seats are on the 20:33. For this plan, move them to Nozomi 196 first.")],
                           "22:37": ["You have 13 minutes to change."]},
                   shots={"15:30": ["ng_cats2", "ng_cats"], "19:00": ["ng_jazz"]}),
              dict(key="catch", no="2C", title="Samoyeds and a dinner you catch", photo="ng_sam", what="Fluffy dogs, then you fish for your dinner.", cost="About ¥4,700 each, plus dinner at ¥4,000 to ¥6,000",
@@ -540,14 +539,12 @@ for o in SEGS:
     POINTS.update({(k, tm): v for tm, v in o["points"].items()})
 
 BOOK[S] = [
-    ("Main plan: reserved Nozomi, both ways", "advisable",
-     "¥11,500 each way per person, ¥23,000 for the round trip. Out: Nozomi 139, Tokyo 9:39 to Nagoya 11:15. Back: Nozomi 494, Nagoya 20:33 to Tokyo 22:09, home at 22:33. On Dec 30 at 9:12, JR's seat page showed plenty of seats on both."),
-    ("Other option: unreserved Hikari, both ways", "optional",
-     "¥10,560 each way per person, ¥21,120 for the round trip, so ¥1,880 less. Out: Hikari 637, Tokyo 9:36 to Nagoya 11:19. Back: Hikari 664, Nagoya 20:31 to Tokyo 22:18, home by about 22:45. No booking: buy the ticket on the day and queue early, because you might stand."),
+    ("Shinkansen, both ways", "booked",
+     "Out: Nozomi 139, Tokyo 9:39 to Nagoya 11:15. Back: Nozomi 494, Nagoya 20:33 to Tokyo 22:09. Reserved seats for two, ¥46,000 in total. Collect the paper tickets before Jan 4 at a JR East reserved-seat ticket machine, with the card that paid."),
     ("Planetarium, 17:20 show (plans 1B and 2A)", "optional",
      "¥1,600 each online, or ¥1,800 at the window if seats are left. It was on sale when I checked on Dec 31."),
     ("Live jazz at Swing (plan 2B)", "advisable",
-     "¥3,850 each, plus food and drinks. Call Swing to confirm the Jan 4 show and keep two seats. This plan also needs Nozomi 196 at 20:50 instead of Nozomi 494."),
+     "¥3,850 each, plus food and drinks. Call Swing to confirm the Jan 4 show and keep two seats. Your booked train leaves too early for it, so you'd have to move those seats to Nozomi 196 at 20:50."),
     ("Samoyeds at Smile Land (plans 2C and 3)", "advisable",
      "¥3,000 each for 45 minutes. You have to book and pay online first, and it can't be refunded or moved, so book only once the plan is fixed."),
     ("Dinner at Zauo (plans 1D and 2C)", "advisable",
@@ -576,17 +573,17 @@ WEATHER = dict(
 # Every section starts closed. id: (title, the short line shown while closed). None means the title comes from the section itself.
 FOLD = {
     "weather": ("Weather on Jan 4", "Sunny with some cloud, 8°C / 0°C, 20% rain"),
-    "book": ("Book ahead", "Nozomi seats for every plan. The rest depends on your pick"),
+    "book": ("Book ahead", "Both trains are booked. The rest depends on your pick"),
     "how": (None, "Out together, split at 11:15, meet at about 14:00"),
     "events": ("Festivals & events", "The castle's winter festival, and New Year at the shrine"),
     "plan": ("Together to Nagoya", "9:06 from Myogadani, 9:39 Nozomi, in Nagoya at 11:15"),
     "solo": ("Solo at Nagoya Castle, before you meet again", "11:32 subway, castle games and lunch, leave by 13:10"),
     "end": (None, "Dinner from about 18:15, the 20:33 Nozomi, home at 22:33"),
     "earlier": (None, "Orca, capybaras and stars, all in one"),
-    "change": (None, "Rain, an earlier train, or a cheaper way there"),
+    "change": (None, "Rain, or an earlier train home"),
     "food": ("Where to eat", "Light lunches, dinners, sweets and tenmusu, with maps"),
     "costs": ("Hours & fees", "¥31,000 to ¥40,000 for the day, trains included"),
-    "tips": ("Watch out for", "Reserved trains, the orca's last train and hours to confirm"),
+    "tips": ("Watch out for", "Paper tickets, the orca's last train and hours to confirm"),
 }
 
 
@@ -608,9 +605,9 @@ def apply(trips, stop_map, legs):
         hero="ng_hero", gallery=[], shots=SHOTS, phototips=TIPS, timeline=STEPS,
         highlights=["Solo morning at Nagoya Castle's winter festival", "Three starts for the afternoon: orca, shrine or Samoyeds", "Four dinners to pick from, eel included, or catch your own"],
         budget="¥31,000 to ¥40,000", leave="9:06 from Myogadani", home="22:33 at Myogadani",
-        checked="Dec 31, 2026",
+        checked="Dec 31, 2026", booked_on="Dec 31",
         foot_note="Trains, opening days and prices were checked on Dec 30 and 31, 2026, for Jan 4. Check your train app and each place's own page on the day.",
-        plan_note="Trains are for Mon Jan 4, read on Yahoo! Transit on Dec 30 and 31. Walking times are estimates.",
+        plan_note="Trains and platforms are for Mon Jan 4, read on Yahoo! Transit on Dec 30 and 31. Check the boards on the day. Walking times are estimates.",
         why_title="How the day works",
         why=("You ride out together, split up at Nagoya Station at 11:15, and meet again at about 14:00. "
              "Where you meet depends on where you start, so choose before you split. Most plans end with dinner at Nagoya Station, two have you catch it yourself, and all but the jazz night take the same train home."),
@@ -628,8 +625,7 @@ def apply(trips, stop_map, legs):
             ]),
             dict(fid="change", title="If you want to change the day", steps=[
                 ("", "Rain", "Honmaru Palace, the capybaras, the dogs, the cats, the jazz, Zauo, the planetarium and most of the aquarium are indoors. The orca session can stop in bad weather."),
-                ("", "Home earlier", "Skip the sit-down dinner, buy tenmusu at the station and take the 20:09 or 20:20, which reach Tokyo at 21:45 and 21:57."),
-                ("", "Bus or local trains", "The 9:30 bus from Tokyo Station reaches Nagoya at 14:45, about ¥5,000 to ¥5,800 each way. Local trains are ¥6,490 and arrive at 15:43. Both cost you the castle and most of the afternoon."),
+                ("", "Home earlier", "Skip the sit-down dinner, buy tenmusu at the station and take the 20:09 or 20:20, which reach Tokyo at 21:45 and 21:57. Change your booked seats first."),
             ]),
         ],
         budget_lines=[
@@ -669,7 +665,7 @@ def apply(trips, stop_map, legs):
             ("Bigger lunch by the shrine: Horaiken", "あつた蓬莱軒 神宮店", "Outside the shrine's south gate", "Hitsumabushi, ¥4,950. Waits of 1 to 2 hours are normal, so it means skipping the castle.", "11:00 to 19:00 last order on Jan 4", HORAI_L),
         ],
         watch=[
-            "You can't sit on a Nozomi without a reservation that day. An unreserved ticket only lets you stand by the doors.",
+            "Collect the paper Shinkansen tickets before the day. You only have 20 minutes at Tokyo that morning.",
             "For the orca, the 13:32 from Nagoya Station is the last comfortable train. Miss it and you only see the dolphins.",
             "AniTouch hasn't posted its Jan 4 hours. Check its page that morning before you pick plan 1A or 2A.",
             "The jazz show isn't confirmed on Swing's own site. Call before you pick plan 2B.",
