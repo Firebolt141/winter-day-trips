@@ -429,7 +429,10 @@ def trip_page(t, prev, nxt):
     pb = ""
     for b in (t.get("plans") or ([t["plan_b"]] if t.get("plan_b") else [])):
         rows = "".join(f'<li class="stop see"><time>{e(a)}</time><div class="stopcard"><div class="stbody"><h3>{e(c)}</h3>' + (f'<p>{e(dd)}</p>' if dd else '') + (f'<p><a href="{e(ml[0])}" target="_blank" rel="noopener">Map</a></p>' if ml else '') + '</div></div></li>' for a, c, dd, *ml in b["steps"])
-        pb += f'<details class="planb"><summary>{e(b["title"])}</summary><ol class="tl">{rows}</ol></details>'
+        fig = f'<figure class="planfig">{img(b["photo"])}<figcaption>{e(IMG[b["photo"]]["cap"])}. {credit(IMG[b["photo"]])}</figcaption></figure>' if b.get("photo") else ""
+        lead = f'<p class="planlead">{e(b["lead"])}</p>' if b.get("lead") else ""
+        pid = f' id="{b["id"]}"' if b.get("id") else ""
+        pb += f'<details class="planb{" alt" if b.get("open") else ""}"{pid}{" open" if b.get("open") else ""}><summary>{e(b["title"])}</summary>{lead}{fig}<ol class="tl">{rows}</ol></details>'
     events = "".join(f"<li>{e(x)}</li>" for x in t["events"])
     watch = "".join(f"<li>{e(x)}</li>" for x in t["watch"])
     food = "".join(foodcard(t, i, f) for i, f in enumerate(t["food"]))
@@ -454,7 +457,7 @@ def trip_page(t, prev, nxt):
 <div><dt>Backup day</dt><dd>{e(t['backup'])}</dd></div>""" if t["backup"] else ""}
 </dl>
 {weatherbox(t)}{bookbox(t)}
-<nav class="jump"><a href="#plan">Plan</a>{'<a href="#route">Route</a>' if t["slug"] in ROUTES else ""}{'<a href="#onsen">Onsen</a>' if t.get("soaks") else ""}{'<a href="#weather">Weather</a>' if t.get("weatherbox") else ""}<a href="#events">Events</a><a href="#food">Food</a><a href="#costs">Costs</a><a href="#tips">Tips</a></nav>
+<nav class="jump"><a href="#plan">Plan</a>{"".join(f'<a href="#{b["id"]}">{e(b["nav"])}</a>' for b in t.get("plans") or [] if b.get("id"))}{'<a href="#route">Route</a>' if t["slug"] in ROUTES else ""}{'<a href="#onsen">Onsen</a>' if t.get("soaks") else ""}{'<a href="#weather">Weather</a>' if t.get("weatherbox") else ""}<a href="#events">Events</a><a href="#food">Food</a><a href="#costs">Costs</a><a href="#tips">Tips</a></nav>
 <aside class="callout why"><b>{e(t.get("why_title", "Why this date"))}</b><p>{e(t['why'])}</p></aside>
 <section id="events"><h2>Festivals &amp; events</h2><ul class="eventlist">{events}</ul></section>
 <section id="plan"><h2>{"Options for the day" if t.get("options") else "Hour by hour"}</h2><p class="note">{e(t.get("plan_note", "Times are typical unless they say exact. Check the next departure on the day."))}</p>
@@ -891,6 +894,10 @@ background:rgba(250,249,245,.92);backdrop-filter:blur(12px);-webkit-backdrop-fil
 .planb{margin-top:1.2rem;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:.9rem 1rem}
 .planb summary{font-weight:600;cursor:pointer}
 .planb .tl{margin-top:1rem}
+.planb.alt{border:2px solid var(--c);scroll-margin-top:6rem}
+.planb.alt summary{font-family:var(--serif);font-size:1.25rem;font-weight:500}
+.planlead{margin:.6rem 0 .8rem;font-size:.94rem}
+.planfig{margin:0}.planfig img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px}.planfig figcaption{font-size:.72rem;color:var(--mute);margin-top:.35rem}
 
 /* Gallery */
 .gallery{display:flex;gap:.8rem;overflow-x:auto;scroll-snap-type:x mandatory;margin:2.6rem -1.1rem 0;padding:0 1.1rem .4rem;scrollbar-width:none}

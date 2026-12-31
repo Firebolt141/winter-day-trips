@@ -28,6 +28,7 @@ stops.LIC.update({
     "A_big_mannequin_in_Japan..jpg": ("くーさん", "CC BY 2.0", 3456),
     "ナナちゃん人形_名鉄WAO_20250201_1831-2.jpg": ("円周率3パーセント", "CC BY-SA 4.0", 5472),
     "SCMaglev_and_Railway_Park_in_Aichi_Prefecture.jpg": ("Bariston", "CC BY-SA 4.0", 6016),
+    "Steel_Dragon_2000.JPG": ("Alpsdake", "CC BY-SA 4.0", 5184),
     "Atsuta_Shrine.jpg": ("Bariston", "CC BY-SA 4.0", 5938),
     "熱田神宮.jpg": ("相馬次郎師常", "CC BY-SA 4.0", 4000),
     "熱田神宮_-_panoramio.jpg": ("Roman SUZUKI", "CC BY 3.0", 2592),
@@ -340,6 +341,7 @@ def apply(trips, stop_map, legs):
                         ("ng_castlebig", "180330_Tenshu_and_Honmaru_Goten_of_Nagoya_castle.jpg", "Nagoya Castle's keep and Honmaru Palace, March 2018"),
                         ("ng_railbig", "SCMaglev_and_Railway_Park_in_Aichi_Prefecture.jpg", "The SCMaglev and Railway Park, November 2017"),
                         ("ng_atsutabig", "Atsuta_Shrine.jpg", "Atsuta Shrine, April 2019"),
+                        ("ng_steelbig", "Steel_Dragon_2000.JPG", "Steel Dragon 2000 at Nagashima Spa Land, August 2015"),
                         ("ng_trainbig", "Shinkansen_N700S_series_photographed_at_Higashi-Tagonoura_with_Mount_Fuji_in_the_background,_10_April_2023.jpg", "An N700S Shinkansen passing Mt. Fuji, April 2023")):
         big = _entry(f, cap)
         big["src"] = big["src"].replace("/500px-", "/960px-")
@@ -366,6 +368,20 @@ def apply(trips, stop_map, legs):
             "Atsuta Shrine is still in its New Year season. Hatsu-Ebisu (初えびす), the luck-in-business festival, starts there at midnight that night.",
         ],
         plans=[
+            dict(title="Alternative: roller coasters at Nagashima Spa Land", id="coasters", nav="Coasters", open=True, photo="ng_steelbig",
+                 lead="Swap the whole afternoon for one of Japan's biggest coaster parks. It takes the place of Atsuta Shrine and the onsen, and the lights still fit after it. Open 9:30 to 17:00 on Jan 4, last entry 16:00. About ¥3,800 more per person than the main plan.", steps=[
+                ("13:55", "Meet at Nana-chan, Nagoya Station", "The 6 m tall white mannequin in front of Meitetsu, right below the bus center. From the castle, Nagoyajo 13:29 or 13:39 gets you there in time.", NANA_L),
+                ("14:10", "Bus to Nagashima Spa Land", "In at 15:05, ¥1,500, from the bus center's 4F, stop 22. No bookings and no standing. The next one is 14:40, in at 15:35.", SPALAND_L),
+                ("15:05", "Ride until 17:00", "The after-15:00 pass covers entry and rides, ¥4,200, sold at the ticket window. Go for Steel Dragon 2000 first."),
+                ("", "Steel Dragon 2000", "97 m high, 2,479 m long, 153 km/h. You need to be 140 to 185 cm tall."),
+                ("", "Hakugei 白鯨", "A wood and steel coaster with an 80° drop and a full roll, 107 km/h. From 130 cm."),
+                ("", "Acrobat アクロバット", "You fly face down, 43 m up, 90 km/h. 135 to 198 cm."),
+                ("", "Arashi 嵐", "The seats spin on their own while your feet hang free. From 120 cm."),
+                ("17:20", "Bus to Nabana no Sato", "In at 17:35, ¥600, for the lights. Not into lights? Direct buses run back to Nagoya for ¥1,500, and you save the ¥3,000 ticket. Check their times at the stop."),
+                ("18:50", "Bus back to Nagoya", "In at 19:30, for a quick dinner and the 20:33."),
+                ("", "If you meet at 13:00", "The 13:30 bus gets in at 14:25, for two and a half hours of rides. The full pass is then ¥6,000."),
+                ("", "Before you go", "Dress warmly, because it's cold at the top. Coasters can stop in strong wind, and each one pauses for checks. No ride closures are listed for Jan 4, so look at the park's own page that morning."),
+            ]),
             dict(title="If you meet at 13:00 instead", steps=[
                 ("", "Same place, more time", "Leave the castle about an hour earlier and see the shrine from about 13:00, with a sit-down mochi and matcha after. Then Jingu-mae 14:42 → Meitetsu Nagoya 14:51 and the 15:20 bus, in at 15:55, for a longer soak before the lights.", KIYO_L),
                 ("", "Or both play at the castle", "Meet at the castle's East Gate at about 13:20, 10 minutes by subway from Nagoya Station. Leave by 14:00, and keep the shrine short for the 15:50 bus.", CASTLE_L),
@@ -373,12 +389,6 @@ def apply(trips, stop_map, legs):
             ]),
             dict(title="Another idea for the solo morning", steps=[
                 ("", "SCMaglev and Railway Park", "Real Shinkansen and a maglev to walk around, ¥1,200, open 10:00 to 17:30. Aonami Line, Nagoya 11:30 → Kinjo-futo 11:54, back 13:14 → 13:37, ¥360 each way. Ekiben for lunch. You get about 75 minutes, most people want three hours, and you reach Jingu-mae just after 14:00.", RAIL_L),
-            ]),
-            dict(title="Roller coasters instead of the shrine and the soak", steps=[
-                ("14:10", "Bus to Nagashima Spa Land", "In at 15:05, ¥1,500. Meet at Nana-chan by 13:55, right below the bus center. If you miss it, the 14:40 gets in at 15:35.", SPALAND_L),
-                ("15:05", "Ride until 17:00", "Steel Dragon 2000 and the other big coasters. The after-15:00 pass is ¥4,200 at the counter, and last entry is 16:00. It's cold up there, and coasters stop in strong wind."),
-                ("17:20", "Bus to Nabana no Sato", "In at 17:35, ¥600, for the lights."),
-                ("18:50", "Bus back to Nagoya", "In at 19:30, for a quick dinner and the 20:33. In total it's about ¥4,700 more per person than the soak."),
             ]),
             dict(title="If you want to change the day", steps=[
                 ("", "Running late at 14:00", "Skip the mochi. If you miss the 15:50 bus, the 16:20 gets in at 16:55, just before the lights, and the soak comes after them or drops out."),
@@ -406,7 +416,7 @@ def apply(trips, stop_map, legs):
             ("Nabana no Sato", "10:00 to 22:00 on Jan 4", "¥3,000 in advance, ¥3,200 at the gate"),
             ("Sato no Yu onsen", "From 11:00, last entry about 21:30", "¥1,300"),
             ("SCMaglev and Railway Park (other idea)", "10:00 to 17:30", "¥1,200"),
-            ("Nagashima Spa Land (other idea)", "9:30 to 17:00, last entry 16:00", "¥4,200 after 15:00"),
+            ("Nagashima Spa Land (alternative)", "9:30 to 17:00, last entry 16:00", "¥4,200 after 15:00, ¥6,000 before"),
             ("Closed that day", "Tokugawa Art Museum, Toyota museum. Higashiyama Zoo isn't confirmed", "Not in the plan"),
         ],
         food=[

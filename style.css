@@ -104,6 +104,10 @@ background:rgba(250,249,245,.92);backdrop-filter:blur(12px);-webkit-backdrop-fil
 .planb{margin-top:1.2rem;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:.9rem 1rem}
 .planb summary{font-weight:600;cursor:pointer}
 .planb .tl{margin-top:1rem}
+.planb.alt{border:2px solid var(--c);scroll-margin-top:6rem}
+.planb.alt summary{font-family:var(--serif);font-size:1.25rem;font-weight:500}
+.planlead{margin:.6rem 0 .8rem;font-size:.94rem}
+.planfig{margin:0}.planfig img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px}.planfig figcaption{font-size:.72rem;color:var(--mute);margin-top:.35rem}
 
 /* Gallery */
 .gallery{display:flex;gap:.8rem;overflow-x:auto;scroll-snap-type:x mandatory;margin:2.6rem -1.1rem 0;padding:0 1.1rem .4rem;scrollbar-width:none}

@@ -6,6 +6,7 @@ from ja_manazuru import T as BASE
 DISH = "料理の写真で、この店のものではありません。"
 NOTHERE = "この店の写真ではありません。"
 _CAP = {
+ "Steel Dragon 2000 at Nagashima Spa Land, August 2015": "ナガシマスパーランドのスチールドラゴン2000（2015年8月）",
  "Nagoya Castle's keep and Honmaru Palace, March 2018": "名古屋城の天守と本丸御殿（2018年3月）",
  "Nagoya Castle, June 2022": "名古屋城（2022年6月）",
  "Painted doors inside Honmaru Palace, June 2018": "本丸御殿の襖絵（2018年6月）",
@@ -44,7 +45,7 @@ _CAP = {
  "Tenmusu, rice balls with a prawn tempura inside": "天むす",
  "An N700S Shinkansen passing Mt. Fuji, April 2023": "富士山の前を走る新幹線N700S（2023年4月）",
 }
-_BY = ["名古屋太郎", "KKPCW", "岩田誠治", "atmo", "A_CUVE", "くーさん", "Jun Seita", "carloshonda", "Bariston", "くろふね", "Roman SUZUKI", "相馬次郎師常", "pelican", "Kanesue", "Kyu3a", "円周率3パーセント",
+_BY = ["Alpsdake", "名古屋太郎", "KKPCW", "岩田誠治", "atmo", "A_CUVE", "くーさん", "Jun Seita", "carloshonda", "Bariston", "くろふね", "Roman SUZUKI", "相馬次郎師常", "pelican", "Kanesue", "Kyu3a", "円周率3パーセント",
        "Asturio Cantabrio", "STA3816", "Leongyy02", "Hustvedt", "Emran Kassim", "Yamaguchi Yoshiaki", "Ocdp", "Takeshi Aida", "m-louis",
        "Razgrad", "Tokumeigakarinoaoshima", "秘密結社水曜日"]
 
@@ -526,6 +527,30 @@ T = {
  "about ¥500, not confirmed": "約¥500（未確認）",
  "¥1,000 to get in. Open 9:00 to 16:30.": "入場¥1,000。9:00〜16:30。",
  "¥4,200 after 15:00": "15:00以降は¥4,200",
+ # Dec 31: coasters as an alternative
+ "Coasters": "絶叫",
+ "Alternative: roller coasters at Nagashima Spa Land": "別の案：ナガシマスパーランドで絶叫マシン",
+ "Swap the whole afternoon for one of Japan's biggest coaster parks. It takes the place of Atsuta Shrine and the onsen, and the lights still fit after it. Open 9:30 to 17:00 on Jan 4, last entry 16:00. About ¥3,800 more per person than the main plan.": "午後をまるごと、日本有数の絶叫マシンの遊園地に変える案です。熱田神宮と温泉の代わりになり、イルミネーションはそのあとに行けます。1月4日は9:30〜17:00、最終入園16:00。メインの案より1人約¥3,800高くなります。",
+ "Meet at Nana-chan, Nagoya Station": "名古屋駅のナナちゃん人形で待ち合わせ",
+ "The 6 m tall white mannequin in front of Meitetsu, right below the bus center. From the castle, Nagoyajo 13:29 or 13:39 gets you there in time.": "名鉄の前に立つ高さ6mの白いマネキンで、バスセンターのすぐ下です。名古屋城からは、名古屋城駅13:29発か13:39発で間に合います。",
+ "In at 15:05, ¥1,500, from the bus center's 4F, stop 22. No bookings and no standing. The next one is 14:40, in at 15:35.": "15:05着、¥1,500。バスセンター4階22番のりばから。予約不可、立ち乗り不可。次は14:40発、15:35着。",
+ "The after-15:00 pass covers entry and rides, ¥4,200, sold at the ticket window. Go for Steel Dragon 2000 first.": "15:00以降のパスポートは入園と乗り放題込みで¥4,200、窓口で販売。まずスチールドラゴン2000へ。",
+ "Steel Dragon 2000": "スチールドラゴン2000",
+ "97 m high, 2,479 m long, 153 km/h. You need to be 140 to 185 cm tall.": "高さ97m、全長2,479m、時速153km。身長140〜185cm。",
+ "Hakugei 白鯨": "白鯨",
+ "A wood and steel coaster with an 80° drop and a full roll, 107 km/h. From 130 cm.": "木と鉄のハイブリッドコースター。80度の落下と一回転のひねり、時速107km。身長130cmから。",
+ "Acrobat アクロバット": "アクロバット",
+ "You fly face down, 43 m up, 90 km/h. 135 to 198 cm.": "うつぶせで空を飛ぶように走ります。高さ43m、時速90km。身長135〜198cm。",
+ "Arashi 嵐": "嵐",
+ "The seats spin on their own while your feet hang free. From 120 cm.": "足が宙に浮いたまま、座席がくるくる回ります。身長120cmから。",
+ "In at 17:35, ¥600, for the lights. Not into lights? Direct buses run back to Nagoya for ¥1,500, and you save the ¥3,000 ticket. Check their times at the stop.": "17:35着、¥600。そのままイルミネーションへ。見なくていいなら名古屋への直通バス（¥1,500）で戻れば、入場券¥3,000が浮きます。時刻はのりばで確認を。",
+ "In at 19:30, for a quick dinner and the 20:33.": "19:30着。軽めの夕食をとって20:33の新幹線へ。",
+ "If you meet at 13:00": "13:00に合流できるなら",
+ "The 13:30 bus gets in at 14:25, for two and a half hours of rides. The full pass is then ¥6,000.": "13:30のバスで14:25着、2時間半遊べます。その場合のパスポートは¥6,000。",
+ "Before you go": "行く前に",
+ "Dress warmly, because it's cold at the top. Coasters can stop in strong wind, and each one pauses for checks. No ride closures are listed for Jan 4, so look at the park's own page that morning.": "上は寒いので暖かい服装で。強風で止まることがあり、点検のための休止もあります。1月4日の運休の予定は出ていませんが、当日の朝に公式ページで確認を。",
+ "Nagashima Spa Land (alternative)": "ナガシマスパーランド（別の案）",
+ "¥4,200 after 15:00, ¥6,000 before": "15:00以降¥4,200、それより前は¥6,000",
 }
 for _en, _ja in _CAP.items():
     T[_en] = _ja
