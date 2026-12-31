@@ -426,16 +426,25 @@ def trip_page(t, prev, nxt):
             extra = f'<p class="note"><b>Bikes due at 15:00?</b> {e(o["if15"])}</p>' if o["if15"] else ""
             optshtml += (f'<details class="planb option"{" open" if o["open"] else ""}><summary>{e(o["title"])} · leave {e(o["leave"])}</summary>'
                          f'<p class="optstatus">{e(o["status"])}</p>{extra}<ol class="tl">{ost}</ol></details>')
-    # t["after"]: complete plans for the rest of the day, one drop-down each, under the shared timeline.
+    # t["after"]: starts for the rest of the day, one drop-down each. A start holds its shared steps, then its branches as nested drop-downs.
+    # t["after_end"]: the ending that every plan shares, shown once below them.
     aft = ""
     if t.get("after"):
-        for n, o in enumerate(t["after"], 1):
+        def tl(o):
             pt = dict(t, slug=t["slug"] + "-" + o["key"], shots=o["shots"], phototips=o.get("tips", {}))
-            ost = "".join(leg(pt, s) if s[5] == "go" else stop(pt, s) for s in o["steps"])
-            aft += (f'<details class="planb after" id="{o["key"]}"><summary>{img(o["photo"])}<span class="ab"><span class="an">Option {n}</span><b>{e(o["title"])}</b>'
-                    f'<span class="aw">{e(o["what"])}</span></span><span class="am"><span><i>Meet at</i> <em>{e(o["meet"])}</em></span><span><i>After you meet</i> <em>{e(o["cost"])}</em></span></span></summary>'
-                    f'<ol class="tl">{ost}</ol></details>')
-        aft = f'<div id="after"><h2>{e(t["after_title"])}</h2><p class="note">{e(t["after_note"])}</p>{aft}</div>'
+            h = '<ol class="tl">' + "".join(leg(pt, s) if s[5] == "go" else stop(pt, s) for s in o["steps"]) + '</ol>'
+            return h + (f'<a class="tohome" href="#end"><time>{e(o["home"][0])}</time><b>{e(o["home"][1])}</b><span>See the way home</span></a>' if o.get("home") else "")
+
+        def drop(o, cls, inner):
+            meet = f'<span><i>Meet at</i> <em>{e(o["meet"])}</em></span>' if o.get("meet") else ""
+            return (f'<details class="planb after{cls}" id="{o["key"]}"><summary>{img(o["photo"])}<span class="ab"><span class="an">{"Plan" if "branches" not in o else "Start"} {o["no"]}</span><b>{e(o["title"])}</b>'
+                    f'<span class="aw">{e(o["what"])}</span></span><span class="am">{meet}<span><i>After you meet</i> <em>{e(o["cost"])}</em></span></span></summary>{inner}</details>')
+        for o in t["after"]:
+            sub = "".join(drop(b, " branch", tl(b)) for b in o.get("branches", []))
+            aft += drop(o, "", tl(o) + (f'<div class="branches"><h3>{e(o["next"])}</h3>{sub}</div>' if sub else ""))
+        z = t["after_end"]
+        aft = (f'<div id="after"><h2>{e(t["after_title"])}</h2><p class="note">{e(t["after_note"])}</p>{aft}</div>'
+               f'<div id="end"><h2>{e(z["title"])}</h2><p class="note">{e(z["note"])}</p>{tl(z)}</div>')
     pb = ""
     for b in (t.get("plans") or ([t["plan_b"]] if t.get("plan_b") else [])):
         rows = "".join(f'<li class="stop see"><time>{e(a)}</time><div class="stopcard"><div class="stbody"><h3>{e(c)}</h3>' + (f'<p>{e(dd)}</p>' if dd else '') + (f'<p><a href="{e(ml[0])}" target="_blank" rel="noopener">Map</a></p>' if ml else '') + '</div></div></li>' for a, c, dd, *ml in b["steps"])
@@ -564,7 +573,7 @@ def used_stop_photos():
             if k in PH and k not in keys:
                 keys.append(k)
     for t in TS:
-        for k in [k for v in t.get("shots", {}).values() for k in v] + [c["photo"] for c in (t.get("soaks") or {}).get("cards", [])] + [k for o in t.get("after", []) for v in o["shots"].values() for k in v]:
+        for k in [k for v in t.get("shots", {}).values() for k in v] + [c["photo"] for c in (t.get("soaks") or {}).get("cards", [])] + [k for o in t.get("after", []) for x in [o] + o.get("branches", []) for v in x["shots"].values() for k in v] + [k for v in t.get("after_end", {}).get("shots", {}).values() for k in v]:
             if k in PH and k not in keys:
                 keys.append(k)
     return keys
@@ -912,7 +921,7 @@ background:rgba(250,249,245,.92);backdrop-filter:blur(12px);-webkit-backdrop-fil
 .after summary{display:grid;grid-template-columns:6.2rem 1fr 1.2rem;gap:.1rem .85rem;align-items:center;padding:.8rem;list-style:none;font-weight:400}
 .after summary::-webkit-details-marker{display:none}
 .after summary::after{content:"";width:.6rem;height:.6rem;border-right:2.5px solid var(--c);border-bottom:2.5px solid var(--c);transform:rotate(45deg);grid-column:3;grid-row:1;justify-self:center}
-.after[open] summary::after{transform:rotate(225deg)}
+.after[open]>summary::after{transform:rotate(225deg)}
 .after summary img{width:6.2rem;height:5.4rem;object-fit:cover;border-radius:12px;background:var(--soft)}
 .ab{display:flex;flex-direction:column;gap:.15rem}
 .an{font-size:.74rem;font-weight:600;color:var(--c)}
@@ -922,6 +931,14 @@ background:rgba(250,249,245,.92);backdrop-filter:blur(12px);-webkit-backdrop-fil
 .am>span{display:grid;grid-template-columns:6.2rem 1fr;gap:.85rem}
 .am i{font-style:normal;color:var(--mute)}.am em{font-style:normal;font-weight:600}
 .after .tl{padding:0 1rem 1rem;margin-top:.6rem}
+#end{margin-top:2.2rem;scroll-margin-top:4rem}
+.branches{padding:.2rem .7rem .8rem;border-top:1px solid var(--line);background:var(--soft);border-radius:0 0 var(--r) var(--r)}
+.branches>h3{margin:.9rem .2rem 0}
+.branch{margin-top:.8rem}
+.branch .tl{padding:0 .7rem .4rem}
+.tohome{display:grid;grid-template-columns:auto 1fr;gap:.1rem .8rem;margin:0 1rem 1rem;padding:.75rem .9rem;border:1px dashed var(--c);border-radius:var(--r);text-decoration:none;color:var(--ink);font-size:.94rem}
+.tohome time{font-weight:600;font-variant-numeric:tabular-nums}.tohome span{grid-column:2;font-size:.8rem;color:var(--c);font-weight:500}
+.branch .tohome{margin:.2rem .7rem .8rem}
 .planlead{margin:.6rem 0 .8rem;font-size:.94rem}
 .planfig{margin:0}.planfig img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px}.planfig figcaption{font-size:.72rem;color:var(--mute);margin-top:.35rem}
 
