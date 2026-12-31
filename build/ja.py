@@ -7,8 +7,7 @@ import ja_manazuru, ja_nagoya
 PAGES = {"manazuru": ja_manazuru.T, "nagoya": ja_nagoya.T}
 
 # labels inside page scripts (map pins)
-MAPKEYS = {"manazuru": ("Manazuru station", "Unisei (lunch)", "Ohayashi forest", "Cape Manazuru", "Mitsuishi rocks"),
-           "nagoya": ("Sato no Yu + lights", "Urban Quar", "Crown Hotel", "Yuami no Shima", "Owari Onsen", "Nagoya Station", "Atsuta Shrine")}
+MAPKEYS = {"manazuru": ("Manazuru station", "Unisei (lunch)", "Ohayashi forest", "Cape Manazuru", "Mitsuishi rocks")}
 
 SW_CSS = ('<style>.langsw{display:inline-flex;float:right;margin:.1rem 0 .4rem .6rem;border:1px solid var(--line);border-radius:999px;overflow:hidden;font-size:.82rem}'
           '.langsw a{padding:.3rem .8rem;color:var(--ink);text-decoration:none;line-height:1.2}.langsw a.on{background:var(--ink);color:var(--bg)}'

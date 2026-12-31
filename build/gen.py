@@ -426,6 +426,16 @@ def trip_page(t, prev, nxt):
             extra = f'<p class="note"><b>Bikes due at 15:00?</b> {e(o["if15"])}</p>' if o["if15"] else ""
             optshtml += (f'<details class="planb option"{" open" if o["open"] else ""}><summary>{e(o["title"])} · leave {e(o["leave"])}</summary>'
                          f'<p class="optstatus">{e(o["status"])}</p>{extra}<ol class="tl">{ost}</ol></details>')
+    # t["after"]: complete plans for the rest of the day, one drop-down each, under the shared timeline.
+    aft = ""
+    if t.get("after"):
+        for n, o in enumerate(t["after"], 1):
+            pt = dict(t, slug=t["slug"] + "-" + o["key"], shots=o["shots"], phototips=o.get("tips", {}))
+            ost = "".join(leg(pt, s) if s[5] == "go" else stop(pt, s) for s in o["steps"])
+            aft += (f'<details class="planb after" id="{o["key"]}"><summary>{img(o["photo"])}<span class="ab"><span class="an">Option {n}</span><b>{e(o["title"])}</b>'
+                    f'<span class="aw">{e(o["what"])}</span></span><span class="am"><span><i>Meet at</i> <em>{e(o["meet"])}</em></span><span><i>After you meet</i> <em>{e(o["cost"])}</em></span></span></summary>'
+                    f'<ol class="tl">{ost}</ol></details>')
+        aft = f'<div id="after"><h2>{e(t["after_title"])}</h2><p class="note">{e(t["after_note"])}</p>{aft}</div>'
     pb = ""
     for b in (t.get("plans") or ([t["plan_b"]] if t.get("plan_b") else [])):
         rows = "".join(f'<li class="stop see"><time>{e(a)}</time><div class="stopcard"><div class="stbody"><h3>{e(c)}</h3>' + (f'<p>{e(dd)}</p>' if dd else '') + (f'<p><a href="{e(ml[0])}" target="_blank" rel="noopener">Map</a></p>' if ml else '') + '</div></div></li>' for a, c, dd, *ml in b["steps"])
@@ -457,11 +467,11 @@ def trip_page(t, prev, nxt):
 <div><dt>Backup day</dt><dd>{e(t['backup'])}</dd></div>""" if t["backup"] else ""}
 </dl>
 {weatherbox(t)}{bookbox(t)}
-<nav class="jump"><a href="#plan">Plan</a>{"".join(f'<a href="#{b["id"]}">{e(b["nav"])}</a>' for b in t.get("plans") or [] if b.get("id"))}{'<a href="#route">Route</a>' if t["slug"] in ROUTES else ""}{'<a href="#onsen">Onsen</a>' if t.get("soaks") else ""}{'<a href="#weather">Weather</a>' if t.get("weatherbox") else ""}<a href="#events">Events</a><a href="#food">Food</a><a href="#costs">Costs</a><a href="#tips">Tips</a></nav>
+<nav class="jump"><a href="#plan">Plan</a>{'<a href="#after">Options</a>' if t.get("after") else ""}{"".join(f'<a href="#{b["id"]}">{e(b["nav"])}</a>' for b in t.get("plans") or [] if b.get("id"))}{'<a href="#route">Route</a>' if t["slug"] in ROUTES else ""}{'<a href="#onsen">Onsen</a>' if t.get("soaks") else ""}{'<a href="#weather">Weather</a>' if t.get("weatherbox") else ""}<a href="#events">Events</a><a href="#food">Food</a><a href="#costs">Costs</a><a href="#tips">Tips</a></nav>
 <aside class="callout why"><b>{e(t.get("why_title", "Why this date"))}</b><p>{e(t['why'])}</p></aside>
 <section id="events"><h2>Festivals &amp; events</h2><ul class="eventlist">{events}</ul></section>
 <section id="plan"><h2>{"Options for the day" if t.get("options") else "Hour by hour"}</h2><p class="note">{e(t.get("plan_note", "Times are typical unless they say exact. Check the next departure on the day."))}</p>
-{optshtml if optshtml else '<ol class="tl">' + steps + '</ol>'}{pb}</section>
+{optshtml if optshtml else '<ol class="tl">' + steps + '</ol>'}{aft}{pb}</section>
 {routebox(t)}{soakbox(t)}
 <section class="gallery" aria-label="More photos">{gallery}</section>
 <section id="food"><h2>Where to eat</h2><p class="note">Where no free photo of a restaurant exists, the card shows its dish or area instead.</p><div class="foods">{food}</div></section>
@@ -554,7 +564,7 @@ def used_stop_photos():
             if k in PH and k not in keys:
                 keys.append(k)
     for t in TS:
-        for k in [k for v in t.get("shots", {}).values() for k in v] + [c["photo"] for c in (t.get("soaks") or {}).get("cards", [])]:
+        for k in [k for v in t.get("shots", {}).values() for k in v] + [c["photo"] for c in (t.get("soaks") or {}).get("cards", [])] + [k for o in t.get("after", []) for v in o["shots"].values() for k in v]:
             if k in PH and k not in keys:
                 keys.append(k)
     return keys
@@ -896,6 +906,22 @@ background:rgba(250,249,245,.92);backdrop-filter:blur(12px);-webkit-backdrop-fil
 .planb .tl{margin-top:1rem}
 .planb.alt{border:2px solid var(--c);scroll-margin-top:6rem}
 .planb.alt summary{font-family:var(--serif);font-size:1.25rem;font-weight:500}
+#after{margin-top:2.2rem;scroll-margin-top:4rem}
+.after{padding:0;overflow:hidden;scroll-margin-top:4rem}
+.after[open]{border:2px solid var(--c);overflow:visible}
+.after summary{display:grid;grid-template-columns:6.2rem 1fr 1.2rem;gap:.1rem .85rem;align-items:center;padding:.8rem;list-style:none;font-weight:400}
+.after summary::-webkit-details-marker{display:none}
+.after summary::after{content:"";width:.6rem;height:.6rem;border-right:2.5px solid var(--c);border-bottom:2.5px solid var(--c);transform:rotate(45deg);grid-column:3;grid-row:1;justify-self:center}
+.after[open] summary::after{transform:rotate(225deg)}
+.after summary img{width:6.2rem;height:5.4rem;object-fit:cover;border-radius:12px;background:var(--soft)}
+.ab{display:flex;flex-direction:column;gap:.15rem}
+.an{font-size:.74rem;font-weight:600;color:var(--c)}
+.ab b{font-family:var(--serif);font-size:1.12rem;font-weight:500;line-height:1.25}
+.aw{font-size:.84rem;color:#5a564d;line-height:1.35}
+.am{grid-column:1/-1;display:grid;gap:.15rem;margin-top:.55rem;padding-top:.55rem;border-top:1px solid var(--line);font-size:.86rem}
+.am>span{display:grid;grid-template-columns:6.2rem 1fr;gap:.85rem}
+.am i{font-style:normal;color:var(--mute)}.am em{font-style:normal;font-weight:600}
+.after .tl{padding:0 1rem 1rem;margin-top:.6rem}
 .planlead{margin:.6rem 0 .8rem;font-size:.94rem}
 .planfig{margin:0}.planfig img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px}.planfig figcaption{font-size:.72rem;color:var(--mute);margin-top:.35rem}
 
