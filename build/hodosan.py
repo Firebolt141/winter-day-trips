@@ -102,13 +102,13 @@ RIDE = {
     ],
 }
 PTS = {
-    "07:00": ["Tap in with Suica or PASMO. I couldn't confirm that the Chichibu Railway gates take them, so keep some cash for a ticket.",
+    "07:00": ["Tap in with Suica or PASMO the whole way. The Chichibu Railway has taken them at all its stations since March 2022.",
               "There's no time for a stop on the way, so eat breakfast before you leave and bring water and a snack.",
               "The last toilets before the trail are at the trailhead."],
     "09:20": ["Along the road northwest from the station to the trailhead junction.", "Use the toilet there. There are none on the trail."],
     "09:35": [("Trail", "5.2 km with about 474 m of climbing, a little less than Nokogiriyama's steps. No technical parts, but the start is a steady climb, so take it slowly."),
               ("Way", "Up and down along the ridge, following the signs for 宝登山 (Hodosan). An asphalt forest road near the end means you're close."),
-              ("Small fee", "One stretch crosses private land, where ¥100 was asked as of January 2025. Keep coins handy."),
+              ("Small fee", "One stretch crosses private land, where ¥100 was asked as of January 2025. Carry some cash for it."),
               ("Ice", "It may be -5°C at dawn. I couldn't confirm that the trail is free of ice, so wear shoes with grip.")],
     "11:00": ["About 200 wooden steps from the north trailhead, the hardest part of the day.",
               "A short rocky bit near the top can be passed on the right."],
@@ -154,7 +154,7 @@ def apply(trips, stop_map, legs):
     stop_map[S] = {k: v[0] for k, v in SHOTS.items()}
     FOOD[S] = ["onigiri"]
     BOOK[S] = [("Nothing to book", "none",
-                "Trains and the ropeway are paid on the day. Keep some coins for the ¥100 trail fee and cash in case a gate doesn't take your card.")]
+                "Trains and the ropeway are paid on the day. Tap in with Suica or PASMO. Carry some cash for the ¥100 trail fee.")]
     trips[:] = [t for t in trips if t["slug"] != S]
     trips.append(dict(
         slug=S, order=6.2, name="Hodosan", ja="宝登山", date="Sat Jan 2", backup="None", kind="Hike",
