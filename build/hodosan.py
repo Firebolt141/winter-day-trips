@@ -11,6 +11,7 @@ from book import BOOK
 
 S = "hodosan"
 LINES.setdefault("TJ", ("sq", "#004098", "TJ", "Tobu Tojo Line"))
+LINES.setdefault("JS", ("sq", "#e21f26", "JS", "JR Shonan-Shinjuku Line"))
 LINES.setdefault("CR", ("sq", "#e58a00", "CR", "Chichibu Railway"))
 
 stops.LIC.update({
@@ -39,7 +40,7 @@ PH.update({k: _entry(f, c) for k, (f, c) in {
     "hd_rwbase": ("Hodo-Sanroku_Station_01.jpg", "The ropeway's bottom station"),
     "hd_shrine": ("Hodosan_Shrine_(Mt._Treasure-climb_Shrine)_-_宝登山神社_-_panoramio_(13).jpg", "Hodosan Shrine at the foot of the mountain"),
 }.items()})
-PLACE.update({"hd_rwtop"})
+PLACE.update({"hd_rwtop", "hd_okumiya", "hd_robai", "hd_top", "hd_trig"})
 
 Q = lambda s: urllib.parse.quote(s)
 
@@ -59,20 +60,23 @@ STEPS = [
     ("09:20", "Nogami station 9:20 → trailhead 9:35", "野上駅→長瀞アルプス登山口", "", walk(NOG, "長瀞アルプス 登山口"), "go"),
     ("09:35", "The Nagatoro Alps ridge trail", "長瀞アルプス", "", search("長瀞アルプス"), "see"),
     ("11:00", "The last climb: about 200 wooden steps", "宝登山 北登山口", "", search("宝登山"), "see"),
-    ("11:20", "Top of Hodosan: the shrine and the wintersweet", "宝登山山頂・奥宮・ロウバイ園", "", search(TOP), "see"),
-    ("11:45", "Lunch by the top station", "SUSABINO KITCHEN", "", search("宝登山山頂駅"), "eat"),
-    ("12:30", "Small zoo and sheep petting", "SUSABINO ZOOMEE", "", search("宝登山小動物公園"), "see"),
-    ("13:45", "Ropeway down", "宝登山ロープウェイ", "", search(BASE), "go"),
-    ("13:55", "Hodosan Shrine on the walk to the station", "宝登山神社", "", walk(BASE, NAG), "see"),
-    ("14:53", "Nagatoro 14:53 → Myogadani 16:58", "長瀞→寄居→小川町→池袋→茗荷谷", "", "茗荷谷駅", "go"),
+    ("11:30", "An hour at the top: lunch, the shrine and the view", "宝登山山頂・奥宮・ロウバイ園", "", search(TOP), "eat"),
+    ("12:15", "Plan A, the main one: walk down to Nagatoro", "宝登山→宝登山神社→長瀞駅", "", walk(TOP, NAG), "go"),
+    ("12:20", "Plan B: ropeway down, then walk to the station", "宝登山ロープウェイ→長瀞駅", "", walk(BASE, NAG), "go"),
+    ("12:58", "Plan B: Nagatoro 12:58 → Myogadani 15:02", "長瀞→熊谷→池袋→茗荷谷", "", "茗荷谷駅", "go"),
+    ("13:10", "Plan A: Hodosan Shrine on the way down", "宝登山神社", "", search("宝登山神社"), "see"),
+    ("13:47", "Plan A: Nagatoro 13:47 → Myogadani 16:02", "長瀞→熊谷→池袋→茗荷谷", "", "茗荷谷駅", "go"),
 ]
 L = {"07:00": ("train", "2h19, three changes", "¥1,590"),
      "09:20": ("walk", "about 10 to 15 min", "Free"),
-     "13:45": ("cable", "about 5 min", "¥700 one way"),
-     "14:53": ("train", "2h05, three changes", "¥1,640")}
+     "12:15": ("walk", "about 1h15 with the shrine (estimate)", "Free"),
+     "12:20": ("cable", "5 min, then about 20 min on foot", "¥700"),
+     "12:58": ("train", "2h04, two changes", "¥2,062"),
+     "13:47": ("train", "2h15, two changes", "¥2,062")}
 
 MYO, IKE, TIKE, OGA = ("Myogadani", "茗荷谷"), ("Ikebukuro", "池袋"), ("Tobu Ikebukuro", "東武池袋"), ("Ogawamachi", "小川町")
 YOR, NOGA, NAGA = ("Yorii", "寄居"), ("Nogami", "野上"), ("Nagatoro", "長瀞")
+KUM = ("Kumagaya", "熊谷")
 
 RIDE = {
     "07:00": [
@@ -84,14 +88,17 @@ RIDE = {
         ride("CR", "9:03", YOR, NOGA, "9:19", ("Kagemori-bound", "影森行"), "Platform 3 or 4: check the board", "",
              "It gets in at platform 2."),
     ],
-    "14:53": [
-        ride("CR", "14:53", NAGA, YOR, "15:11", ("Kumagaya-bound", "熊谷行"), "Platform 1", "", "It gets in at platform 3 or 4."),
-        ride("TJ", "15:19", YOR, OGA, "15:35", ("Ogawamachi-bound", "小川町行"), "Platform 1 or 2: check the board", "",
-             "It starts at Yorii.", name="Tobu Tojo Line, local"),
-        ride("TJ", "15:46", OGA, TIKE, "16:49", ("Ikebukuro-bound", "池袋行"), "Platform: check the board", "",
-             "It starts at Ogawamachi. No seat fee.", name="Tobu Tojo Line, Kawagoe Limited Express 川越特急"),
-        ride("M", "16:53", IKE, MYO, "16:58", ("Ogikubo-bound", "荻窪行"), "Platform 1", "25",
-             "Only 4 minutes to change. If you miss it, the 16:57 from platform 2 gets you home at 17:02."),
+    "12:58": [
+        ride("CR", "12:58", NAGA, KUM, "13:49", ("Kumagaya-bound", "熊谷行"), "Platform 1", "", "It gets in at platform 5 or 6. 7 minutes to change to JR."),
+        ride("JS", "13:56", KUM, IKE, "14:52", ("Odawara-bound", "小田原行"), "Platform 1 or 2: check the board", "",
+             "Special rapid. It gets in at platform 2.", name="JR Shonan-Shinjuku Line, special rapid 特別快速"),
+        ride("M", "14:57", IKE, MYO, "15:02", ("Honancho-bound", "方南町行"), "Platform 1", "25", "It starts at Ikebukuro."),
+    ],
+    "13:47": [
+        ride("CR", "13:47", NAGA, KUM, "14:38", ("Kumagaya-bound", "熊谷行"), "Platform 1", "", "Ride at the back. It gets in at platform 5 or 6, with 18 minutes to change to JR."),
+        ride("JS", "14:56", KUM, IKE, "15:53", ("Odawara-bound", "小田原行"), "Platform 1 or 2: check the board", "",
+             "Special rapid. It gets in at platform 2.", name="JR Shonan-Shinjuku Line, special rapid 特別快速"),
+        ride("M", "15:57", IKE, MYO, "16:02", ("Honancho-bound", "方南町行"), "Platform 2", "25", "It starts at Ikebukuro."),
     ],
 }
 PTS = {
@@ -105,31 +112,28 @@ PTS = {
               ("Ice", "It may be -5°C at dawn. I couldn't confirm that the trail is free of ice, so wear shoes with grip.")],
     "11:00": ["About 200 wooden steps from the north trailhead, the hardest part of the day.",
               "A short rocky bit near the top can be passed on the right."],
-    "11:20": [("See", "Okumiya, the small shrine at the top, and views over the Chichibu hills."),
+    "11:30": [("Eat", "SUSABINO KITCHEN by the top station lists an onigiri set at ¥900, from 11:00 until sold out. I couldn't confirm it myself, so bring a snack too."),
+              ("See", "Okumiya, the small shrine at the top, and views over the Chichibu hills."),
               ("Flowers", "The wintersweet garden has about 3,000 trees and is usually at its best from late December to late February. I couldn't confirm whether it's in flower yet."),
-              ("Sit", "There are few benches, and stoves aren't allowed.")],
-    "11:45": [("Eat", "SUSABINO KITCHEN by the top station lists an onigiri set at ¥900, from 11:00 until sold out. I couldn't confirm it myself."),
-              ("Backup", "Bring your own snack. The top station has toilets and vending machines. The summit restaurant opens only on some weekends."),
-              ("Walk", "The zoo is about 7 minutes from the top station.")],
-    "12:30": [("See", "A small zoo at the top that reopened on Jan 1 under a new name."),
-              ("Sheep", "Petting and photos with a guide, 13:00 to 13:30 each day from Jan 1 to 3."),
-              ("Cost", "¥500. Free on Jan 1 to 3 if you were born in the Year of the Sheep: bring ID with your birth date."),
-              ("Open", "10:00 to 16:00.")],
-    "13:45": [("Fare", "¥700 one way, about 5 minutes."),
-              ("Hours", "I couldn't confirm the times for Jan 2. It usually runs often through the afternoon."),
-              ("Bus", "The free shuttle from the bottom station starts only on Jan 16, so you walk.")],
-    "13:55": ["Hodosan Shrine is on the way down the approach road, about 20 minutes on foot from the ropeway to Nagatoro station.",
-              "Expect New Year visitors. Be at the station by 14:45."],
-    "14:53": ["The Kawagoe Limited Express has no seat fee.",
-              ("Earlier and safer for 17:00", "Nagatoro 14:14, change at Kumagaya to the JR Shonan-Shinjuku Line, Ikebukuro 16:22, home at 16:34. ¥2,062. For that one, ride down straight after the sheep and skip the shrine.")],
+              ("Sit", "There are few benches, and stoves aren't allowed. The top station has toilets and vending machines."),
+              ("Leave by", "12:15, so you get an hour at most.")],
+    "12:15": [("Way", "Down the forest road on the east side, past Hodosan Shrine, to Nagatoro station. Free."),
+              ("Time", "About 1 hour to the shrine and 20 minutes more to the station. These are my estimates, so check the signs at the top."),
+              ("Train", "The 13:47 from Nagatoro gets you home at 16:02. If you're late, the 14:14 gets you home at 16:34.")],
+    "12:20": [("Fare", "¥700 one way, about 5 minutes."),
+              ("Hours", "I couldn't confirm the times for Jan 2. It usually runs often through the day."),
+              ("Then", "About 20 minutes on foot to Nagatoro station, past Hodosan Shrine. The free shuttle bus only starts on Jan 16.")],
+    "12:58": ["Home at 15:02, an hour earlier than Plan A."],
+    "13:10": ["A well-known New Year shrine at the foot of the mountain, free. Expect visitors on Jan 2.",
+              "About 20 minutes from here to Nagatoro station. Be there by 13:40."],
+    "13:47": ["Miss it and the 14:14 from Nagatoro gets you home at 16:34, the same way."],
 }
 SHOTS = {
     "09:35": ["hd_trail3", "hd_trail6"],
     "11:00": ["hd_trail10"],
-    "11:20": ["hd_okumiya", "hd_robai", "hd_top", "hd_trig"],
-    "11:45": ["hd_rwtop"],
-    "13:45": ["hd_rw", "hd_rwbase"],
-    "13:55": ["hd_shrine"],
+    "11:30": ["hd_okumiya", "hd_robai", "hd_top", "hd_trig", "hd_rwtop"],
+    "12:20": ["hd_rw", "hd_rwbase"],
+    "13:10": ["hd_shrine"],
 }
 
 
@@ -150,54 +154,51 @@ def apply(trips, stop_map, legs):
     stop_map[S] = {k: v[0] for k, v in SHOTS.items()}
     FOOD[S] = ["onigiri"]
     BOOK[S] = [("Nothing to book", "none",
-                "Trains, the ropeway and the zoo are paid on the day. Keep some coins for the ¥100 trail fee and cash in case a gate doesn't take your card.")]
+                "Trains and the ropeway are paid on the day. Keep some coins for the ¥100 trail fee and cash in case a gate doesn't take your card.")]
     trips[:] = [t for t in trips if t["slug"] != S]
     trips.append(dict(
         slug=S, order=6.2, name="Hodosan", ja="宝登山", date="Sat Jan 2", backup="None", kind="Hike",
-        tagline="A gentle ridge walk to a winter flower garden on top, a small zoo with sheep to pet, then the ropeway down.",
+        tagline="A gentle ridge walk to a winter flower garden and a small shrine on top, an hour there, then down on foot or by ropeway.",
         hero="hd_hero", gallery=["hd_big_shrine", "hd_big_rw"], shots=SHOTS, timeline=STEPS,
-        highlights=["Nagatoro Alps ridge walk", "Wintersweet garden on top", "Sheep petting at 13:00"],
-        budget="about ¥5,500", leave="7:00 from Myogadani", home="16:58 at Myogadani",
+        highlights=["Nagatoro Alps ridge walk", "Wintersweet garden on top", "Walk down past Hodosan Shrine"],
+        budget="about ¥4,650 walking down, ¥5,350 by ropeway", leave="7:00 from Myogadani", home="16:02 walking down, 15:02 by ropeway",
         checked="Jan 1, 2027",
-        foot_note="Trains, the trail, the zoo and fares were checked on Jan 1, 2027, for Sat Jan 2. The ropeway's Jan 2 times, ice on the trail and the lunch spot aren't confirmed.",
+        foot_note="Trains, the trail and fares were checked on Jan 1, 2027, for Sat Jan 2. The ropeway's Jan 2 times, the walking time down, ice on the trail and the lunch spot aren't confirmed.",
         plan_note="Trains are for Sat Jan 2, read on Yahoo! Transit on Jan 1. Walking times are estimates.",
         why_title="How the day works",
         why=("Four easy trains, with the two long ones starting where you board, so you sit. "
-             "About two hours of ridge walking, no harder than Nokogiriyama, gets you to the top for lunch. "
-             "The sheep come out at 13:00, the ropeway saves your knees on the way down, and the 14:53 gets you home before 17:00."),
+             "About two hours of ridge walking, no harder than Nokogiriyama, gets you to the top by about 11:30. "
+             "You take an hour there for lunch and the view, then walk down past Hodosan Shrine and are home at 16:02. "
+             "Tired? The ropeway down gets you home at 15:02."),
         events=[
-            "The small zoo at the top reopened on Jan 1 as SUSABINO ZOOMEE, with sheep petting 13:00 to 13:30 on Jan 1 to 3.",
             "Hodosan Shrine at the foot is a well-known New Year shrine, so expect visitors on Jan 2.",
             "The wintersweet garden is usually at its best from late December to late February.",
         ],
         plans=[dict(title="If you want to change the day", steps=[
-            ("", "Need to be home earlier", "Take the 14:14 from Nagatoro via Kumagaya and JR, home at 16:34. Ride down right after the sheep."),
-            ("", "Tired on the ridge", "Skip the zoo and ride down as soon as you reach the top."),
-            ("", "Legs still fresh", "Walk down instead of the ropeway, about 1 hour on the forest road to Nagatoro station. You'd need to leave the top by 13:30."),
+            ("", "Plan B, ropeway down", "Ride down at about 12:20 for ¥700, walk 20 minutes to the station and take the 12:58. Home at 15:02."),
+            ("", "Late off the top", "Walking down, the 14:14 from Nagatoro still gets you home at 16:34."),
             ("", "Icy trail", "Turn back to Nogami and take the ropeway up from Nagatoro instead."),
         ])],
         budget_lines=[
             ("Trains there", "¥1,590"),
-            ("Trains home", "¥1,640"),
-            ("Ropeway down, one way", "¥700"),
-            ("Zoo", "¥500"),
+            ("Trains home", "¥2,062"),
             ("Lunch (listed onigiri set)", "about ¥900"),
             ("Private trail stretch", "¥100"),
+            ("Ropeway down, only for Plan B", "¥700"),
         ],
         sights=[
             ("Nagatoro Alps trail", "Daylight", "¥100 for a private stretch"),
-            ("SUSABINO ZOOMEE", "10:00 to 16:00", "¥500"),
-            ("Hodosan Ropeway", "Jan 2 times not confirmed", "¥700 one way, ¥1,200 return"),
+            ("Hodosan Ropeway (Plan B)", "Jan 2 times not confirmed", "¥700 one way"),
             ("Hodosan Shrine and Okumiya", "Daytime", "Free"),
         ],
         food=[
-            ("SUSABINO KITCHEN", "SUSABINO KITCHEN", "By the ropeway's top station",
+            ("SUSABINO KITCHEN", "SUSABINO KITCHEN", "By the ropeway's top station, near the summit",
              "Listed onigiri set at ¥900. I couldn't confirm it, so bring a snack too.", "Listed from 11:00 until sold out", search("宝登山山頂駅")),
         ],
         watch=[
-            "The Marunouchi Line change at Ikebukuro on the way home is only 4 minutes. The next train gets you home at 17:02.",
             "It may be -5°C at dawn, so the trail could be icy in shaded parts. Wear shoes with grip.",
             "The trail has no toilets. Use the ones at the trailhead and the top station.",
+            "The walking time down is my estimate. Leave the top by 12:15 for the 13:47.",
             "The ropeway's Jan 2 times aren't confirmed.",
         ],
         weather="Forecast for Nagatoro read Jan 1 at 17:00: sunny, -5 to 9°C, wind up to 3 m/s. Very cold early, so wear warm layers you can take off on the climb, plus gloves and a hat.",
