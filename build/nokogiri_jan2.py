@@ -10,6 +10,7 @@ from book import BOOK
 
 S = "nokogiri"
 SLOW = {"Jan 1": "Slow day"}
+# Jan 2 is the Hodosan hike now (user, Jan 1). This plan stays reachable as a saved trip.
 Q = lambda s: urllib.parse.quote(s)
 
 
@@ -117,7 +118,7 @@ def apply(trips, stop_map, legs):
     t.clear()
     t.update(keep)
     t.update(dict(
-        slug=S, date="Sat Jan 2", backup="None", kind="Day trip",
+        slug=S, order=9, date="Date not set", backup="", kind="Day trip",
         tagline="Lunch by the port, then the ropeway up to a cliff-edge lookout and two giant stone carvings, with Mt Fuji across the bay.",
         timeline=STEPS, leave="8:30 from Myogadani", home="18:24 at Myogadani", budget="about ¥8,000",
         checked="Dec 31, 2026",
@@ -131,7 +132,7 @@ def apply(trips, stop_map, legs):
         events=[
             "Nihonji is a working temple, so expect New Year visitors at the gates.",
             "The ropeway closes for maintenance Jan 12 to Feb 5, so Jan 2 is fine.",
-            "Moved from Jan 1, when rain and strong wind on the hilltops were forecast.",
+            "Saved for later: Jan 2 went to the Hodosan hike, since you've done this one before. Times were checked for Sat Jan 2.",
         ],
         plans=[dict(title="If you want to change the day", steps=[
             ("", "Later, with a seat", "Leave at 8:55 and take the Shinjuku Sazanami 3 from Kinshicho, in at 10:54. ¥1,580 extra for a reserved seat."),

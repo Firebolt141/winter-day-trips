@@ -31,6 +31,7 @@ THEME = {
     "kichijoji": ("#8a6a2f", "Kichijoji"),
     "kamakura-enoshima": ("#47687f", "Enoshima"),
     "nokogiri": ("#a4742a", "Nokogiri"),
+    "hodosan": ("#5b7b3f", "Hodosan"),
     "kawagoe": ("#8c5a3e", "Kawagoe"),
     "nagoya": ("#7a4a78", "Nagoya"),
 }
@@ -96,6 +97,9 @@ enoshima.apply(TRIPS, STOP, LEGS)
 import nokogiri_jan2
 nokogiri_jan2.apply(TRIPS, STOP, LEGS)
 SLOW = nokogiri_jan2.SLOW
+import hodosan
+hodosan.apply(TRIPS, STOP, LEGS)
+TS = sorted(TRIPS, key=lambda t: t["order"])
 
 ICON_MAP = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>')
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
@@ -585,7 +589,7 @@ def index():
 <header class="intro"><p class="eyebrow">Dec 20, 2026 to Jan 4, 2027</p>
 <h1>Your winter break, what's next</h1>
 <p class="lede">Back home every night. Hour-by-hour plans with trains, fares, food and festivals. Only today's and coming days show here; finished trips move to the Old tab by themselves.</p>
-<p class="herostats"><span><b data-n="up">{sum(1 for t in TS if iso(t) and iso(t) >= TODAY)}</b> coming up</span><span><b>1</b> saved for later</span><a href="/old.html"><b data-n="old">{sum(1 for t in TS if iso(t) and iso(t) < TODAY)}</b> done, in Old</a></p></header>
+<p class="herostats"><span><b data-n="up">{sum(1 for t in TS if iso(t) and iso(t) >= TODAY)}</b> coming up</span><span><b>{sum(1 for t in TS if not iso(t))}</b> saved for later</span><a href="/old.html"><b data-n="old">{sum(1 for t in TS if iso(t) and iso(t) < TODAY)}</b> done, in Old</a></p></header>
 <figure class="heroimg">{img('hakone_torii', eager=True)}<figcaption>{e(hero['cap'])}. {credit(hero)}</figcaption></figure>
 <section><h2>Your break at a glance</h2><div class="cal">{''.join(cal)}</div>
 <p class="note">Free days double as backup dates if the weather turns.</p></section>

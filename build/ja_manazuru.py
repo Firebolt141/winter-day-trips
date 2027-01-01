@@ -27,6 +27,7 @@ T = {
  "Jan 1": "1/1",
  "Jan 2": "1/2",
  "Nokogiri": "鋸山",
+ "Hodosan": "宝登山",
  "Jan 3": "1/3", "Jan 4": "1/4",
  "Kawagoe": "川越",
  "Nagoya": "名古屋",
