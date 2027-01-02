@@ -161,6 +161,7 @@ MARU_L = place(MARU, "ChIJAanjZOd2A2ARGVmLD2Rf8j0")
 
 # Before you meet: the shared by every plan.
 STEPS = [
+    ("08:55", "Meet at Myogadani station", "茗荷谷駅で待ち合わせ", "", "茗荷谷駅", "tip"),
     ("09:00", "Myogadani 9:00 → Tokyo 9:12", "茗荷谷→東京", "", "東京駅", "go"),
     ("09:12", "Collect your Shinkansen tickets", "きっぷの受け取り", "", "", "tip"),
     ("09:39", "Tokyo 9:39 → Nagoya 11:15", "東京→名古屋", "", "名古屋駅", "go"),
@@ -200,6 +201,7 @@ HOME_R = {
     "22:21": [ride("M", "22:21", TYO, MYO, "22:33", ("Ikebukuro-bound", "池袋行"), "Platform 2", "17", "Six stops.")],
 }
 POINTS.update({(S, k): v for k, v in {
+    "08:55": [("Why 8:55", "Your train leaves at 9:00 from platform 1, so go straight in.")],
     "09:00": ["Gives you 27 minutes at Tokyo to collect the tickets and reach platform 17."],
     "09:12": [("Where", "A JR East reserved-seat ticket machine (指定席券売機) at Tokyo Station. A JR Central machine may not issue these."),
               ("Bring", "The card that paid, the actual card."),
@@ -266,6 +268,7 @@ def anitouch(tm):
 
 
 PORT_STEPS = [
+    ("08:55", "Meet at Myogadani station", "茗荷谷駅で待ち合わせ", "", "茗荷谷駅", "tip"),
     ("13:24", "Solo: Nagoyajo 13:24 → Nagoyako 13:48", "名古屋城→名古屋港", "", AQUA_L, "go"),
     ("13:32", "From Nagoya Station: 13:32 → Nagoyako 13:59", "名古屋→名古屋港", "", AQUA_L, "go"),
     ("14:00", "Meet at Nagoyako station, exit 3", "名古屋港駅 3番出口で待ち合わせ", "", AQUA_L, "tip"),
@@ -580,7 +583,7 @@ FOLD = {
     "book": ("Book ahead", "Both trains are booked. The rest depends on your pick"),
     "how": (None, "Out together, split at 11:15, meet at about 14:00"),
     "events": ("Festivals & events", "The castle's winter festival, and New Year at the shrine"),
-    "plan": ("Together to Nagoya", "9:00 from Myogadani, 9:39 Nozomi, in Nagoya at 11:15"),
+    "plan": ("Together to Nagoya", "Meet at 8:55 at Myogadani, 9:39 Nozomi, in Nagoya at 11:15"),
     "solo": ("Solo at Nagoya Castle, before you meet again", "11:32 subway, castle games and lunch, leave by 13:10"),
     "end": (None, "Dinner from about 18:15, the 20:33 Nozomi, home at 22:33"),
     "earlier": (None, "Orca, capybaras and stars, all in one"),
@@ -604,11 +607,11 @@ def apply(trips, stop_map, legs):
     stop_map[S] = {k: v[0] for k, v in SHOTS.items()}
     FOOD[S] = ["ng_zoni", "ng_kishimen", "ng_kiyome", "ng_fish", "ng_tuna", "ng_ebi", "ng_hitsu2", "ng_tai", "ng_soda", "ng_tenmusu", "ng_sashimi", "ng_soba", "ng_hitsu"]
     trips.append(dict(
-        fold=FOLD, split=3, slug=S, after=AFTER, after_end=END, weatherbox=WEATHER, order=7.5, name="Nagoya", ja="名古屋", date="Mon Jan 4", backup="", kind="Day trip",
+        fold=FOLD, split=4, slug=S, after=AFTER, after_end=END, weatherbox=WEATHER, order=7.5, name="Nagoya", ja="名古屋", date="Mon Jan 4", backup="", kind="Day trip",
         tagline="A 9 AM start, New Year games at Nagoya Castle on your own, then three places to start once you meet: the orca at the port, Atsuta Shrine, or Samoyeds in the city.",
         hero="ng_hero", gallery=[], shots=SHOTS, phototips=TIPS, timeline=STEPS,
         highlights=["Solo morning at Nagoya Castle's winter festival", "Three starts for the afternoon: orca, shrine or Samoyeds", "Four dinners to pick from, eel included, or catch your own"],
-        budget="¥31,000 to ¥40,000", leave="9:00 from Myogadani", home="22:33 at Myogadani",
+        budget="¥31,000 to ¥40,000", leave="9:00 from Myogadani, meet at 8:55", home="22:33 at Myogadani",
         checked="Dec 31, 2026", booked_on="Dec 31",
         foot_note="Trains, opening days and prices were checked on Dec 30 and 31, 2026, for Jan 4. Check your train app and each place's own page on the day.",
         plan_note="Trains and platforms are for Mon Jan 4, read on Yahoo! Transit on Dec 30 and 31. Check the boards on the day. Walking times are estimates.",
