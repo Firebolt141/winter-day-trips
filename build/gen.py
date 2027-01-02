@@ -99,6 +99,12 @@ nokogiri_jan2.apply(TRIPS, STOP, LEGS)
 SLOW = nokogiri_jan2.SLOW
 import hodosan
 hodosan.apply(TRIPS, STOP, LEGS)
+# Jan 2: the user made Jan 3 a rest day, "Kawagoe for another day". Kept as a saved plan with no date.
+for _t in TRIPS:
+    if _t["slug"] == "kawagoe":
+        _t.update(date="Date not set", backup="", order=8.5, why_title="Saved for another day",
+                  why=("You kept this for another day. The plan below was timed for Sun Jan 3, the only day of Kitain's daruma market, "
+                       "so on any other date the market and its extra buses won't be there, and the train times need checking again."))
 TS = sorted(TRIPS, key=lambda t: t["order"])
 
 ICON_MAP = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>')
