@@ -99,7 +99,6 @@ nokogiri_jan2.apply(TRIPS, STOP, LEGS)
 SLOW = nokogiri_jan2.SLOW
 import hodosan
 hodosan.apply(TRIPS, STOP, LEGS)
-# Jan 2: the user made Jan 3 a rest day, "Kawagoe for another day". Kept as a saved plan with no date.
 for _t in TRIPS:
     if _t["slug"] == "kawagoe":
         _t.update(date="Date not set", backup="", order=8.5, why_title="Saved for another day",
